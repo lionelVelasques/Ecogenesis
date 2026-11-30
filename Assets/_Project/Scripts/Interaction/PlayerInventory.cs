@@ -3,12 +3,13 @@ using EcoGenesis.Core;
 using EcoGenesis.Data;
 using EcoGenesis.Player;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace EcoGenesis.Interaction
 {
     /// <summary>
     /// Mochila del jugador. Guarda los residuos recogidos; el residuo "en mano" es el seleccionado
-    /// (Q/R para cambiar). Notifica los cambios con GameEvents.InventoryChanged.
+    /// (teclas 1-6 o Q/R para cambiar). Notifica los cambios con GameEvents.InventoryChanged.
     /// </summary>
     public class PlayerInventory : MonoBehaviour
     {
@@ -33,9 +34,30 @@ namespace EcoGenesis.Interaction
 
         private void Update()
         {
+            if (input != null && !input.InputEnabled) return;
+            if (items.Count == 0) return;
+
+            Keyboard kb = Keyboard.current;
+            if (kb != null)
+            {
+                if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame) { Select(0); return; }
+                if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame) { Select(1); return; }
+                if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) { Select(2); return; }
+                if (kb.digit4Key.wasPressedThisFrame || kb.numpad4Key.wasPressedThisFrame) { Select(3); return; }
+                if (kb.digit5Key.wasPressedThisFrame || kb.numpad5Key.wasPressedThisFrame) { Select(4); return; }
+                if (kb.digit6Key.wasPressedThisFrame || kb.numpad6Key.wasPressedThisFrame) { Select(5); return; }
+            }
+
             if (input == null || items.Count < 2) return;
-            if (input.NextItemPressed) Cycle(1);
-            else if (input.PreviousItemPressed) Cycle(-1);
+            if (input.PreviousItemPressed) Cycle(1);
+            else if (input.NextItemPressed) Cycle(-1);
+        }
+
+        public void Select(int index)
+        {
+            if (index < 0 || index >= items.Count || index == selectedIndex) return;
+            selectedIndex = index;
+            Notify();
         }
 
         public bool TryAdd(TrashData data)

@@ -35,7 +35,7 @@ namespace EcoGenesis.Player
 
         private static void Spawn()
         {
-            if (FindFirstObjectByType<VoidGuard>() != null) return;
+            if (FindAnyObjectByType<VoidGuard>() != null) return;
             new GameObject("VoidGuard").AddComponent<VoidGuard>();
         }
 
@@ -43,7 +43,7 @@ namespace EcoGenesis.Player
         {
             if (player == null)
             {
-                player = FindFirstObjectByType<PlayerController>();
+                player = FindAnyObjectByType<PlayerController>();
                 if (player == null) return;
                 controller = player.GetComponent<CharacterController>();
             }
