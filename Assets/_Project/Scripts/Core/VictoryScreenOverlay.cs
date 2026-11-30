@@ -1,4 +1,5 @@
 using System.Collections;
+using EcoGenesis.Audio;
 using EcoGenesis.Environment;
 using EcoGenesis.Interaction;
 using EcoGenesis.Player;
@@ -26,10 +27,14 @@ namespace EcoGenesis.Core
         private readonly Image[] starImages = new Image[3];
         private Button nextLevelBtn;
         private Button replayBtn;
+        private Button menuBtn;
 
         private EnvironmentalManager environment;
         private ScoreManager score;
         private PlayerInventory inventory;
+        private LevelManager levelManager;
+        private LevelManager.LevelResult pendingResult;
+        private int initialTrashCount;
         private bool hasWon;
         private float checkTimer;
         private float gameTime;
@@ -46,7 +51,7 @@ namespace EcoGenesis.Core
 
         private static void EnsureInstance()
         {
-            if (FindFirstObjectByType<VictoryScreenOverlay>() != null) return;
+            if (FindAnyObjectByType<VictoryScreenOverlay>() != null) return;
             var go = new GameObject("VictoryScreenOverlay");
             go.AddComponent<VictoryScreenOverlay>();
         }
@@ -58,9 +63,11 @@ namespace EcoGenesis.Core
 
         private void Start()
         {
-            environment = FindFirstObjectByType<EnvironmentalManager>();
-            score = FindFirstObjectByType<ScoreManager>();
-            inventory = FindFirstObjectByType<PlayerInventory>();
+            environment = FindAnyObjectByType<EnvironmentalManager>();
+            score = FindAnyObjectByType<ScoreManager>();
+            inventory = FindAnyObjectByType<PlayerInventory>();
+            levelManager = FindAnyObjectByType<LevelManager>();
+            initialTrashCount = FindObjectsByType<TrashItem>().Length;
         }
 
         private void OnEnable() => LevelManager.Completed += OnLevelManagerCompleted;
@@ -101,7 +108,7 @@ namespace EcoGenesis.Core
                 "VictoryModal",
                 new Vector2(0.5f, 0.5f),
                 Vector2.zero,
-                new Vector2(680f, 520f),
+                new Vector2(680f, 575f),
                 new Color(0.04f, 0.11f, 0.08f, 0.98f),
                 UiKit.GreenLight,
                 3f
@@ -111,12 +118,12 @@ namespace EcoGenesis.Core
             // Insignia superior
             UiKit.MakeLabel(
                 panelRect,
-                "🌿 ¡RESTAURACIÓN ECOLÓGICA COMPLETADA! 🌿",
+                "¡RESTAURACIÓN ECOLÓGICA COMPLETADA!",
                 18f,
                 UiKit.GreenLight,
                 TextAlignmentOptions.Center,
                 new Vector2(0.5f, 1f),
-                new Vector2(0f, -38f),
+                new Vector2(0f, -34f),
                 new Vector2(620f, 28f),
                 FontStyles.Bold
             );
@@ -129,7 +136,7 @@ namespace EcoGenesis.Core
                 UiKit.Cream,
                 TextAlignmentOptions.Center,
                 new Vector2(0.5f, 1f),
-                new Vector2(0f, -80f),
+                new Vector2(0f, -76f),
                 new Vector2(620f, 48f),
                 FontStyles.Bold
             );
@@ -138,7 +145,7 @@ namespace EcoGenesis.Core
             var starsContainer = new GameObject("StarsContainer", typeof(RectTransform));
             starsContainer.transform.SetParent(panelRect, false);
             var starsRect = starsContainer.GetComponent<RectTransform>();
-            starsRect.anchoredPosition = new Vector2(0f, 40f);
+            starsRect.anchoredPosition = new Vector2(0f, 88f);
             starsRect.sizeDelta = new Vector2(260f, 70f);
 
             for (int i = 0; i < 3; i++)
@@ -159,8 +166,8 @@ namespace EcoGenesis.Core
                 panelRect,
                 "StatsBox",
                 new Vector2(0.5f, 0.5f),
-                new Vector2(0f, -50f),
-                new Vector2(580f, 110f),
+                new Vector2(0f, -20f),
+                new Vector2(580f, 132f),
                 new Color(0.02f, 0.06f, 0.04f, 0.9f),
                 new Color(0.2f, 0.6f, 0.4f, 0.4f),
                 1.5f
@@ -174,17 +181,17 @@ namespace EcoGenesis.Core
                 TextAlignmentOptions.Center,
                 new Vector2(0.5f, 0.5f),
                 Vector2.zero,
-                new Vector2(550f, 90f),
+                new Vector2(550f, 114f),
                 FontStyles.Normal
             );
 
-            // Botón: Siguiente Nivel (Ribera del Mantaro)
+            // Botón: Siguiente Nivel
             nextLevelBtn = UiKit.MakeButton(
                 panelRect,
-                "Siguiente Nivel: Ribera del Mantaro ➔",
+                "Siguiente Nivel: Ribera del Mantaro >>",
                 new Vector2(0.5f, 0f),
-                new Vector2(0f, 100f),
-                new Vector2(480f, 54f),
+                new Vector2(0f, 142f),
+                new Vector2(480f, 52f),
                 AvanzarSiguienteNivel,
                 UiKit.GreenVibrant
             );
@@ -192,18 +199,35 @@ namespace EcoGenesis.Core
             // Botón: Repetir nivel
             replayBtn = UiKit.MakeButton(
                 panelRect,
-                "Volver a Jugar el Parque",
+                "Volver a Jugar",
                 new Vector2(0.5f, 0f),
-                new Vector2(0f, 38f),
-                new Vector2(480f, 46f),
+                new Vector2(0f, 88f),
+                new Vector2(480f, 44f),
                 ReiniciarNivel,
                 new Color(0.12f, 0.22f, 0.17f, 0.95f)
+            );
+
+            // Botón: Menú principal
+            menuBtn = UiKit.MakeButton(
+                panelRect,
+                "Volver al Menú Principal",
+                new Vector2(0.5f, 0f),
+                new Vector2(0f, 32f),
+                new Vector2(480f, 44f),
+                VolverAlMenu,
+                UiKit.ButtonSecondary
             );
         }
 
         private void Update()
         {
             if (hasWon) return;
+            if (levelManager != null)
+            {
+                if (!levelManager.Running) return;
+                // LevelManager dispara OnLevelManagerCompleted al recoger y clasificar todo.
+                return;
+            }
 
             gameTime += Time.unscaledDeltaTime;
 
@@ -211,12 +235,10 @@ namespace EcoGenesis.Core
             if (checkTimer > 0f) return;
             checkTimer = 0.5f;
 
-            // Condición de victoria: 0 residuos en suelo y mochila vacía, o salud >= 98%
             int remainingTrash = FindObjectsByType<TrashItem>().Length;
             bool mochilaVacia = inventory == null || inventory.Items.Count == 0;
-            float health = environment != null ? environment.Health01 : 0f;
 
-            if ((remainingTrash == 0 && mochilaVacia) || health >= 0.98f)
+            if (initialTrashCount > 0 && remainingTrash == 0 && mochilaVacia)
             {
                 TriggerVictory(3);
             }
@@ -225,6 +247,7 @@ namespace EcoGenesis.Core
         private void OnLevelManagerCompleted(LevelManager.LevelResult result)
         {
             if (hasWon) return;
+            pendingResult = result;
             TriggerVictory(result.stars);
         }
 
@@ -241,32 +264,110 @@ namespace EcoGenesis.Core
             var input = FindAnyObjectByType<PlayerInputReader>();
             if (input != null) input.InputEnabled = false;
 
-            // Calcular estadísticas
-            int puntos = score != null ? score.Points : 120;
-            int mins = Mathf.FloorToInt(gameTime / 60f);
-            int secs = Mathf.FloorToInt(gameTime % 60f);
-            float accuracy = score != null ? Mathf.RoundToInt(score.Accuracy01 * 100f) : 100f;
+            // Título dinámico y estadísticas con récord de tiempo
+            string activeScene = SceneManager.GetActiveScene().name;
+            int levelIndex = LevelCatalog.ActiveIndex(activeScene);
+            titleLabel.text = levelIndex >= 0
+                ? "¡" + LevelCatalog.Levels[levelIndex].title.ToUpperInvariant() + " RECUPERADO!"
+                : "¡NIVEL RECUPERADO!";
 
-            statsLabel.text = $"<b>Residuos Recogidos:</b> 100%   |   <b>Precisión:</b> {accuracy}%\n" +
-                              $"<b>Puntuación Eco:</b> {puntos} Pts   |   <b>Tiempo:</b> {mins:00}:{secs:00}";
+            int puntos = score != null ? score.Points : 120;
+            float accuracy = score != null ? Mathf.RoundToInt(score.Accuracy01 * 100f) : 100f;
+            float finalTime = pendingResult != null
+                ? pendingResult.seconds
+                : (levelManager != null && levelManager.Elapsed > 0.1f ? levelManager.Elapsed : gameTime);
+            bool isNewRecord = pendingResult != null
+                ? pendingResult.newRecord
+                : (levelIndex >= 0 && LevelCatalog.SaveBestTime(levelIndex, finalTime));
+            float best = levelIndex >= 0 ? LevelCatalog.BestTime(levelIndex) : finalTime;
+
+            string recordLine = isNewRecord
+                ? "<color=#F2C14E>¡NUEVO RÉCORD DEL NIVEL!</color>"
+                : (best > 0f ? "Mejor marca: " + LevelCatalog.FormatTime(best) : "Primera marca guardada");
+
+            statsLabel.text = $"<b>Residuos:</b> 100%   |   <b>Precisión:</b> {accuracy}%\n" +
+                              $"<b>Puntos Eco:</b> {puntos} Pts   |   <b>Tiempo:</b> {LevelCatalog.FormatTime(finalTime)}\n" +
+                              $"{recordLine}";
 
             // Verificar si existe siguiente nivel
-            string activeScene = SceneManager.GetActiveScene().name;
-            int levelIndex = LevelCatalog.IndexOfScene(activeScene);
-            bool hasNext = levelIndex >= 0 && levelIndex < LevelCatalog.Levels.Length - 1;
+            int nextIdx = LevelCatalog.NextLevelIndex(levelIndex);
+            bool hasNext = nextIdx >= 0;
 
             if (hasNext)
             {
-                string nextTitle = LevelCatalog.Levels[levelIndex + 1].title;
+                string nextTitle = LevelCatalog.Levels[nextIdx].title;
                 var btnText = nextLevelBtn.GetComponentInChildren<TextMeshProUGUI>();
-                if (btnText != null) btnText.text = $"Siguiente: {nextTitle} ➔";
+                if (btnText != null) btnText.text = $"Siguiente: {nextTitle} >>";
+                nextLevelBtn.gameObject.SetActive(true);
             }
             else
             {
                 nextLevelBtn.gameObject.SetActive(false);
             }
 
+            SpawnVictoryConfetti();
+            AudioDirector.PlayUiClick();
             StartCoroutine(AnimarVictoria(starsCount));
+        }
+
+        private static void SpawnVictoryConfetti()
+        {
+            Camera cam = Camera.main;
+            if (cam == null) return;
+
+            var go = new GameObject("VictoryConfetti");
+            go.transform.position = cam.transform.position + cam.transform.forward * 4.5f + cam.transform.up * 1.4f;
+
+            var ps = go.AddComponent<ParticleSystem>();
+            var main = ps.main;
+            main.useUnscaledTime = true;
+            main.loop = false;
+            main.duration = 2.5f;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(2.2f, 3.6f);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(3.5f, 7.5f);
+            main.startSize = new ParticleSystem.MinMaxCurve(0.09f, 0.20f);
+            main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            main.gravityModifier = 0.45f;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            main.maxParticles = 120;
+
+            var colorGrad = new Gradient();
+            colorGrad.SetKeys(
+                new[]
+                {
+                    new GradientColorKey(UiKit.Gold, 0f),
+                    new GradientColorKey(UiKit.GreenLight, 0.22f),
+                    new GradientColorKey(new Color(0.35f, 0.85f, 1f), 0.45f),
+                    new GradientColorKey(new Color(1f, 0.52f, 0.42f), 0.68f),
+                    new GradientColorKey(new Color(0.95f, 0.45f, 0.85f), 0.85f),
+                    new GradientColorKey(Color.white, 1f)
+                },
+                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) }
+            );
+            main.startColor = new ParticleSystem.MinMaxGradient(colorGrad);
+
+            var emission = ps.emission;
+            emission.rateOverTime = 0f;
+            emission.SetBursts(new[] { new ParticleSystem.Burst(0f, 75) });
+
+            var shape = ps.shape;
+            shape.shapeType = ParticleSystemShapeType.Sphere;
+            shape.radius = 0.8f;
+
+            var spin = ps.rotationOverLifetime;
+            spin.enabled = true;
+            spin.z = new ParticleSystem.MinMaxCurve(-6f, 6f);
+
+            var renderer = go.GetComponent<ParticleSystemRenderer>();
+            Shader shader = Shader.Find("Sprites/Default");
+            if (shader != null)
+            {
+                var mat = new Material(shader) { mainTexture = Texture2D.whiteTexture };
+                renderer.material = mat;
+            }
+
+            ps.Play();
+            Destroy(go, 4.5f);
         }
 
         private IEnumerator AnimarVictoria(int starsCount)
@@ -307,22 +408,37 @@ namespace EcoGenesis.Core
         private void AvanzarSiguienteNivel()
         {
             Time.timeScale = 1f;
+            PlayerPrefs.SetInt("eco_autostart", 1);
+            PlayerPrefs.SetInt("eco_loadsave", 0);
             string activeScene = SceneManager.GetActiveScene().name;
-            int levelIndex = LevelCatalog.IndexOfScene(activeScene);
-            if (levelIndex >= 0 && levelIndex < LevelCatalog.Levels.Length - 1)
+            int levelIndex = LevelCatalog.ActiveIndex(activeScene);
+            int nextIdx = LevelCatalog.NextLevelIndex(levelIndex);
+            if (nextIdx >= 0)
             {
-                SceneManager.LoadScene(LevelCatalog.Levels[levelIndex + 1].scene);
+                LevelCatalog.SetActiveLevelIndex(nextIdx);
+                SceneManager.LoadScene(LevelCatalog.Levels[nextIdx].scene);
             }
             else
             {
-                SceneManager.LoadScene("Level2_Rio");
+                VolverAlMenu();
             }
         }
 
         private void ReiniciarNivel()
         {
             Time.timeScale = 1f;
+            PlayerPrefs.SetInt("eco_autostart", 1);
+            PlayerPrefs.SetInt("eco_loadsave", 0);
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
+        private void VolverAlMenu()
+        {
+            Time.timeScale = 1f;
+            PlayerPrefs.SetInt("eco_autostart", 0);
+            PlayerPrefs.SetInt("eco_loadsave", 0);
+            LevelCatalog.SetActiveLevelIndex(0);
+            SceneManager.LoadScene("Park_Prototype");
         }
     }
 }

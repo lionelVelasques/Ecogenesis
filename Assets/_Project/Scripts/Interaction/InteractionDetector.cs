@@ -11,9 +11,9 @@ namespace EcoGenesis.Interaction
     public class InteractionDetector : MonoBehaviour
     {
         [SerializeField] private PlayerInputReader input;
-        [SerializeField] private float radius = 2.2f;
+        [SerializeField] private float radius = 2.85f;
         [SerializeField] private LayerMask interactionMask = ~0;
-        [SerializeField, Range(30f, 360f)] private float viewAngle = 160f;
+        [SerializeField, Range(30f, 360f)] private float viewAngle = 180f;
         [SerializeField] private Vector3 originOffset = new Vector3(0f, 1f, 0.3f);
 
         private readonly Collider[] buffer = new Collider[32];

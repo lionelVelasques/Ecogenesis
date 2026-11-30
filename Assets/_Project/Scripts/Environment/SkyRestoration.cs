@@ -35,10 +35,10 @@ namespace EcoGenesis.Environment
             if (Mathf.Approximately(next, shown)) return;
 
             shown = next;
-            sky.SetColor("_SkyTint", Color.Lerp(new Color(0.72f, 0.64f, 0.5f), new Color(0.5f, 0.5f, 0.5f), shown));
-            sky.SetColor("_GroundColor", Color.Lerp(new Color(0.45f, 0.45f, 0.43f), new Color(0.55f, 0.62f, 0.55f), shown));
-            sky.SetFloat("_AtmosphereThickness", Mathf.Lerp(2.4f, 1f, shown));
-            sky.SetFloat("_Exposure", Mathf.Lerp(1.0f, 1.25f, shown));
+            sky.SetColor("_SkyTint", Color.Lerp(new Color(0.50f, 0.48f, 0.44f), new Color(0.28f, 0.62f, 0.98f), shown));
+            sky.SetColor("_GroundColor", Color.Lerp(new Color(0.30f, 0.29f, 0.26f), new Color(0.45f, 0.70f, 0.47f), shown));
+            sky.SetFloat("_AtmosphereThickness", Mathf.Lerp(2.85f, 0.80f, shown));
+            sky.SetFloat("_Exposure", Mathf.Lerp(0.78f, 1.38f, shown));
         }
     }
 }

@@ -29,7 +29,7 @@ namespace EcoGenesis.Missions
             var elenaGO = GameObject.Find("NPC_Elena");
             if (elenaGO == null) return;
 
-            var manager = FindFirstObjectByType<MissionManager>();
+            var manager = FindAnyObjectByType<MissionManager>();
             if (manager == null) return;
 
             var giver = elenaGO.GetComponent<MissionGiver>();
@@ -41,6 +41,12 @@ namespace EcoGenesis.Missions
             if (missionsField != null && missionsField.GetValue(giver) == null)
             {
                 missionsField.SetValue(giver, manager);
+            }
+
+            if (LevelCatalog.IsLevel4Active)
+            {
+                giver.SetMissions(manager, BuildLevel4Missions());
+                return;
             }
 
             // Si el MissionGiver ya tiene configuradas misiones en la escena (ej. Mission_01_Plasticos con sus 2 objetivos), respetarlas
@@ -85,6 +91,43 @@ namespace EcoGenesis.Missions
             {
                 offeredField.SetValue(giver, new[] { misionPlastico });
             }
+        }
+
+        private static MissionData[] BuildLevel4Missions()
+        {
+            var m3 = ScriptableObject.CreateInstance<MissionData>();
+            m3.missionId = "l4_m3";
+            m3.title = "Complejo recreativo modelo";
+            m3.startDialogue = "Falta dejar brillantes las piscinas y el jardín circular: clasifica vidrios y pilas con cuidado.";
+            m3.completeDialogue = "¡Increíble! Todo el complejo recreativo vuelve a brillar.";
+            m3.rewardPoints = 140;
+            m3.restorationBonus = 3f;
+            m3.objectives.Add(new MissionObjective { type = ObjectiveType.CollectTrash, wasteType = WasteType.Glass, requiredAmount = 4 });
+            m3.objectives.Add(new MissionObjective { type = ObjectiveType.SortCorrectly, wasteType = WasteType.Hazardous, requiredAmount = 4 });
+
+            var m2 = ScriptableObject.CreateInstance<MissionData>();
+            m2.missionId = "l4_m2";
+            m2.title = "Cancha deportiva ecológica";
+            m2.startDialogue = "Los deportistas y familias dejaron restos orgánicos y papel cerca de la cancha. ¡Vamos por ellos!";
+            m2.completeDialogue = "¡Cancha y graderías limpias!";
+            m2.rewardPoints = 110;
+            m2.restorationBonus = 2.5f;
+            m2.nextMission = m3;
+            m2.objectives.Add(new MissionObjective { type = ObjectiveType.CollectTrash, wasteType = WasteType.Organic, requiredAmount = 5 });
+            m2.objectives.Add(new MissionObjective { type = ObjectiveType.SortCorrectly, wasteType = WasteType.Paper, requiredAmount = 4 });
+
+            var m1 = ScriptableObject.CreateInstance<MissionData>();
+            m1.missionId = "l4_m1";
+            m1.title = "Juegos y piscinas limpios";
+            m1.startDialogue = "Bienvenido al Parque Recreativo. Empieza recogiendo 5 plásticos cerca de los juegos y las piscinas.";
+            m1.completeDialogue = "¡Excelente comienzo! Ahora sigamos con la cancha.";
+            m1.rewardPoints = 90;
+            m1.restorationBonus = 2f;
+            m1.nextMission = m2;
+            m1.objectives.Add(new MissionObjective { type = ObjectiveType.CollectTrash, wasteType = WasteType.Plastic, requiredAmount = 5 });
+            m1.objectives.Add(new MissionObjective { type = ObjectiveType.SortCorrectly, wasteType = WasteType.Plastic, requiredAmount = 5 });
+
+            return new[] { m1 };
         }
     }
 }

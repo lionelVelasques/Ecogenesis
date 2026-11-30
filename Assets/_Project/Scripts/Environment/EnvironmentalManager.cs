@@ -28,11 +28,16 @@ namespace EcoGenesis.Environment
         {
             health = startingHealth;
             if (!balanceFromScene) return;
+            RecalculateTotalWeight();
+        }
 
-            TrashItem[] items = FindObjectsByType<TrashItem>(FindObjectsSortMode.None);
+        public void RecalculateTotalWeight()
+        {
+            totalWeight = 0f;
+            TrashItem[] items = FindObjectsByType<TrashItem>();
             foreach (TrashItem item in items)
             {
-                if (item.Data != null) totalWeight += item.Data.restorationWeight;
+                if (item != null && item.Data != null) totalWeight += item.Data.restorationWeight;
             }
         }
 

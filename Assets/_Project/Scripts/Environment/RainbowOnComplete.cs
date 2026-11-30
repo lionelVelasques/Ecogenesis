@@ -39,7 +39,7 @@ namespace EcoGenesis.Environment
 
         private static void Spawn()
         {
-            if (FindFirstObjectByType<RainbowOnComplete>() != null) return;
+            if (FindAnyObjectByType<RainbowOnComplete>() != null) return;
             new GameObject("RainbowOnComplete").AddComponent<RainbowOnComplete>();
         }
 
@@ -48,7 +48,7 @@ namespace EcoGenesis.Environment
 
         private void OnCompleted(LevelManager.LevelResult result)
         {
-            var player = FindFirstObjectByType<PlayerController>();
+            var player = FindAnyObjectByType<PlayerController>();
             if (player == null) return;
 
             Vector3 forward = Camera.main != null ? Camera.main.transform.forward : player.transform.forward;
