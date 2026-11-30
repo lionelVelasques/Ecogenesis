@@ -54,6 +54,11 @@ namespace EcoGenesis.Environment
         private float stageFrom;
         private float stageTo = 1f;
 
+        public float StartAt => startAt;
+        public float FullAt => fullAt;
+        public float PollutedScale => pollutedScale;
+        public float CleanScale => cleanScale;
+
         // ---------- API de configuración por código (la usa la herramienta del editor) ----------
 
         public void Configure(float start, float full, float pollutedSize, float cleanSize)
@@ -64,9 +69,45 @@ namespace EcoGenesis.Environment
             cleanScale = cleanSize;
         }
 
+        public void RemapRange(float newStart, float newFull, float currentHealth01)
+        {
+            startAt = Mathf.Clamp01(newStart);
+            fullAt = Mathf.Clamp(newFull, startAt + 0.05f, 1f);
+            OnHealthChanged(currentHealth01);
+            dirty = true;
+        }
+
         public void AddPart(Renderer renderer, Color polluted, Color clean)
         {
             parts.Add(new ColorPart { renderer = renderer, polluted = polluted, clean = clean });
+        }
+
+        public void ReplacePartColors(Renderer targetRenderer, Color newPolluted, Color newClean)
+        {
+            if (targetRenderer == null) return;
+            for (int i = 0; i < parts.Count; i++)
+            {
+                if (parts[i].renderer == targetRenderer)
+                {
+                    parts[i].polluted = newPolluted;
+                    parts[i].clean = newClean;
+                    dirty = true;
+                }
+            }
+        }
+
+        public void RefreshStagedPair(float currentHealth01)
+        {
+            baseScale = transform.localScale;
+            allRenderers = GetComponentsInChildren<Renderer>(true);
+            if (block == null) block = new MaterialPropertyBlock();
+            stageFrom = 0f;
+            stageTo = 1f;
+            DetectStagedPair();
+            OnHealthChanged(currentHealth01);
+            shown = target;
+            dirty = false;
+            Apply(shown);
         }
 
         public void AddLight(Light light, float pollutedIntensity, float cleanIntensity)
@@ -129,6 +170,11 @@ namespace EcoGenesis.Environment
             float eased = t * t * (3f - 2f * t);
 
             float scale = Mathf.Lerp(pollutedScale, cleanScale, eased);
+            if (cleanScale > pollutedScale && pollutedScale <= 0.05f && eased > 0.35f && eased < 1f)
+            {
+                float pop = Mathf.Sin(((eased - 0.35f) / 0.65f) * Mathf.PI) * 0.30f;
+                scale = Mathf.Max(scale, cleanScale * Mathf.Min(1.09f, eased + pop));
+            }
             transform.localScale = baseScale * scale;
             SetRenderersVisible(scale >= 0.02f);
 
