@@ -49,6 +49,15 @@ namespace EcoGenesis.Core
 
         public static readonly int[] MenuDisplayOrder = { 0, 3, 1, 2 };
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void ResetSessionLevelOnLaunch()
+        {
+            if (PlayerPrefs.GetInt("eco_autostart", 0) == 0)
+            {
+                PlayerPrefs.SetInt(ActiveLevelKey, 0);
+            }
+        }
+
         public static void SetActiveLevelIndex(int index)
         {
             PlayerPrefs.SetInt(ActiveLevelKey, index);

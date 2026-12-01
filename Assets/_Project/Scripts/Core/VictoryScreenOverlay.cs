@@ -319,7 +319,10 @@ namespace EcoGenesis.Core
             go.transform.position = cam.transform.position + cam.transform.forward * 4.5f + cam.transform.up * 1.4f;
 
             var ps = go.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
             var main = ps.main;
+            main.playOnAwake = false;
             main.useUnscaledTime = true;
             main.loop = false;
             main.duration = 2.5f;
@@ -364,6 +367,7 @@ namespace EcoGenesis.Core
             {
                 var mat = new Material(shader) { mainTexture = Texture2D.whiteTexture };
                 renderer.material = mat;
+                Destroy(mat, 4.6f);
             }
 
             ps.Play();

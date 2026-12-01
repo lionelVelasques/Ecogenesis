@@ -190,6 +190,20 @@ namespace EcoGenesis.Core
         private void ContinueGame()
         {
             string scene = SaveSystem.SavedSceneName();
+            int savedIndex = SaveSystem.SavedLevelIndex();
+            if (savedIndex >= 0)
+            {
+                if (savedIndex == currentIndex && scene == SceneManager.GetActiveScene().name)
+                {
+                    StartCoroutine(BeginPlay(true, false));
+                }
+                else
+                {
+                    LoadLevel(savedIndex, true);
+                }
+                return;
+            }
+
             if (string.IsNullOrEmpty(scene) || scene == SceneManager.GetActiveScene().name) StartCoroutine(BeginPlay(true, false));
             else StartCoroutine(LoadSceneRoutine(scene, true));
         }
@@ -222,7 +236,7 @@ namespace EcoGenesis.Core
             Time.timeScale = 1f;
             PlayerPrefs.SetInt(AutoStartKey, 0);
             LevelCatalog.SetActiveLevelIndex(0);
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneManager.LoadScene(LevelCatalog.Levels[0].scene);
         }
 
         private static void Quit()
