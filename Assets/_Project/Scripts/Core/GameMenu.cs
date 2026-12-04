@@ -37,7 +37,7 @@ namespace EcoGenesis.Core
         private GameObject mainPanel, levelsPanel, optionsPanel, creditsPanel, pausePanel, completePanel;
         private RectTransform mainButtons;
         private GameObject optionsReturn;
-        private TextMeshProUGUI qualityLabel, completeTitle, completePointsText, completeAccuracyText, completeTimeText;
+        private TextMeshProUGUI qualityLabel, cameraPrefLabel, completeTitle, completePointsText, completeAccuracyText, completeTimeText;
         private Image[] completeStars;
         private Button nextButton;
         private int currentIndex;
@@ -54,7 +54,7 @@ namespace EcoGenesis.Core
             hud = FindAnyObjectByType<GameHud>();
             level = FindAnyObjectByType<LevelManager>();
             orbitCenter = input != null ? input.transform : transform;
-            currentIndex = LevelCatalog.IndexOfScene(SceneManager.GetActiveScene().name);
+            currentIndex = LevelCatalog.ActiveIndex(SceneManager.GetActiveScene().name);
 
             EnsureEventSystem();
             BuildUi();
@@ -130,8 +130,9 @@ namespace EcoGenesis.Core
 
             if (hud != null)
             {
+                string badge = currentIndex >= 0 ? LevelCatalog.Levels[currentIndex].badge : "NIVEL";
                 string title = currentIndex >= 0 ? LevelCatalog.Levels[currentIndex].title : SceneManager.GetActiveScene().name;
-                hud.ShowBanner("NIVEL " + (currentIndex + 1), title);
+                hud.ShowBanner(badge, title);
             }
             yield return Fade(0f, 0.8f);
         }
@@ -165,6 +166,13 @@ namespace EcoGenesis.Core
             if (hud != null) hud.SetVisible(false);
             SetCursor(true);
 
+            // Evita pantalla doble cuando VictoryScreenOverlay está presente
+            if (FindAnyObjectByType<VictoryScreenOverlay>() != null)
+            {
+                ShowPanel(null);
+                return;
+            }
+
             completeTitle.text = result.title;
             for (int i = 0; i < completeStars.Length; i++)
                 completeStars[i].color = i < result.stars ? UiKit.Gold : new Color(1f, 1f, 1f, 0.16f);
@@ -173,6 +181,8 @@ namespace EcoGenesis.Core
             completePointsText.text = result.points.ToString();
             completeAccuracyText.text = Mathf.RoundToInt(result.accuracy * 100f) + "%";
             completeTimeText.text = minutes.ToString("00") + ":" + seconds.ToString("00");
+            if (result.newRecord) completeTimeText.text += "\n<size=60%><color=#F2C14E>¡NUEVO RÉCORD!</color></size>";
+            else if (result.bestSeconds > 0f) completeTimeText.text += "\n<size=60%>Récord " + LevelCatalog.FormatTime(result.bestSeconds) + "</size>";
             nextButton.gameObject.SetActive(result.hasNext);
             ShowPanel(completePanel);
         }
@@ -180,6 +190,20 @@ namespace EcoGenesis.Core
         private void ContinueGame()
         {
             string scene = SaveSystem.SavedSceneName();
+            int savedIndex = SaveSystem.SavedLevelIndex();
+            if (savedIndex >= 0)
+            {
+                if (savedIndex == currentIndex && scene == SceneManager.GetActiveScene().name)
+                {
+                    StartCoroutine(BeginPlay(true, false));
+                }
+                else
+                {
+                    LoadLevel(savedIndex, true);
+                }
+                return;
+            }
+
             if (string.IsNullOrEmpty(scene) || scene == SceneManager.GetActiveScene().name) StartCoroutine(BeginPlay(true, false));
             else StartCoroutine(LoadSceneRoutine(scene, true));
         }
@@ -193,6 +217,7 @@ namespace EcoGenesis.Core
         private void LoadLevel(int index, bool loadSave)
         {
             if (index < 0 || index >= LevelCatalog.Levels.Length) return;
+            LevelCatalog.SetActiveLevelIndex(index);
             StartCoroutine(LoadSceneRoutine(LevelCatalog.Levels[index].scene, loadSave));
         }
 
@@ -210,7 +235,8 @@ namespace EcoGenesis.Core
             if (save != null && state == State.Paused) save.Save(false);
             Time.timeScale = 1f;
             PlayerPrefs.SetInt(AutoStartKey, 0);
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            LevelCatalog.SetActiveLevelIndex(0);
+            SceneManager.LoadScene(LevelCatalog.Levels[0].scene);
         }
 
         private static void Quit()
@@ -391,62 +417,184 @@ namespace EcoGenesis.Core
 
             Image dim = UiKit.MakePanel(levelsPanel.transform, "Dim", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000f, 4000f), new Color(0f, 0.03f, 0.02f, 0.78f));
             dim.raycastTarget = true;
-            UiKit.MakeLabel(levelsPanel.transform, "SELECCIONAR NIVEL", 56f, UiKit.Cream, TextAlignmentOptions.Top, new Vector2(0.5f, 1f), new Vector2(0f, -56f), new Vector2(1200f, 80f), FontStyles.Bold);
+            UiKit.MakeLabel(levelsPanel.transform, "SELECCIONAR NIVEL", 54f, UiKit.Cream, TextAlignmentOptions.Top, new Vector2(0.5f, 1f), new Vector2(0f, -44f), new Vector2(1200f, 76f), FontStyles.Bold);
 
-            int count = LevelCatalog.Levels.Length;
-            for (int i = 0; i < count; i++)
+            int[] order = LevelCatalog.MenuDisplayOrder;
+            float cardW = 416f;
+            float cardH = 660f;
+            float spacing = 444f;
+            float innerPad = 22f;
+            float contentW = cardW - innerPad * 2f;
+            bool anyLocked = false;
+            bool anyCompleted = false;
+
+            for (int slot = 0; slot < order.Length; slot++)
             {
+                int i = order[slot];
                 LevelCatalog.Info info = LevelCatalog.Levels[i];
                 bool unlocked = LevelCatalog.IsUnlocked(i);
+                bool completed = LevelCatalog.IsCompleted(i);
+                if (!unlocked && !info.isFreeMode) anyLocked = true;
+                if (completed) anyCompleted = true;
                 int index = i;
 
-                float x = (i - (count - 1) * 0.5f) * 560f;
+                float x = (slot - (order.Length - 1) * 0.5f) * spacing;
                 if (unlocked)
                 {
-                    UiKit.MakeGlow(levelsPanel.transform, "Glow" + i, new Vector2(0.5f, 0.5f), new Vector2(x, -12f),
-                        new Vector2(576f, 696f), new Color(info.color.r, info.color.g, info.color.b, 0.28f), true);
+                    UiKit.MakeGlow(levelsPanel.transform, "Glow" + i, new Vector2(0.5f, 0.5f), new Vector2(x, -6f),
+                        new Vector2(cardW + 56f, cardH + 56f), new Color(info.color.r, info.color.g, info.color.b, 0.28f), true);
                 }
 
-                Image card = UiKit.MakeBorderedPanel(levelsPanel.transform, "Card" + i, new Vector2(0.5f, 0.5f), new Vector2(x, -12f),
-                    new Vector2(520f, 640f), UiKit.PanelSolid, unlocked ? UiKit.CardBorder : new Color(1f, 1f, 1f, 0.12f), 2f);
-                card.gameObject.AddComponent<UiEntrance>().delay = i * 0.08f;
+                Image card = UiKit.MakeBorderedPanel(levelsPanel.transform, "Card" + i, new Vector2(0.5f, 0.5f), new Vector2(x, -6f),
+                    new Vector2(cardW, cardH), UiKit.PanelSolid, unlocked ? UiKit.CardBorder : new Color(1f, 1f, 1f, 0.12f), 2f);
+                card.gameObject.AddComponent<UiEntrance>().delay = slot * 0.08f;
 
-                Image band = UiKit.MakePanel(card.transform, "Band", new Vector2(0.5f, 1f), new Vector2(0f, -2f), new Vector2(516f, 150f), unlocked ? info.color : new Color(0.26f, 0.29f, 0.28f, 1f));
+                Image band = UiKit.MakePanel(card.transform, "Band", new Vector2(0.5f, 1f), new Vector2(0f, -2f),
+                    new Vector2(cardW - 4f, 124f), unlocked ? info.color : new Color(0.26f, 0.29f, 0.28f, 1f));
                 band.raycastTarget = false;
-                UiKit.MakeLabel(band.transform, "NIVEL " + (i + 1), 24f, new Color(1f, 1f, 1f, 0.85f), TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(28f, -18f), new Vector2(300f, 34f), FontStyles.Bold);
-                UiKit.MakeLabel(band.transform, info.title, 40f, Color.white, TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(28f, -58f), new Vector2(470f, 60f), FontStyles.Bold);
-                UiKit.MakeLabel(card.transform, info.description, 25f, UiKit.Soft, TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(28f, -176f), new Vector2(464f, 210f));
+                UiKit.MakeLabel(band.transform, info.badge, 19f, new Color(1f, 1f, 1f, 0.88f), TextAlignmentOptions.TopLeft,
+                    new Vector2(0f, 1f), new Vector2(innerPad, -14f), new Vector2(contentW, 28f), FontStyles.Bold);
+                TextMeshProUGUI titleTmp = UiKit.MakeLabel(band.transform, info.title, 31f, Color.white, TextAlignmentOptions.TopLeft,
+                    new Vector2(0f, 1f), new Vector2(innerPad, -48f), new Vector2(contentW, 56f), FontStyles.Bold);
+                titleTmp.textWrappingMode = TextWrappingModes.NoWrap;
+                titleTmp.enableAutoSizing = true;
+                titleTmp.fontSizeMin = 23f;
+                titleTmp.fontSizeMax = 31f;
+
+                // Vista previa centrada dentro de marco redondeado con recorte proporcional
+                Color frameBorder = unlocked ? new Color(info.color.r, info.color.g, info.color.b, 0.72f) : new Color(1f, 1f, 1f, 0.14f);
+                Image frame = UiKit.MakeBorderedPanel(card.transform, "PreviewFrame", new Vector2(0.5f, 1f), new Vector2(0f, -138f),
+                    new Vector2(contentW, 198f), new Color(0.03f, 0.08f, 0.06f, 1f), frameBorder, 2f);
+                frame.raycastTarget = false;
+
+                RectTransform maskRt = UiKit.Stretch(frame.transform, "PreviewMask");
+                maskRt.offsetMin = new Vector2(2f, 2f);
+                maskRt.offsetMax = new Vector2(-2f, -2f);
+                Image maskImg = maskRt.gameObject.AddComponent<Image>();
+                maskImg.sprite = UiKit.Rounded;
+                maskImg.type = Image.Type.Sliced;
+                maskImg.color = Color.white;
+                maskImg.raycastTarget = false;
+                Mask mask = maskRt.gameObject.AddComponent<Mask>();
+                mask.showMaskGraphic = false;
+
+                RectTransform imgRt = UiKit.Stretch(maskRt, "PreviewImage");
+                RawImage raw = imgRt.gameObject.AddComponent<RawImage>();
+                Texture2D previewTex = LevelPreviewFactory.GetTexture(i);
+                raw.texture = previewTex;
+                raw.uvRect = LevelPreviewFactory.ComputeCoverUvRect(previewTex, contentW - 4f, 194f);
+                raw.color = unlocked ? Color.white : new Color(0.36f, 0.40f, 0.39f, 1f);
+                raw.raycastTarget = false;
+
+                if (!unlocked)
+                {
+                    Image lockPill = UiKit.MakeBorderedPanel(frame.transform, "LockBadge", new Vector2(0.5f, 0.5f), Vector2.zero,
+                        new Vector2(184f, 46f), new Color(0.04f, 0.08f, 0.06f, 0.88f), new Color(1f, 1f, 1f, 0.25f), 1.5f);
+                    lockPill.raycastTarget = false;
+                    UiKit.MakeIcon(lockPill.transform, UiKit.IconLock, new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(22f, 22f), UiKit.Cream);
+                    UiKit.MakeLabel(lockPill.transform, "BLOQUEADO", 17f, UiKit.Cream, TextAlignmentOptions.Left,
+                        new Vector2(0f, 0.5f), new Vector2(44f, 0f), new Vector2(128f, 28f), FontStyles.Bold);
+                }
+                else if (info.isFreeMode)
+                {
+                    Image freePill = UiKit.MakeBorderedPanel(frame.transform, "FreeBadge", new Vector2(1f, 1f), new Vector2(-10f, -10f),
+                        new Vector2(136f, 28f), new Color(0.06f, 0.20f, 0.22f, 0.90f), UiKit.Gold, 1.2f);
+                    freePill.raycastTarget = false;
+                    UiKit.MakeLabel(freePill.transform, "SIN BLOQUEO", 13f, UiKit.Gold, TextAlignmentOptions.Center,
+                        new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(124f, 22f), FontStyles.Bold);
+                }
+
+                TextMeshProUGUI desc = UiKit.MakeLabel(card.transform, info.description, 19f, UiKit.Soft, TextAlignmentOptions.TopLeft,
+                    new Vector2(0f, 1f), new Vector2(innerPad, -350f), new Vector2(contentW, 114f));
+                desc.textWrappingMode = TextWrappingModes.Normal;
+                desc.overflowMode = TextOverflowModes.Ellipsis;
 
                 int stars = LevelCatalog.Stars(i);
                 for (int s = 0; s < 3; s++)
-                    UiKit.MakeIcon(card.transform, UiKit.IconStar, new Vector2(0f, 0f), new Vector2(28f + s * 54f, 148f), new Vector2(42f, 42f), s < stars ? UiKit.Gold : new Color(1f, 1f, 1f, 0.16f));
+                {
+                    UiKit.MakeIcon(card.transform, UiKit.IconStar, new Vector2(0f, 0f), new Vector2(innerPad + s * 46f, 144f),
+                        new Vector2(36f, 36f), s < stars ? UiKit.Gold : new Color(1f, 1f, 1f, 0.16f));
+                }
 
-                string status = !unlocked ? "Completa el nivel anterior" : (LevelCatalog.IsCompleted(i) ? "Completado" : "Disponible");
-                UiKit.MakeLabel(card.transform, status, 24f, unlocked ? UiKit.GreenLight : UiKit.Cream, TextAlignmentOptions.BottomLeft, new Vector2(0f, 0f), new Vector2(28f, 104f), new Vector2(464f, 34f));
+                float best = LevelCatalog.BestTime(i);
+                string status = !unlocked
+                    ? (i == 1 ? "Completa el Nivel 1" : "Completa el Nivel 2")
+                    : (completed
+                        ? (best > 0f ? "Completado · Récord " + LevelCatalog.FormatTime(best) : "Completado")
+                        : (info.isFreeMode ? "Libre · Juega sin desbloquear" : "Disponible"));
+                TextMeshProUGUI statusTmp = UiKit.MakeLabel(card.transform, status, 19f, unlocked ? UiKit.GreenLight : UiKit.Cream,
+                    TextAlignmentOptions.BottomLeft, new Vector2(0f, 0f), new Vector2(innerPad, 100f), new Vector2(contentW, 32f));
+                statusTmp.textWrappingMode = TextWrappingModes.NoWrap;
+                statusTmp.enableAutoSizing = true;
+                statusTmp.fontSizeMin = 15f;
+                statusTmp.fontSizeMax = 19f;
 
-                Button play = UiKit.MakeButton(card.transform, unlocked ? "Jugar nivel" : "Bloqueado", new Vector2(0.5f, 0f), new Vector2(0f, 28f), new Vector2(440f, 64f),
-                    () => LoadLevel(index, false), unlocked ? info.color : UiKit.Green, 28f, TextAlignmentOptions.Center, UiKit.Cream, 24f,
-                    unlocked ? UiKit.IconPlay : null, UiKit.Cream);
+                string playLabel = !unlocked ? "Bloqueado" : (info.isFreeMode ? "Jugar parque" : "Jugar nivel");
+                Button play = UiKit.MakeButton(card.transform, playLabel, new Vector2(0.5f, 0f), new Vector2(0f, 24f), new Vector2(cardW - 48f, 62f),
+                    () => LoadLevel(index, false), unlocked ? info.color : UiKit.Green, 24f, TextAlignmentOptions.Center, UiKit.Cream, 22f,
+                    unlocked ? UiKit.IconPlay : UiKit.IconLock, UiKit.Cream);
                 play.interactable = unlocked;
             }
 
-            UiKit.MakeButton(levelsPanel.transform, "Volver al menú", new Vector2(0.5f, 0f), new Vector2(0f, 44f), new Vector2(360f, 62f), () => ShowPanel(mainPanel), UiKit.ButtonSecondary, 26f);
+            // Botones inferiores centrados dinámicamente
+            string[] btnLabels = new string[3];
+            float[] btnWidths = new float[3];
+            Color[] btnTints = new Color[3];
+            UnityEngine.Events.UnityAction[] btnActions = new UnityEngine.Events.UnityAction[3];
+            int btnCount = 0;
+
+            btnLabels[btnCount] = "Volver al menú";
+            btnWidths[btnCount] = 280f;
+            btnTints[btnCount] = UiKit.ButtonSecondary;
+            btnActions[btnCount] = () => ShowPanel(mainPanel);
+            btnCount++;
+
+            if (anyLocked)
+            {
+                btnLabels[btnCount] = "Desbloquear todos [U]";
+                btnWidths[btnCount] = 310f;
+                btnTints[btnCount] = UiKit.Green;
+                btnActions[btnCount] = () => { LevelCatalog.UnlockAll(); RefreshLevels(); };
+                btnCount++;
+            }
+
+            if (anyCompleted)
+            {
+                btnLabels[btnCount] = "Reiniciar progreso";
+                btnWidths[btnCount] = 280f;
+                btnTints[btnCount] = UiKit.ButtonExit;
+                btnActions[btnCount] = () => { LevelCatalog.ResetProgress(); RefreshLevels(); };
+                btnCount++;
+            }
+
+            const float gap = 24f;
+            float totalW = gap * (btnCount - 1);
+            for (int b = 0; b < btnCount; b++) totalW += btnWidths[b];
+            float cursorX = -totalW * 0.5f;
+            for (int b = 0; b < btnCount; b++)
+            {
+                float bx = cursorX + btnWidths[b] * 0.5f;
+                UiKit.MakeButton(levelsPanel.transform, btnLabels[b], new Vector2(0.5f, 0f), new Vector2(bx, 36f),
+                    new Vector2(btnWidths[b], 58f), btnActions[b], btnTints[b], 22f);
+                cursorX += btnWidths[b] + gap;
+            }
         }
 
         private GameObject BuildOptions(Transform parent)
         {
             GameObject p = UiKit.Stretch(parent, "Options").gameObject;
             AddDim(p.transform);
-            UiKit.MakeGlow(p.transform, "Glow", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(964f, 784f), new Color(0.32f, 0.88f, 0.52f, 0.28f), true);
-            Image card = UiKit.MakeBorderedPanel(p.transform, "Card", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900f, 720f), UiKit.PanelSolid, UiKit.CardBorder, 2.5f);
+            UiKit.MakeGlow(p.transform, "Glow", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(964f, 884f), new Color(0.32f, 0.88f, 0.52f, 0.28f), true);
+            Image card = UiKit.MakeBorderedPanel(p.transform, "Card", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(900f, 820f), UiKit.PanelSolid, UiKit.CardBorder, 2.5f);
             card.gameObject.AddComponent<UiEntrance>();
             AddModalHeader(card.transform, "CONFIGURACIÓN", UiKit.IconSliders, "OPCIONES", 900f, 48f);
 
-            AddOptionRow(card.transform, "Volumen general", -184f, GameSettings.Master, GameSettings.SetMaster);
-            AddOptionRow(card.transform, "Música", -272f, GameSettings.Music, GameSettings.SetMusic);
-            AddOptionRow(card.transform, "Efectos y ambiente", -360f, GameSettings.Effects, GameSettings.SetEffects);
+            AddOptionRow(card.transform, "Volumen general", -170f, GameSettings.Master, GameSettings.SetMaster);
+            AddOptionRow(card.transform, "Música", -250f, GameSettings.Music, GameSettings.SetMusic);
+            AddOptionRow(card.transform, "Efectos y ambiente", -330f, GameSettings.Effects, GameSettings.SetEffects);
+            AddOptionRow(card.transform, "Sensibilidad ratón", -410f, GameSettings.Sensitivity01, GameSettings.SetSensitivity01);
 
-            Image qualityRow = UiKit.MakePanel(card.transform, "QualityRow", new Vector2(0.5f, 1f), new Vector2(0f, -456f),
+            Image qualityRow = UiKit.MakePanel(card.transform, "QualityRow", new Vector2(0.5f, 1f), new Vector2(0f, -496f),
                 new Vector2(804f, 76f), new Color(0f, 0f, 0f, 0.26f));
             UiKit.MakeLabel(qualityRow.transform, "Calidad gráfica", 28f, UiKit.Cream, TextAlignmentOptions.Left,
                 new Vector2(0f, 0.5f), new Vector2(24f, 0f), new Vector2(340f, 44f), FontStyles.Bold);
@@ -455,7 +603,16 @@ namespace EcoGenesis.Core
             qualityLabel = quality.GetComponentInChildren<TextMeshProUGUI>();
             qualityLabel.text = QualitySettings.names[QualitySettings.GetQualityLevel()];
 
-            UiKit.MakeButton(card.transform, "Volver", new Vector2(0.5f, 0f), new Vector2(0f, 40f), new Vector2(380f, 62f),
+            Image camRow = UiKit.MakePanel(card.transform, "CameraPrefRow", new Vector2(0.5f, 1f), new Vector2(0f, -582f),
+                new Vector2(804f, 76f), new Color(0f, 0f, 0f, 0.26f));
+            UiKit.MakeLabel(camRow.transform, "Cámara inicial", 28f, UiKit.Cream, TextAlignmentOptions.Left,
+                new Vector2(0f, 0.5f), new Vector2(24f, 0f), new Vector2(340f, 44f), FontStyles.Bold);
+            Button camBtn = UiKit.MakeButton(camRow.transform, "", new Vector2(1f, 0.5f), new Vector2(-18f, 0f),
+                new Vector2(380f, 52f), ToggleCameraPref, UiKit.Green, 24f);
+            cameraPrefLabel = camBtn.GetComponentInChildren<TextMeshProUGUI>();
+            cameraPrefLabel.text = GameSettings.PreferFirstPerson ? "Primera Persona (FPS)" : "Tercera Persona (3D)";
+
+            UiKit.MakeButton(card.transform, "Volver", new Vector2(0.5f, 0f), new Vector2(0f, 36f), new Vector2(380f, 62f),
                 CloseOptions, UiKit.ButtonSecondary, 27f);
             return p;
         }
@@ -484,6 +641,16 @@ namespace EcoGenesis.Core
             int next = (QualitySettings.GetQualityLevel() + 1) % QualitySettings.names.Length;
             QualitySettings.SetQualityLevel(next, true);
             qualityLabel.text = QualitySettings.names[next];
+        }
+
+        private void ToggleCameraPref()
+        {
+            bool next = !GameSettings.PreferFirstPerson;
+            GameSettings.SetPreferFirstPerson(next);
+            if (cameraPrefLabel != null)
+            {
+                cameraPrefLabel.text = next ? "Primera Persona (FPS)" : "Tercera Persona (3D)";
+            }
         }
 
         private GameObject BuildCredits(Transform parent)
@@ -605,7 +772,7 @@ namespace EcoGenesis.Core
 
             // Botones de acción inferiores
             nextButton = UiKit.MakeButton(card.transform, "Siguiente nivel", new Vector2(0.5f, 0f), new Vector2(0f, 186f), new Vector2(490f, 68f),
-                () => LoadLevel(currentIndex + 1, false), UiKit.GreenVibrant, 29f, TextAlignmentOptions.Left, UiKit.Cream, 26f,
+                () => { int next = LevelCatalog.NextLevelIndex(currentIndex); if (next >= 0) LoadLevel(next, false); }, UiKit.GreenVibrant, 29f, TextAlignmentOptions.Left, UiKit.Cream, 26f,
                 UiKit.IconPlay, UiKit.Ink, UiKit.Gold);
             AttachShimmer(nextButton, 490f);
 

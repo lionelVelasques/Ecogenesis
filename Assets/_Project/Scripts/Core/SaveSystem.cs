@@ -28,6 +28,7 @@ namespace EcoGenesis.Core
         {
             public int version = 1;
             public string scene;
+            public int levelIndex = -1;
             public float health;
             public int points;
             public Vector3 playerPosition;
@@ -67,6 +68,24 @@ namespace EcoGenesis.Core
             catch (Exception) { return null; }
         }
 
+        /// <summary>Índice en LevelCatalog de la partida guardada (distingue Nivel 1 y Modo Libre), o -1 si no hay.</summary>
+        public static int SavedLevelIndex()
+        {
+            if (!File.Exists(FilePath)) return -1;
+            try
+            {
+                SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(FilePath));
+                if (data == null || string.IsNullOrEmpty(data.scene)) return -1;
+                if (data.levelIndex >= 0 && data.levelIndex < LevelCatalog.Levels.Length &&
+                    LevelCatalog.Levels[data.levelIndex].scene == data.scene)
+                {
+                    return data.levelIndex;
+                }
+                return LevelCatalog.IndexOfScene(data.scene);
+            }
+            catch (Exception) { return -1; }
+        }
+
         private void OnEnable() => GameEvents.MissionCompleted += OnMissionCompleted;
         private void OnDisable() => GameEvents.MissionCompleted -= OnMissionCompleted;
 
@@ -93,16 +112,18 @@ namespace EcoGenesis.Core
 
         public void Save(bool announce = true)
         {
+            string activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             var data = new SaveData
             {
-                scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
+                scene = activeScene,
+                levelIndex = LevelCatalog.ActiveIndex(activeScene),
                 health = environment.Health,
                 points = score.Points,
                 playerPosition = player.transform.position,
                 playerYaw = player.transform.eulerAngles.y
             };
 
-            foreach (TrashItem item in FindObjectsByType<TrashItem>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (TrashItem item in FindObjectsByType<TrashItem>(FindObjectsInactive.Include))
             {
                 if (!item.gameObject.activeSelf) data.collected.Add(item.name);
             }
@@ -125,7 +146,7 @@ namespace EcoGenesis.Core
             if (data == null) return false;
 
             var collected = new HashSet<string>(data.collected);
-            foreach (TrashItem item in FindObjectsByType<TrashItem>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (TrashItem item in FindObjectsByType<TrashItem>(FindObjectsInactive.Include))
             {
                 if (collected.Contains(item.name)) item.gameObject.SetActive(false);
             }

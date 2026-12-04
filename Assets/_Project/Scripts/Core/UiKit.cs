@@ -206,7 +206,7 @@ namespace EcoGenesis.Core
         public static readonly Color Ink = Hex("#14261B");
 
         private static Sprite rounded, circle, gradient, glow;
-        private static Sprite iconPlay, iconGrid, iconSliders, iconInfo, iconPower, iconLeaf, iconStar, iconSave, iconRefresh;
+        private static Sprite iconPlay, iconGrid, iconSliders, iconInfo, iconPower, iconLeaf, iconStar, iconSave, iconRefresh, iconLock;
 
         public static Sprite Rounded { get { if (rounded == null) rounded = BuildRounded(64, 20, true); return rounded; } }
         public static Sprite Circle { get { if (circle == null) circle = BuildRounded(64, 32, false); return circle; } }
@@ -275,6 +275,20 @@ namespace EcoGenesis.Core
             if (ang > 0.25f && ang < 1.15f) ring = 1f;
             float arrow = SdTriangle(p, new Vector2(0.54f, 0.30f), new Vector2(0.26f, 0.04f), new Vector2(0.68f, -0.02f)) - 0.03f;
             return Mathf.Min(ring, arrow);
+        });
+
+        public static Sprite IconLock => iconLock ??= BuildIcon(64, p =>
+        {
+            float body = SdBox(p - new Vector2(0f, -0.24f), new Vector2(0.36f, 0.27f)) - 0.08f;
+            float holeDot = (p - new Vector2(0f, -0.18f)).magnitude - 0.095f;
+            float holeSlot = SdSegment(p, new Vector2(0f, -0.18f), new Vector2(0f, -0.37f)) - 0.048f;
+            float dBody = Mathf.Max(body, -Mathf.Min(holeDot, holeSlot));
+            Vector2 sp = p - new Vector2(0f, 0.26f);
+            float arch = Mathf.Abs(sp.magnitude - 0.24f) - 0.068f;
+            if (sp.y < 0f) arch = 1f;
+            float legL = SdSegment(p, new Vector2(-0.24f, 0.26f), new Vector2(-0.24f, 0.04f)) - 0.068f;
+            float legR = SdSegment(p, new Vector2(0.24f, 0.26f), new Vector2(0.24f, 0.04f)) - 0.068f;
+            return Mathf.Min(dBody, Mathf.Min(arch, Mathf.Min(legL, legR)));
         });
 
         public static Sprite Gradient
@@ -514,6 +528,7 @@ namespace EcoGenesis.Core
             t.color = color;
             t.alignment = align;
             t.fontStyle = style;
+            t.textWrappingMode = TextWrappingModes.Normal;
             t.raycastTarget = false;
             return t;
         }

@@ -21,6 +21,9 @@ namespace EcoGenesis.Core
             public float accuracy;
             public float seconds;
             public bool hasNext;
+            /// <summary>Mejor tiempo del nivel (ya incluye esta partida si fue récord).</summary>
+            public float bestSeconds;
+            public bool newRecord;
         }
 
         public static event Action<LevelResult> Completed;
@@ -28,6 +31,10 @@ namespace EcoGenesis.Core
         /// <summary>Lo activa el menú cuando empieza la partida (el tiempo no corre en los menús).</summary>
         public bool Running { get; set; }
         public int Index { get; private set; }
+        /// <summary>Segundos jugados en este nivel (para el cronómetro del HUD).</summary>
+        public float Elapsed => elapsed;
+        /// <summary>True cuando el nivel ya se completó.</summary>
+        public bool IsDone => done;
 
         private EnvironmentalManager environment;
         private ScoreManager score;
@@ -39,15 +46,15 @@ namespace EcoGenesis.Core
 
         private void Awake()
         {
-            Index = LevelCatalog.IndexOfScene(SceneManager.GetActiveScene().name);
+            Index = LevelCatalog.ActiveIndex(SceneManager.GetActiveScene().name);
         }
 
         private void Start()
         {
-            environment = FindFirstObjectByType<EnvironmentalManager>();
-            score = FindFirstObjectByType<ScoreManager>();
-            inventory = FindFirstObjectByType<PlayerInventory>();
-            startingTrash = FindObjectsByType<TrashItem>(FindObjectsSortMode.None).Length;
+            environment = FindAnyObjectByType<EnvironmentalManager>();
+            score = FindAnyObjectByType<ScoreManager>();
+            inventory = FindAnyObjectByType<PlayerInventory>();
+            startingTrash = FindObjectsByType<TrashItem>().Length;
         }
 
         private void Update()
@@ -59,7 +66,7 @@ namespace EcoGenesis.Core
             if (checkTimer > 0f) return;
             checkTimer = 0.5f;
 
-            int remaining = FindObjectsByType<TrashItem>(FindObjectsSortMode.None).Length;
+            int remaining = FindObjectsByType<TrashItem>().Length;
             bool carrying = inventory != null && inventory.Items.Count > 0;
             if (startingTrash > 0 && remaining == 0 && !carrying) Finish();
         }
@@ -72,6 +79,7 @@ namespace EcoGenesis.Core
             float accuracy = score != null ? score.Accuracy01 : 1f;
             int stars = accuracy >= 0.9f ? 3 : (accuracy >= 0.7f ? 2 : 1);
             if (Index >= 0) LevelCatalog.SaveResult(Index, stars);
+            bool newRecord = Index >= 0 && LevelCatalog.SaveBestTime(Index, elapsed);
 
             Completed?.Invoke(new LevelResult
             {
@@ -81,7 +89,9 @@ namespace EcoGenesis.Core
                 points = score != null ? score.Points : 0,
                 accuracy = accuracy,
                 seconds = elapsed,
-                hasNext = Index >= 0 && Index + 1 < LevelCatalog.Levels.Length
+                hasNext = LevelCatalog.NextLevelIndex(Index) >= 0,
+                bestSeconds = Index >= 0 ? LevelCatalog.BestTime(Index) : elapsed,
+                newRecord = newRecord
             });
         }
     }

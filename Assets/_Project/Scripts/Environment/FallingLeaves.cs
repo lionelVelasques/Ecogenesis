@@ -32,7 +32,7 @@ namespace EcoGenesis.Environment
 
         private static void Spawn()
         {
-            if (FindFirstObjectByType<FallingLeaves>() != null) return;
+            if (FindAnyObjectByType<FallingLeaves>() != null) return;
             new GameObject("FallingLeaves").AddComponent<FallingLeaves>();
         }
 
@@ -130,7 +130,7 @@ namespace EcoGenesis.Environment
         {
             if (target == null)
             {
-                var player = FindFirstObjectByType<PlayerController>();
+                var player = FindAnyObjectByType<PlayerController>();
                 if (player != null) target = player.transform;
             }
             if (target != null) transform.position = target.position;
