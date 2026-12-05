@@ -94307,6 +94307,75 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1051468159}
   m_Mesh: {fileID: 4300000, guid: 602b7dd6389d0d7438e469bd7bf967bd, type: 2}
+--- !u!1001 &1052000807
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 281202233162583191, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_Name
+      value: Echeveria 1 Yellow
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.1273
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1273
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.1273
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 20.932453
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00000010578739
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -32.18883
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6634071712197364334, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a7a046a252633c74c846b8ea7a8c7b1e, type: 3}
 --- !u!1 &1052283110
 GameObject:
   m_ObjectHideFlags: 0
@@ -100431,15 +100500,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3184073390284259152, guid: af372b69c9c8e4d459bd6e3a37b802c1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.9546
+      value: 1.6643614
       objectReference: {fileID: 0}
     - target: {fileID: 3184073390284259152, guid: af372b69c9c8e4d459bd6e3a37b802c1, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.9546
+      value: 1.6643614
       objectReference: {fileID: 0}
     - target: {fileID: 3184073390284259152, guid: af372b69c9c8e4d459bd6e3a37b802c1, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.9546
+      value: 1.6643614
       objectReference: {fileID: 0}
     - target: {fileID: 3184073390284259152, guid: af372b69c9c8e4d459bd6e3a37b802c1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -193382,3 +193451,4 @@ SceneRoots:
   - {fileID: 536429179}
   - {fileID: 1094907735}
   - {fileID: 1953603817}
+  - {fileID: 1052000807}
