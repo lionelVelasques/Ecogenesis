@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: NatureAssetCatalog
+  m_EditorClassIdentifier: Assembly-CSharp:EcoGenesis.Environment:NatureAssetCatalog
+  commonTrees:
+  - {fileID: 919132149155446097, guid: 588efd8353c377941aa56db1a99fedeb, type: 3}
+  - {fileID: 919132149155446097, guid: 084d3ee0377078a4289be2f2eb6477e4, type: 3}
+  - {fileID: 919132149155446097, guid: 61dd14750d432d3488860844076da15d, type: 3}
+  - {fileID: 919132149155446097, guid: 3ae6d851da8ad9b4b871cbf899ef5ba0, type: 3}
+  - {fileID: 919132149155446097, guid: 287f6fe6bda3eb4498c426172bfeacd7, type: 3}
+  twistedTrees:
+  - {fileID: 919132149155446097, guid: 25eca015693d5f54283a8b23265cb55c, type: 3}
+  - {fileID: 919132149155446097, guid: 3e377699278390f45809df9994f9240c, type: 3}
+  - {fileID: 919132149155446097, guid: 5d38323b9775c0247b4813e83ed91f63, type: 3}
+  - {fileID: 919132149155446097, guid: cc2ef9306c7dbe54d8a692cdf088da8e, type: 3}
+  - {fileID: 919132149155446097, guid: 738ecc99b5f4f5943be781493624a45a, type: 3}
+  pines:
+  - {fileID: 919132149155446097, guid: 55a84f199ac27f44689ceaf6c6e804ee, type: 3}
+  - {fileID: 919132149155446097, guid: f285d867bf9f33c40b0409b28a066393, type: 3}
+  - {fileID: 919132149155446097, guid: b33f76e1cff02af4993a8b95a8cfe3e6, type: 3}
+  - {fileID: 919132149155446097, guid: 05b1026b1b125164da9b2e53fc65c98e, type: 3}
+  - {fileID: 919132149155446097, guid: 40d2173f2129d1d4bae9aaa590de4027, type: 3}
+  deadTrees:
+  - {fileID: 919132149155446097, guid: 5bc9b1804443bd7468ee38c7a5d4934a, type: 3}
+  - {fileID: 919132149155446097, guid: 3b5d1acb214358540a7e63b0bd5973c1, type: 3}
+  - {fileID: 919132149155446097, guid: ff3dab16c13281f44be039c0d3843af2, type: 3}
+  - {fileID: 919132149155446097, guid: d3b9553c70868b94ebb4bbd89cfe42ec, type: 3}
+  - {fileID: 919132149155446097, guid: f2d15c2301b5605478f230c99810bfa4, type: 3}
+  bushes:
+  - {fileID: 919132149155446097, guid: f73a1d99a73c00848aef40dafd11699a, type: 3}
+  flowerBushes:
+  - {fileID: 919132149155446097, guid: 6c7c1cd58fe3f624b82d17a406e268ee, type: 3}
+  flowers:
+  - {fileID: 919132149155446097, guid: e3fa44a45005078488f67c2f4a9f44a3, type: 3}
+  - {fileID: 919132149155446097, guid: 5383188eaf276e94f91c16a947a5a79f, type: 3}
+  - {fileID: 919132149155446097, guid: d38cfde7d795e414ea04aa745390a9fd, type: 3}
+  - {fileID: 919132149155446097, guid: f4384169a9c1e65479ceb9cb790c68a2, type: 3}
+  grass:
+  - {fileID: 919132149155446097, guid: 7b159ffddc4370540b64e84e72f45191, type: 3}
+  - {fileID: 919132149155446097, guid: ee61829009b500e4a8a34a23ca9a0d8a, type: 3}
+  - {fileID: 919132149155446097, guid: 02e3abf3e759b324293278140f6a6455, type: 3}
+  - {fileID: 919132149155446097, guid: 5ff8915418e403f428ec4a00f6eb897c, type: 3}
+  - {fileID: 919132149155446097, guid: 3636296a43ac9ac449f21735150221bd, type: 3}
+  - {fileID: 919132149155446097, guid: 9c1e506e0b240cd4d84618b722304174, type: 3}
+  ferns:
+  - {fileID: 919132149155446097, guid: 28e7d0a65e27a1c42ae15866d37e83ba, type: 3}
+  - {fileID: 919132149155446097, guid: 3de3261433104fa4aad14af81714c287, type: 3}
+  - {fileID: 919132149155446097, guid: 26aa2fe1ad5291c4ca0cc494f37d5d5c, type: 3}
+  - {fileID: 919132149155446097, guid: 298541c125fd11141b78f97014d035cd, type: 3}
+  - {fileID: 919132149155446097, guid: 358dfc9c6874df647832e5c2e3b981a8, type: 3}
+  rocks:
+  - {fileID: 919132149155446097, guid: ed86c83be1ce947418c37bb685be18c8, type: 3}
+  - {fileID: 919132149155446097, guid: 1552e26648274ff4db1683e179c700b8, type: 3}
+  - {fileID: 919132149155446097, guid: 1a5cefb00ac1ec74ab0deb1ee77e0b10, type: 3}

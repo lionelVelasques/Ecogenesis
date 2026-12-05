@@ -20,8 +20,11 @@ namespace EcoGenesis.Core
     {
         private enum State { Menu, Playing, Paused, Complete }
 
-        private const string AutoStartKey = "eco_autostart";
-        private const string LoadKey = "eco_loadsave";
+        // Solo se omite el menú al cargar un nivel desde esta sesión.
+        private static bool? pendingLevelLoad;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetMenuStart() => pendingLevelLoad = null;
 
         private State state = State.Menu;
         private PlayerInputReader input;
@@ -37,16 +40,12 @@ namespace EcoGenesis.Core
         private GameObject mainPanel, levelsPanel, optionsPanel, creditsPanel, pausePanel, completePanel;
         private RectTransform mainButtons;
         private GameObject optionsReturn;
-<<<<<<< Updated upstream
         private TextMeshProUGUI qualityLabel, completeTitle, completePointsText, completeAccuracyText, completeTimeText;
-=======
         private CharacterAppearance character;
         private GameObject charactersPanel;
         private TextMeshProUGUI characterLabel;
         private Image[] portraitCards;
         private TextMeshProUGUI[] portraitStatus;
-        private TextMeshProUGUI qualityLabel, cameraPrefLabel, completeTitle, completePointsText, completeAccuracyText, completeTimeText;
->>>>>>> Stashed changes
         private Image[] completeStars;
         private Button nextButton;
         private int currentIndex;
@@ -81,15 +80,10 @@ namespace EcoGenesis.Core
         {
             if (hud != null) hud.SetVisible(false);
 
-#if UNITY_EDITOR
-            // En el editor de Unity, iniciar directamente la partida para probar sin trabas
-            StartCoroutine(BeginPlay(false, false));
-#else
-            if (PlayerPrefs.GetInt(AutoStartKey, 0) == 1)
+            if (pendingLevelLoad.HasValue)
             {
-                bool load = PlayerPrefs.GetInt(LoadKey, 0) == 1;
-                PlayerPrefs.SetInt(AutoStartKey, 0);
-                PlayerPrefs.SetInt(LoadKey, 0);
+                bool load = pendingLevelLoad.Value;
+                pendingLevelLoad = null;
                 StartCoroutine(BeginPlay(load, true));
             }
             else
@@ -98,7 +92,6 @@ namespace EcoGenesis.Core
                 ShowPanel(mainPanel);
                 StartCoroutine(Fade(0f, 1.2f));
             }
-#endif
         }
 
         private void Update()
@@ -216,9 +209,8 @@ namespace EcoGenesis.Core
         private IEnumerator LoadSceneRoutine(string scene, bool loadSave)
         {
             Time.timeScale = 1f;
-            PlayerPrefs.SetInt(AutoStartKey, 1);
-            PlayerPrefs.SetInt(LoadKey, loadSave ? 1 : 0);
             yield return Fade(1f, 0.45f);
+            pendingLevelLoad = loadSave;
             SceneManager.LoadScene(scene);
         }
 
@@ -226,7 +218,7 @@ namespace EcoGenesis.Core
         {
             if (save != null && state == State.Paused) save.Save(false);
             Time.timeScale = 1f;
-            PlayerPrefs.SetInt(AutoStartKey, 0);
+            pendingLevelLoad = null;
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
@@ -473,19 +465,7 @@ namespace EcoGenesis.Core
             qualityLabel = quality.GetComponentInChildren<TextMeshProUGUI>();
             qualityLabel.text = QualitySettings.names[QualitySettings.GetQualityLevel()];
 
-<<<<<<< Updated upstream
-            UiKit.MakeButton(card.transform, "Volver", new Vector2(0.5f, 0f), new Vector2(0f, 40f), new Vector2(380f, 62f),
-=======
-            Image camRow = UiKit.MakePanel(card.transform, "CameraPrefRow", new Vector2(0.5f, 1f), new Vector2(0f, -582f),
-                new Vector2(804f, 76f), new Color(0f, 0f, 0f, 0.26f));
-            UiKit.MakeLabel(camRow.transform, "Cámara inicial", 28f, UiKit.Cream, TextAlignmentOptions.Left,
-                new Vector2(0f, 0.5f), new Vector2(24f, 0f), new Vector2(340f, 44f), FontStyles.Bold);
-            Button camBtn = UiKit.MakeButton(camRow.transform, "", new Vector2(1f, 0.5f), new Vector2(-18f, 0f),
-                new Vector2(380f, 52f), ToggleCameraPref, UiKit.Green, 24f);
-            cameraPrefLabel = camBtn.GetComponentInChildren<TextMeshProUGUI>();
-            cameraPrefLabel.text = GameSettings.PreferFirstPerson ? "Primera Persona (FPS)" : "Tercera Persona (3D)";
-
-            Image characterRow = UiKit.MakePanel(card.transform, "CharacterRow", new Vector2(0.5f, 1f), new Vector2(0f, -666f),
+            Image characterRow = UiKit.MakePanel(card.transform, "CharacterRow", new Vector2(0.5f, 1f), new Vector2(0f, -546f),
                 new Vector2(804f, 60f), new Color(0f, 0f, 0f, 0.26f));
             UiKit.MakeLabel(characterRow.transform, "Personaje", 28f, UiKit.Cream, TextAlignmentOptions.Left,
                 new Vector2(0f, 0.5f), new Vector2(24f, 0f), new Vector2(340f, 44f), FontStyles.Bold);
@@ -493,8 +473,7 @@ namespace EcoGenesis.Core
                 new Vector2(-18f, 0f), new Vector2(380f, 48f), () => ShowPanel(charactersPanel), UiKit.Green, 24f);
             characterLabel = choose.GetComponentInChildren<TextMeshProUGUI>();
 
-            UiKit.MakeButton(card.transform, "Volver", new Vector2(0.5f, 0f), new Vector2(0f, 22f), new Vector2(380f, 62f),
->>>>>>> Stashed changes
+            UiKit.MakeButton(card.transform, "Volver", new Vector2(0.5f, 0f), new Vector2(0f, 40f), new Vector2(380f, 62f),
                 CloseOptions, UiKit.ButtonSecondary, 27f);
             return p;
         }
