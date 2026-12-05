@@ -5,7 +5,7 @@ namespace EcoGenesis.Player
 {
     /// <summary>
     /// Sistema de partículas de polvo y huellas dinámicas:
-    /// - Suelta pequeñas motas de polvo suave bajo los pies del personaje al esprintar.
+    /// - Alterna pisadas sobre el suelo según la distancia recorrida caminando o corriendo.
     /// - Genera una ráfaga de polvo circular cuando el jugador aterriza tras un salto.
     /// - Auto-instanciable al cargar cualquier escena (cero configuración manual).
     /// </summary>
@@ -16,8 +16,10 @@ namespace EcoGenesis.Player
         private ParticleSystem particleSystemRef;
         private static Texture2D dustTexture;
 
-        private bool wasGrounded = true;
-        private float stepTimer;
+        private Material dustMaterial;
+        private float airTime;
+        private float strideProgress;
+        private float footSide = 1f;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -50,6 +52,7 @@ namespace EcoGenesis.Player
         private void BuildParticleSystem()
         {
             particleSystemRef = gameObject.AddComponent<ParticleSystem>();
+            particleSystemRef.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
             var main = particleSystemRef.main;
             main.loop = false;
@@ -88,14 +91,19 @@ namespace EcoGenesis.Player
 
             // Material suave
             var renderer = particleSystemRef.GetComponent<ParticleSystemRenderer>();
-            Shader shader = Shader.Find("Particles/Standard Unlit") ?? Shader.Find("Sprites/Default");
+            Shader shader = Shader.Find("Sprites/Default");
             if (shader != null)
             {
-                var mat = new Material(shader);
+                dustMaterial = new Material(shader);
                 if (dustTexture == null) dustTexture = CreateSoftCircleTexture();
-                mat.mainTexture = dustTexture;
-                renderer.material = mat;
+                dustMaterial.mainTexture = dustTexture;
+                renderer.sharedMaterial = dustMaterial;
             }
+        }
+
+        private void OnDestroy()
+        {
+            if (dustMaterial != null) Destroy(dustMaterial);
         }
 
         private void LateUpdate()
@@ -107,39 +115,58 @@ namespace EcoGenesis.Player
                 if (player == null) return;
             }
 
-            bool isGrounded = controller != null ? controller.isGrounded : true;
-            Vector3 playerPos = player.transform.position;
-
-            // 1. Impacto al aterrizar de un salto
-            if (!wasGrounded && isGrounded)
+            if (controller == null || Time.deltaTime <= 0f) return;
+            if (!controller.isGrounded)
             {
-                EmitirPolvoAterrizaje(playerPos);
+                airTime += Time.deltaTime;
+                strideProgress = 0f;
+                return;
             }
-            wasGrounded = isGrounded;
 
-            // 2. Polvo continuo al correr
-            if (isGrounded && player.Speed01 > 0.45f)
+            Vector3 feet = controller.bounds.center;
+            feet.y = controller.bounds.min.y;
+            if (airTime > 0.15f) EmitirPolvoAterrizaje(GroundPoint(feet));
+            airTime = 0f;
+            Vector3 motion = Vector3.ProjectOnPlane(controller.velocity, Vector3.up);
+            float speed = motion.magnitude;
+            if (speed < 0.15f)
             {
-                stepTimer -= Time.deltaTime;
-                if (stepTimer <= 0f)
-                {
-                    stepTimer = Mathf.Lerp(0.25f, 0.14f, player.Speed01);
-                    EmitirPolvoPasos(playerPos);
-                }
+                strideProgress = 0f;
+                return;
+            }
+            float intensity = Mathf.Clamp01(speed / 6f);
+            strideProgress += speed * Time.deltaTime / Mathf.Lerp(0.65f, 1.45f, intensity);
+            if (strideProgress >= 1f)
+            {
+                strideProgress %= 1f;
+                Vector3 step = feet + player.transform.right * (0.13f * footSide) - motion.normalized * 0.12f;
+                EmitirPolvoPasos(GroundPoint(step), motion.normalized, intensity);
+                footSide = -footSide;
             }
         }
 
-        private void EmitirPolvoPasos(Vector3 pos)
+        private static Vector3 GroundPoint(Vector3 foot)
         {
-            Vector3 spawnPos = pos + Vector3.up * 0.05f - player.transform.forward * 0.2f;
-            var emitParams = new ParticleSystem.EmitParams
+            if (Physics.Raycast(foot + Vector3.up * .25f, Vector3.down, out var hit, .6f,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+                return hit.point + hit.normal * .035f;
+            return foot + Vector3.up * .035f;
+        }
+
+        private void EmitirPolvoPasos(Vector3 pos, Vector3 heading, float intensity)
+        {
+            int count = intensity > .7f ? 5 : 3;
+            for (int i = 0; i < count; i++)
             {
-                position = spawnPos + Random.insideUnitSphere * 0.1f,
-                velocity = -player.transform.forward * Random.Range(0.2f, 0.5f) + Vector3.up * Random.Range(0.1f, 0.3f),
-                startSize = Random.Range(0.15f, 0.28f),
-                startColor = new Color(0.85f, 0.82f, 0.72f, Random.Range(0.35f, 0.55f))
-            };
-            particleSystemRef.Emit(emitParams, 1);
+                Vector2 spread = Random.insideUnitCircle;
+                Vector3 drift = new Vector3(spread.x, 0f, spread.y);
+                particleSystemRef.Emit(new ParticleSystem.EmitParams {
+                    position = pos + drift * .06f,
+                    velocity = drift * .25f - heading * (.18f + intensity * .4f) + Vector3.up * Random.Range(.12f, .3f),
+                    startSize = Random.Range(.13f, .22f) * (1f + intensity * .5f),
+                    startColor = new Color(.85f, .78f, .66f, .4f + intensity * .25f)
+                }, 1);
+            }
         }
 
         private void EmitirPolvoAterrizaje(Vector3 pos)

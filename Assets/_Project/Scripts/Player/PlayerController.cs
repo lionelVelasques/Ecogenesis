@@ -101,8 +101,15 @@ namespace EcoGenesis.Player
             verticalVelocity = 0f;
         }
 
+        public void SetVisualAnimator(Animator visualAnimator)
+        {
+            animator = visualAnimator;
+            CacheAnimatorParameters();
+        }
+
         private void CacheAnimatorParameters()
         {
+            hasSpeedParam = hasGroundedParam = hasJumpParam = false;
             if (animator == null || animator.runtimeAnimatorController == null) return;
             foreach (AnimatorControllerParameter p in animator.parameters)
             {

@@ -1,6 +1,5 @@
 using System.Collections;
 using EcoGenesis.Environment;
-using EcoGenesis.Interaction;
 using EcoGenesis.Player;
 using TMPro;
 using UnityEngine;
@@ -27,11 +26,8 @@ namespace EcoGenesis.Core
         private Button nextLevelBtn;
         private Button replayBtn;
 
-        private EnvironmentalManager environment;
         private ScoreManager score;
-        private PlayerInventory inventory;
         private bool hasWon;
-        private float checkTimer;
         private float gameTime;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -58,9 +54,7 @@ namespace EcoGenesis.Core
 
         private void Start()
         {
-            environment = FindFirstObjectByType<EnvironmentalManager>();
             score = FindFirstObjectByType<ScoreManager>();
-            inventory = FindFirstObjectByType<PlayerInventory>();
         }
 
         private void OnEnable() => LevelManager.Completed += OnLevelManagerCompleted;
@@ -201,30 +195,10 @@ namespace EcoGenesis.Core
             );
         }
 
-        private void Update()
-        {
-            if (hasWon) return;
-
-            gameTime += Time.unscaledDeltaTime;
-
-            checkTimer -= Time.deltaTime;
-            if (checkTimer > 0f) return;
-            checkTimer = 0.5f;
-
-            // Condición de victoria: 0 residuos en suelo y mochila vacía, o salud >= 98%
-            int remainingTrash = FindObjectsByType<TrashItem>().Length;
-            bool mochilaVacia = inventory == null || inventory.Items.Count == 0;
-            float health = environment != null ? environment.Health01 : 0f;
-
-            if ((remainingTrash == 0 && mochilaVacia) || health >= 0.98f)
-            {
-                TriggerVictory(3);
-            }
-        }
-
         private void OnLevelManagerCompleted(LevelManager.LevelResult result)
         {
             if (hasWon) return;
+            gameTime = result.seconds;
             TriggerVictory(result.stars);
         }
 
@@ -252,12 +226,12 @@ namespace EcoGenesis.Core
 
             // Verificar si existe siguiente nivel
             string activeScene = SceneManager.GetActiveScene().name;
-            int levelIndex = LevelCatalog.IndexOfScene(activeScene);
-            bool hasNext = levelIndex >= 0 && levelIndex < LevelCatalog.Levels.Length - 1;
+            int nextIndex = LevelCatalog.NextLevelIndex(LevelCatalog.ActiveIndex(activeScene));
+            bool hasNext = nextIndex >= 0;
 
             if (hasNext)
             {
-                string nextTitle = LevelCatalog.Levels[levelIndex + 1].title;
+                string nextTitle = LevelCatalog.Levels[nextIndex].title;
                 var btnText = nextLevelBtn.GetComponentInChildren<TextMeshProUGUI>();
                 if (btnText != null) btnText.text = $"Siguiente: {nextTitle} ➔";
             }
@@ -308,21 +282,14 @@ namespace EcoGenesis.Core
         {
             Time.timeScale = 1f;
             string activeScene = SceneManager.GetActiveScene().name;
-            int levelIndex = LevelCatalog.IndexOfScene(activeScene);
-            if (levelIndex >= 0 && levelIndex < LevelCatalog.Levels.Length - 1)
-            {
-                SceneManager.LoadScene(LevelCatalog.Levels[levelIndex + 1].scene);
-            }
-            else
-            {
-                SceneManager.LoadScene("Level2_Rio");
-            }
+            int next = LevelCatalog.NextLevelIndex(LevelCatalog.ActiveIndex(activeScene));
+            if (next >= 0) FindAnyObjectByType<GameMenu>().LoadLevel(next, false);
         }
 
         private void ReiniciarNivel()
         {
             Time.timeScale = 1f;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            FindAnyObjectByType<GameMenu>().LoadLevel(LevelCatalog.ActiveIndex(SceneManager.GetActiveScene().name), false);
         }
     }
 }

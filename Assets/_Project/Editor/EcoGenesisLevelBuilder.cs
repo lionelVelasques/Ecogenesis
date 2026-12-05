@@ -95,7 +95,7 @@ namespace EcoGenesis.EditorTools
             GameObject elena = FindRoot(scene, "NPC_Elena");
             Transform extras = new GameObject("LevelExtras").transform;
 
-            SetFloat(systems.GetComponent<EnvironmentalManager>(), "startingHealth", 15f);
+            SetFloat(systems.GetComponent<EnvironmentalManager>(), "startingHealth", 0f);
             systems.AddComponent<LevelManager>();
 
             BuildGroundPatches(Group(extras, "GroundPatches"), 70);
@@ -150,12 +150,11 @@ namespace EcoGenesis.EditorTools
                 rp.AddPart(bank.GetComponent<MeshRenderer>(), deadBank, Hex("#7DB07A"));
             }
 
-            MakeBlocker(parent, new Vector3(-22.5f, 0.7f, RiverZ), new Vector3(39f, 1.4f, 8f));
-            MakeBlocker(parent, new Vector3(22.5f, 0.7f, RiverZ), new Vector3(39f, 1.4f, 8f));
-
             var bridge = new GameObject("Bridge").transform;
             bridge.SetParent(parent, false);
-            Add(bridge, "Deck", Box(5f, 0.2f, 9.5f), Earth, new Vector3(0f, 0f, RiverZ));
+            GameObject deck = Add(bridge, "Deck", Box(5f, 0.2f, 9.5f), Earth, new Vector3(0f, 0f, RiverZ));
+            deck.AddComponent<BoxCollider>();
+            BuildBankRails(parent, deck.GetComponent<Renderer>().sharedMaterial);
             foreach (float side in new[] { -2.4f, 2.4f })
             {
                 GameObject rail = Add(bridge, "Rail", Box(0.15f, 0.9f, 9.5f), Hex("#7A5E3E"), new Vector3(side, 0.2f, RiverZ));
@@ -196,12 +195,30 @@ namespace EcoGenesis.EditorTools
             }
         }
 
-        private static void MakeBlocker(Transform parent, Vector3 pos, Vector3 size)
+        internal static void BuildBankRails(Transform river, Material wood)
         {
-            var go = new GameObject("Blocker");
-            go.transform.SetParent(parent, false);
-            go.transform.position = pos;
-            go.AddComponent<BoxCollider>().size = size;
+            Transform rails = Group(river, "BankRails");
+            foreach (float z in new[] { RiverZ - 4f, RiverZ + 4f })
+            foreach (float side in new[] { -1f, 1f })
+            {
+                const float first = 2.5f, last = 40f;
+                float x = side * (first + last) * .5f;
+                foreach (float y in new[] { .45f, 1.12f })
+                    AddBeam("Board", new Vector3(x, y, z), new Vector3(last - first, .22f, .13f));
+                for (int i = 0; i <= 8; i++)
+                    AddBeam("Post", new Vector3(side * Mathf.Lerp(first, last, i / 8f), .65f, z),
+                        new Vector3(.21f, 1.3f, .21f));
+            }
+
+            void AddBeam(string name, Vector3 position, Vector3 size)
+            {
+                GameObject beam = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                beam.name = name;
+                beam.transform.SetParent(rails, false);
+                beam.transform.position = position;
+                beam.transform.localScale = size;
+                beam.GetComponent<Renderer>().sharedMaterial = wood;
+            }
         }
 
         // ------------------------------------------------------------------ NIVEL 3: MERCADO
@@ -237,6 +254,7 @@ namespace EcoGenesis.EditorTools
 
                 GameObject awning = Add(stall.transform, "Awning", Box(3.1f, 0.1f, 2f), deadAwning, new Vector3(0f, 2.3f, 0.1f), null, new Vector3(12f, 0f, 0f));
                 rp.AddPart(awning.GetComponent<MeshRenderer>(), deadAwning, awnings[i % awnings.Length]);
+                rp.SetDamagedDetail(awning.transform, new Vector3(10f, 0f, -14f));
 
                 for (int k = 0; k < 5; k++)
                 {

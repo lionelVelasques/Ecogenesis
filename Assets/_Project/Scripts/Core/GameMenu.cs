@@ -27,6 +27,7 @@ namespace EcoGenesis.Core
         private static void ResetMenuStart() => pendingLevelLoad = null;
 
         private State state = State.Menu;
+        internal bool IsPlaying => state == State.Playing;
         private PlayerInputReader input;
         private CameraController gameCamera;
         private SaveSystem save;
@@ -63,7 +64,9 @@ namespace EcoGenesis.Core
             hud = FindAnyObjectByType<GameHud>();
             level = FindAnyObjectByType<LevelManager>();
             orbitCenter = input != null ? input.transform : transform;
-            currentIndex = LevelCatalog.IndexOfScene(SceneManager.GetActiveScene().name);
+            currentIndex = LevelCatalog.ActiveIndex(SceneManager.GetActiveScene().name);
+            if (LevelCatalog.IsLevel4Active)
+                new GameObject("Parque Recreativo").AddComponent<EcoGenesis.Environment.RecreationParkLayout>();
 
             EnsureEventSystem();
             BuildUi();
@@ -102,11 +105,6 @@ namespace EcoGenesis.Core
                 case State.Complete:
                     OrbitCamera();
                     if (charactersPanel.activeSelf && EscapePressed()) ShowPanel(optionsPanel);
-                    if (levelsPanel.activeSelf && Keyboard.current != null && Keyboard.current.uKey.wasPressedThisFrame)
-                    {
-                        LevelCatalog.UnlockAll(); // atajo de pruebas: tecla U en la pantalla de niveles
-                        RefreshLevels();
-                    }
                     break;
                 case State.Playing:
                     if (EscapePressed()) Pause();
@@ -141,7 +139,7 @@ namespace EcoGenesis.Core
             if (hud != null)
             {
                 string title = currentIndex >= 0 ? LevelCatalog.Levels[currentIndex].title : SceneManager.GetActiveScene().name;
-                hud.ShowBanner("NIVEL " + (currentIndex + 1), title);
+                hud.ShowBanner(currentIndex >= 0 ? LevelCatalog.Levels[currentIndex].badge : "NIVEL", title);
             }
             yield return Fade(0f, 0.8f);
         }
@@ -189,9 +187,9 @@ namespace EcoGenesis.Core
 
         private void ContinueGame()
         {
-            string scene = SaveSystem.SavedSceneName();
-            if (string.IsNullOrEmpty(scene) || scene == SceneManager.GetActiveScene().name) StartCoroutine(BeginPlay(true, false));
-            else StartCoroutine(LoadSceneRoutine(scene, true));
+            int savedIndex = SaveSystem.SavedLevelIndex();
+            if (savedIndex < 0 || savedIndex == currentIndex) StartCoroutine(BeginPlay(true, false));
+            else LoadLevel(savedIndex, true);
         }
 
         private void NewGame()
@@ -200,9 +198,10 @@ namespace EcoGenesis.Core
             LoadLevel(0, false);
         }
 
-        private void LoadLevel(int index, bool loadSave)
+        internal void LoadLevel(int index, bool loadSave)
         {
             if (index < 0 || index >= LevelCatalog.Levels.Length) return;
+            LevelCatalog.SetActiveLevelIndex(index);
             StartCoroutine(LoadSceneRoutine(LevelCatalog.Levels[index].scene, loadSave));
         }
 
@@ -307,38 +306,38 @@ namespace EcoGenesis.Core
             UiKit.MakeGlow(p.transform, "CardGlow", new Vector2(0f, 0.5f), new Vector2(36f, 0f),
                 new Vector2(682f, 1012f), new Color(0.32f, 0.88f, 0.52f, 0.34f), true);
 
-            Image card = UiKit.MakeBorderedPanel(p.transform, "MainCard", new Vector2(0f, 0.5f), new Vector2(72f, 0f),
-                new Vector2(610f, 940f), UiKit.CardGlass, UiKit.CardBorder, 2.5f);
+            var card = FieldGuideUI.Page(p.transform, "MainCard", new Vector2(0f, 0.5f), new Vector2(72f, 0f),
+                new Vector2(610f, 940f));
             card.gameObject.AddComponent<UiEntrance>().duration = 0.4f;
 
             Image badge = UiKit.MakePanel(card.transform, "Badge", new Vector2(0f, 1f), new Vector2(48f, -46f),
                 new Vector2(330f, 38f), new Color(0.12f, 0.28f, 0.19f, 0.95f));
             badge.raycastTarget = false;
-            UiKit.MakeIcon(badge.transform, UiKit.IconLeaf, new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(20f, 20f), UiKit.GreenLight);
-            UiKit.MakeLabel(badge.transform, "AVENTURA AMBIENTAL · 3D", 17f, UiKit.GreenLight, TextAlignmentOptions.Left,
+            UiKit.MakeIcon(badge.transform, FieldGuideUI.Mark(FieldMark.Book), new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(22f, 22f), FieldGuideUI.Brass);
+            UiKit.MakeLabel(badge.transform, "CUADERNO DE CAMPO   /   01", 17f, FieldGuideUI.Ivory, TextAlignmentOptions.Left,
                 new Vector2(0f, 0.5f), new Vector2(42f, 0f), new Vector2(275f, 30f), FontStyles.Bold);
 
-            var titleLabel = UiKit.MakeLabel(card.transform, "<color=#F2E6C9>ECO</color><color=#8CE09B>GENESIS</color>", 66f, UiKit.Cream,
+            var titleLabel = UiKit.MakeLabel(card.transform, "ECO<color=#42724D>GENESIS</color>", 66f, FieldGuideUI.Ink,
                 TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(46f, -100f), new Vector2(530f, 84f), FontStyles.Bold);
             titleLabel.textWrappingMode = TextWrappingModes.NoWrap;
 
-            UiKit.MakeLabel(card.transform, "Restaura el parque. Cuida el planeta.", 27f, UiKit.Soft,
-                TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(48f, -188f), new Vector2(514f, 44f));
+            UiKit.MakeLabel(card.transform, "Bitácora de restauración del Mantaro", 27f, FieldGuideUI.Graphite,
+                TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(48f, -188f), new Vector2(514f, 44f), FontStyles.Italic);
 
             UiKit.MakePanel(card.transform, "DividerBg", new Vector2(0f, 1f), new Vector2(48f, -246f),
-                new Vector2(514f, 4f), new Color(1f, 1f, 1f, 0.08f)).raycastTarget = false;
+                new Vector2(514f, 4f), FieldGuideUI.Rule).raycastTarget = false;
             UiKit.MakePanel(card.transform, "DividerAccent", new Vector2(0f, 1f), new Vector2(48f, -246f),
-                new Vector2(140f, 4f), UiKit.GreenLight).raycastTarget = false;
+                new Vector2(140f, 4f), FieldGuideUI.Rust).raycastTarget = false;
 
             mainButtons = UiKit.Rect(card.transform, "Buttons", new Vector2(0f, 1f), new Vector2(48f, -284f), new Vector2(514f, 540f));
 
-            UiKit.MakeLabel(card.transform, "ODS 11 · 12 · 15   |   Huancayo, Perú", 20f, new Color(0.77f, 0.87f, 0.79f, 0.65f),
+            UiKit.MakeLabel(card.transform, "ODS 11 · 12 · 15   |   Huancayo, Perú", 20f, FieldGuideUI.Graphite,
                 TextAlignmentOptions.BottomLeft, new Vector2(0f, 0f), new Vector2(48f, 34f), new Vector2(390f, 32f));
 
             Image verPill = UiKit.MakePanel(card.transform, "VerPill", new Vector2(1f, 0f), new Vector2(-48f, 32f),
                 new Vector2(92f, 30f), new Color(1f, 1f, 1f, 0.06f));
             verPill.raycastTarget = false;
-            UiKit.MakeLabel(verPill.transform, "v0.3", 18f, UiKit.Soft, TextAlignmentOptions.Center,
+            UiKit.MakeLabel(verPill.transform, "v0.3", 18f, FieldGuideUI.Ink, TextAlignmentOptions.Center,
                 new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(84f, 26f), FontStyles.Bold);
 
             return p;
@@ -365,11 +364,11 @@ namespace EcoGenesis.Core
                 y += 90f;
             }
 
-            AddSecondaryButton("Seleccionar nivel", y, step++, UiKit.IconGrid, () => { RefreshLevels(); ShowPanel(levelsPanel); });
+            AddSecondaryButton("Seleccionar nivel", y, step++, FieldGuideUI.Mark(FieldMark.Map), () => { RefreshLevels(); ShowPanel(levelsPanel); });
             y += 74f;
-            AddSecondaryButton("Opciones", y, step++, UiKit.IconSliders, () => OpenOptions(mainPanel));
+            AddSecondaryButton("Opciones", y, step++, FieldGuideUI.Mark(FieldMark.Settings), () => OpenOptions(mainPanel));
             y += 74f;
-            AddSecondaryButton("Créditos", y, step++, UiKit.IconInfo, () => ShowPanel(creditsPanel));
+            AddSecondaryButton("Créditos", y, step++, FieldGuideUI.Mark(FieldMark.Info), () => ShowPanel(creditsPanel));
 
             Button exitBtn = UiKit.MakeButton(mainButtons, "Salir del juego", new Vector2(0f, 1f), new Vector2(0f, -456f),
                 new Vector2(514f, 56f), Quit, UiKit.ButtonExit, 25f, TextAlignmentOptions.Left,
@@ -401,46 +400,112 @@ namespace EcoGenesis.Core
 
             Image dim = UiKit.MakePanel(levelsPanel.transform, "Dim", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000f, 4000f), new Color(0f, 0.03f, 0.02f, 0.78f));
             dim.raycastTarget = true;
-            UiKit.MakeLabel(levelsPanel.transform, "SELECCIONAR NIVEL", 56f, UiKit.Cream, TextAlignmentOptions.Top, new Vector2(0.5f, 1f), new Vector2(0f, -56f), new Vector2(1200f, 80f), FontStyles.Bold);
+            UiKit.MakeLabel(levelsPanel.transform, "SELECCIONAR NIVEL", 54f, UiKit.Cream, TextAlignmentOptions.Top, new Vector2(0.5f, 1f), new Vector2(0f, -44f), new Vector2(1200f, 76f), FontStyles.Bold);
 
-            int count = LevelCatalog.Levels.Length;
-            for (int i = 0; i < count; i++)
+            int[] order = LevelCatalog.MenuDisplayOrder;
+            float cardW = 416f;
+            float cardH = 660f;
+            float spacing = 444f;
+            float innerPad = 22f;
+            float contentW = cardW - innerPad * 2f;
+
+            for (int slot = 0; slot < order.Length; slot++)
             {
+                int i = order[slot];
                 LevelCatalog.Info info = LevelCatalog.Levels[i];
-                bool unlocked = LevelCatalog.IsUnlocked(i);
+                bool completed = LevelCatalog.IsCompleted(i);
                 int index = i;
 
-                float x = (i - (count - 1) * 0.5f) * 560f;
-                if (unlocked)
+                float x = (slot - (order.Length - 1) * 0.5f) * spacing;
+                UiKit.MakeGlow(levelsPanel.transform, "Glow" + i, new Vector2(0.5f, 0.5f), new Vector2(x, -6f),
+                    new Vector2(cardW + 56f, cardH + 56f), new Color(info.color.r, info.color.g, info.color.b, 0.28f), true);
+
+                Image card = UiKit.MakeBorderedPanel(levelsPanel.transform, "Card" + i, new Vector2(0.5f, 0.5f), new Vector2(x, -6f),
+                    new Vector2(cardW, cardH), UiKit.PanelSolid, info.color, 2f);
+                card.gameObject.AddComponent<UiEntrance>().delay = slot * 0.08f;
+
+                Image band = UiKit.MakePanel(card.transform, "Band", new Vector2(0.5f, 1f), new Vector2(0f, -2f),
+                    new Vector2(cardW - 4f, 124f), info.color);
+                band.raycastTarget = false;
+                UiKit.MakeLabel(band.transform, info.badge, 19f, new Color(1f, 1f, 1f, 0.88f), TextAlignmentOptions.TopLeft,
+                    new Vector2(0f, 1f), new Vector2(innerPad, -14f), new Vector2(contentW, 28f), FontStyles.Bold);
+                TextMeshProUGUI titleTmp = UiKit.MakeLabel(band.transform, info.title, 31f, Color.white, TextAlignmentOptions.TopLeft,
+                    new Vector2(0f, 1f), new Vector2(innerPad, -48f), new Vector2(contentW, 56f), FontStyles.Bold);
+                titleTmp.textWrappingMode = TextWrappingModes.NoWrap;
+                titleTmp.enableAutoSizing = true;
+                titleTmp.fontSizeMin = 23f;
+                titleTmp.fontSizeMax = 31f;
+
+                // Vista previa centrada dentro de marco redondeado con recorte proporcional
+                Color frameBorder = info.color;
+                Image frame = UiKit.MakeBorderedPanel(card.transform, "PreviewFrame", new Vector2(0.5f, 1f), new Vector2(0f, -138f),
+                    new Vector2(contentW, 198f), new Color(0.03f, 0.08f, 0.06f, 1f), frameBorder, 2f);
+                frame.raycastTarget = false;
+
+                RectTransform maskRt = UiKit.Stretch(frame.transform, "PreviewMask");
+                maskRt.offsetMin = new Vector2(2f, 2f);
+                maskRt.offsetMax = new Vector2(-2f, -2f);
+                Image maskImg = maskRt.gameObject.AddComponent<Image>();
+                maskImg.sprite = UiKit.Rounded;
+                maskImg.type = Image.Type.Sliced;
+                maskImg.color = Color.white;
+                maskImg.raycastTarget = false;
+                Mask mask = maskRt.gameObject.AddComponent<Mask>();
+                mask.showMaskGraphic = false;
+
+                RectTransform imgRt = UiKit.Stretch(maskRt, "PreviewImage");
+                RawImage raw = imgRt.gameObject.AddComponent<RawImage>();
+                Texture2D previewTex = Resources.Load<Texture2D>("LevelPreviews/preview_" + i);
+                raw.texture = previewTex;
+                if (previewTex != null)
                 {
-                    UiKit.MakeGlow(levelsPanel.transform, "Glow" + i, new Vector2(0.5f, 0.5f), new Vector2(x, -12f),
-                        new Vector2(576f, 696f), new Color(info.color.r, info.color.g, info.color.b, 0.28f), true);
+                    float width = Mathf.Min(1f, (contentW - 4f) * previewTex.height / (194f * previewTex.width));
+                    float height = Mathf.Min(1f, (194f * previewTex.width) / ((contentW - 4f) * previewTex.height));
+                    raw.uvRect = new Rect((1f - width) / 2f, (1f - height) / 2f, width, height);
+                }
+                raw.color = Color.white;
+                raw.raycastTarget = false;
+
+                if (info.isFreeMode)
+                {
+                    Image freePill = UiKit.MakeBorderedPanel(frame.transform, "FreeBadge", new Vector2(1f, 1f), new Vector2(-10f, -10f),
+                        new Vector2(136f, 28f), new Color(0.06f, 0.20f, 0.22f, 0.90f), UiKit.Gold, 1.2f);
+                    freePill.raycastTarget = false;
+                    UiKit.MakeLabel(freePill.transform, "SIN BLOQUEO", 13f, UiKit.Gold, TextAlignmentOptions.Center,
+                        new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(124f, 22f), FontStyles.Bold);
                 }
 
-                Image card = UiKit.MakeBorderedPanel(levelsPanel.transform, "Card" + i, new Vector2(0.5f, 0.5f), new Vector2(x, -12f),
-                    new Vector2(520f, 640f), UiKit.PanelSolid, unlocked ? UiKit.CardBorder : new Color(1f, 1f, 1f, 0.12f), 2f);
-                card.gameObject.AddComponent<UiEntrance>().delay = i * 0.08f;
-
-                Image band = UiKit.MakePanel(card.transform, "Band", new Vector2(0.5f, 1f), new Vector2(0f, -2f), new Vector2(516f, 150f), unlocked ? info.color : new Color(0.26f, 0.29f, 0.28f, 1f));
-                band.raycastTarget = false;
-                UiKit.MakeLabel(band.transform, "NIVEL " + (i + 1), 24f, new Color(1f, 1f, 1f, 0.85f), TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(28f, -18f), new Vector2(300f, 34f), FontStyles.Bold);
-                UiKit.MakeLabel(band.transform, info.title, 40f, Color.white, TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(28f, -58f), new Vector2(470f, 60f), FontStyles.Bold);
-                UiKit.MakeLabel(card.transform, info.description, 25f, UiKit.Soft, TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(28f, -176f), new Vector2(464f, 210f));
+                TextMeshProUGUI desc = UiKit.MakeLabel(card.transform, info.description, 19f, UiKit.Soft, TextAlignmentOptions.TopLeft,
+                    new Vector2(0f, 1f), new Vector2(innerPad, -350f), new Vector2(contentW, 114f));
+                desc.textWrappingMode = TextWrappingModes.Normal;
+                desc.overflowMode = TextOverflowModes.Ellipsis;
 
                 int stars = LevelCatalog.Stars(i);
                 for (int s = 0; s < 3; s++)
-                    UiKit.MakeIcon(card.transform, UiKit.IconStar, new Vector2(0f, 0f), new Vector2(28f + s * 54f, 148f), new Vector2(42f, 42f), s < stars ? UiKit.Gold : new Color(1f, 1f, 1f, 0.16f));
+                {
+                    UiKit.MakeIcon(card.transform, UiKit.IconStar, new Vector2(0f, 0f), new Vector2(innerPad + s * 46f, 144f),
+                        new Vector2(36f, 36f), s < stars ? UiKit.Gold : new Color(1f, 1f, 1f, 0.16f));
+                }
 
-                string status = !unlocked ? "Completa el nivel anterior" : (LevelCatalog.IsCompleted(i) ? "Completado" : "Disponible");
-                UiKit.MakeLabel(card.transform, status, 24f, unlocked ? UiKit.GreenLight : UiKit.Cream, TextAlignmentOptions.BottomLeft, new Vector2(0f, 0f), new Vector2(28f, 104f), new Vector2(464f, 34f));
+                float best = LevelCatalog.BestTime(i);
+                string status = (completed
+                        ? (best > 0f ? "Completado · Récord " + LevelCatalog.FormatTime(best) : "Completado")
+                        : (info.isFreeMode ? "Libre · Juega sin desbloquear" : "Disponible"));
+                TextMeshProUGUI statusTmp = UiKit.MakeLabel(card.transform, status, 19f, UiKit.GreenLight,
+                    TextAlignmentOptions.BottomLeft, new Vector2(0f, 0f), new Vector2(innerPad, 100f), new Vector2(contentW, 32f));
+                statusTmp.textWrappingMode = TextWrappingModes.NoWrap;
+                statusTmp.enableAutoSizing = true;
+                statusTmp.fontSizeMin = 15f;
+                statusTmp.fontSizeMax = 19f;
 
-                Button play = UiKit.MakeButton(card.transform, unlocked ? "Jugar nivel" : "Bloqueado", new Vector2(0.5f, 0f), new Vector2(0f, 28f), new Vector2(440f, 64f),
-                    () => LoadLevel(index, false), unlocked ? info.color : UiKit.Green, 28f, TextAlignmentOptions.Center, UiKit.Cream, 24f,
-                    unlocked ? UiKit.IconPlay : null, UiKit.Cream);
-                play.interactable = unlocked;
+                string playLabel = info.isFreeMode ? "Jugar parque" : "Jugar nivel";
+                UiKit.MakeButton(card.transform, playLabel, new Vector2(0.5f, 0f), new Vector2(0f, 24f), new Vector2(cardW - 48f, 62f),
+                    () => LoadLevel(index, false), info.color, 24f, TextAlignmentOptions.Center, UiKit.Cream, 22f,
+                    UiKit.IconPlay, UiKit.Cream);
             }
 
-            UiKit.MakeButton(levelsPanel.transform, "Volver al menú", new Vector2(0.5f, 0f), new Vector2(0f, 44f), new Vector2(360f, 62f), () => ShowPanel(mainPanel), UiKit.ButtonSecondary, 26f);
+            UiKit.MakeButton(levelsPanel.transform, "Volver al menú", new Vector2(.5f, 0f), new Vector2(-152f, 30f), new Vector2(280f, 62f), () => ShowPanel(mainPanel), UiKit.ButtonSecondary, 24f);
+            UiKit.MakeButton(levelsPanel.transform, "Reiniciar progreso", new Vector2(.5f, 0f), new Vector2(152f, 30f), new Vector2(280f, 62f), () => { LevelCatalog.ResetProgress(); RefreshLevels(); }, UiKit.ButtonExit, 24f);
         }
 
         private GameObject BuildOptions(Transform parent)
@@ -482,9 +547,10 @@ namespace EcoGenesis.Core
         {
             var panel = UiKit.Stretch(parent, "CharacterGallery").gameObject;
             AddDim(panel.transform);
+            float width = 96f + 224f * character.Count + 16f * (character.Count - 1);
             var card = UiKit.MakeBorderedPanel(panel.transform, "Card", new Vector2(.5f, .5f), Vector2.zero,
-                new Vector2(1040f, 660f), UiKit.PanelSolid, UiKit.CardBorder, 2.5f);
-            AddModalHeader(card.transform, "PERSONAJES", UiKit.IconLeaf, "Elige tu personaje", 1040f);
+                new Vector2(width, 660f), UiKit.PanelSolid, UiKit.CardBorder, 2.5f);
+            AddModalHeader(card.transform, "PERSONAJES", UiKit.IconLeaf, "Elige tu personaje", width);
             portraitCards = new Image[character.Count];
             portraitStatus = new TextMeshProUGUI[character.Count];
             for (int i = 0; i < character.Count; i++)
@@ -578,8 +644,8 @@ namespace EcoGenesis.Core
 
             Image techRight = UiKit.MakePanel(card.transform, "TechRight", new Vector2(1f, 1f), new Vector2(-48f, -386f),
                 new Vector2(430f, 96f), new Color(0f, 0f, 0f, 0.26f));
-            UiKit.MakeLabel(techRight.transform, "<color=#8CE09B><b>ARTE 3D</b></color>\nModelos de naturaleza: Quaternius (CC0)",
-                23f, UiKit.Cream, TextAlignmentOptions.Left, new Vector2(0f, 0.5f), new Vector2(22f, 0f), new Vector2(386f, 74f));
+            UiKit.MakeLabel(techRight.transform, "<color=#8CE09B><b>ARTE E INTERFAZ</b></color>\nNaturaleza: Quaternius (CC0)\nIconos: Tabler Icons (MIT)",
+                21f, UiKit.Cream, TextAlignmentOptions.Left, new Vector2(0f, 0.5f), new Vector2(22f, 0f), new Vector2(386f, 88f));
 
             // Pie institucional
             Image uniBox = UiKit.MakePanel(card.transform, "UniBox", new Vector2(0.5f, 1f), new Vector2(0f, -502f),
@@ -667,7 +733,7 @@ namespace EcoGenesis.Core
 
             // Botones de acción inferiores
             nextButton = UiKit.MakeButton(card.transform, "Siguiente nivel", new Vector2(0.5f, 0f), new Vector2(0f, 186f), new Vector2(490f, 68f),
-                () => LoadLevel(currentIndex + 1, false), UiKit.GreenVibrant, 29f, TextAlignmentOptions.Left, UiKit.Cream, 26f,
+                () => LoadLevel(LevelCatalog.NextLevelIndex(currentIndex), false), UiKit.GreenVibrant, 29f, TextAlignmentOptions.Left, UiKit.Cream, 26f,
                 UiKit.IconPlay, UiKit.Ink, UiKit.Gold);
             AttachShimmer(nextButton, 490f);
 

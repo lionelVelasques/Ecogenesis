@@ -5,38 +5,43 @@ using EcoGenesis.Missions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static EcoGenesis.Core.FieldGuideUI;
 
 namespace EcoGenesis.Core
 {
-    /// <summary>
-    /// HUD moderno construido por código al jugar (no deja lienzos en la escena):
-    /// restauración con barra, puntos, residuos restantes, misiones con progreso, mochila con casillas,
-    /// indicación de interacción, avisos y banner de nivel.
-    /// </summary>
+    /// <summary>Cuaderno de campo: representa los eventos de juego en tres fichas de papel.</summary>
     public class GameHud : MonoBehaviour
     {
         private sealed class Slot
         {
-            public Image border;
-            public Image chip;
-            public TextMeshProUGUI letter;
+            public Image frame, chip, symbol;
+            public TextMeshProUGUI number;
         }
 
-        private CanvasGroup root;
-        private RectTransform healthFill;
-        private Image healthFillImage;
-        private TextMeshProUGUI percentText, pointsText, remainingText, selectedText, countText, promptText, toastText, bannerTitle, bannerSubtitle;
-        private RectTransform missionPanel;
+        private CanvasGroup root, toastGroup, bannerGroup;
+        private RectTransform healthFill, missionPanel, inventoryPanel;
+        private Image healthFillImage, habitatMark;
+        private TextMeshProUGUI habitatState, percentText, pointsText, remainingText, selectedText, countText;
+        private TextMeshProUGUI promptText, toastText, bannerTitle, bannerSubtitle;
         private readonly List<GameObject> missionRows = new List<GameObject>();
-        private RectTransform inventoryPanel;
         private readonly List<Slot> slots = new List<Slot>();
         private GameObject promptPill;
-        private CanvasGroup toastGroup, bannerGroup;
+        private float health, shownHealth, shownPoints, toastTimer, bannerTimer, remainingTimer;
+        private int points, lastPoints = int.MinValue, lastPercent = -1, habitatStage = -1;
 
-        private float health, shownHealth, toastTimer, bannerTimer, remainingTimer;
-        private int points, shownPoints;
-
-        private void Awake() => BuildUi();
+        private void Awake()
+        {
+            var canvas = UiKit.MakeCanvas("GameHud", 5);
+            canvas.transform.SetParent(transform, false);
+            root = canvas.gameObject.AddComponent<CanvasGroup>();
+            root.blocksRaycasts = false;
+            root.interactable = false;
+            BuildStatus(canvas.transform);
+            BuildMissions(canvas.transform);
+            BuildInventory(canvas.transform);
+            BuildNotices(canvas.transform);
+            UiKit.MakeCircle(canvas.transform, "Crosshair", Center, Vector2.zero, new Vector2(8f, 8f), Ivory);
+        }
 
         private void OnEnable()
         {
@@ -58,137 +63,173 @@ namespace EcoGenesis.Core
             GameEvents.MessageRaised -= OnMessage;
         }
 
-        public void SetVisible(bool visible)
-        {
-            if (root != null) root.alpha = visible ? 1f : 0f;
-        }
+        public void SetVisible(bool visible) => root.alpha = visible ? 1f : 0f;
 
         public void ShowBanner(string title, string subtitle)
         {
-            bannerTitle.text = title;
+            bannerTitle.text = "EXPEDICIÓN    /    " + title;
             bannerSubtitle.text = subtitle;
             bannerTimer = 4f;
         }
 
-        // ------------------------------------------------------------------ CONSTRUCCIÓN
-
-        private void BuildUi()
+        private static TextMeshProUGUI Entry(Transform parent, string text, float size, Color color,
+            float x, float y, float width, float height, FontStyles style = FontStyles.Normal)
         {
-            Canvas canvas = UiKit.MakeCanvas("GameHud", 5);
-            canvas.transform.SetParent(transform, false);
-            root = canvas.gameObject.AddComponent<CanvasGroup>();
-            root.blocksRaycasts = false;
-            root.interactable = false;
-            Transform r = canvas.transform;
+            return UiKit.MakeLabel(parent, text, size, color, TextAlignmentOptions.Left, TL,
+                new Vector2(x, -y), new Vector2(width, height), style);
+        }
 
-            // 1. Panel superior izquierdo: Restauración, puntos y residuos restantes
-            Image status = UiKit.MakeBorderedPanel(r, "Status", new Vector2(0f, 1f), new Vector2(30f, -30f),
-                new Vector2(480f, 186f), UiKit.CardGlass, UiKit.CardBorder, 2f);
-            UiKit.MakeIcon(status.transform, UiKit.IconLeaf, new Vector2(0f, 1f), new Vector2(24f, -18f), new Vector2(20f, 20f), UiKit.GreenLight);
-            UiKit.MakeLabel(status.transform, "RESTAURACIÓN", 20f, UiKit.GreenLight, TextAlignmentOptions.TopLeft,
-                new Vector2(0f, 1f), new Vector2(52f, -16f), new Vector2(260f, 28f), FontStyles.Bold);
-            percentText = UiKit.MakeLabel(status.transform, "0%", 38f, UiKit.Cream, TextAlignmentOptions.TopRight,
-                new Vector2(1f, 1f), new Vector2(-24f, -10f), new Vector2(140f, 48f), FontStyles.Bold);
+        private static void Fit(TextMeshProUGUI label, float min, float max)
+        {
+            label.enableAutoSizing = true;
+            label.fontSizeMin = min;
+            label.fontSizeMax = max;
+        }
 
-            healthFill = UiKit.MakeBar(status.transform, "HealthBar", new Vector2(0f, 1f), new Vector2(24f, -66f),
-                new Vector2(432f, 20f), new Color(0f, 0f, 0f, 0.48f), UiKit.Green, out healthFillImage);
+        private void BuildStatus(Transform canvas)
+        {
+            var page = Page(canvas, "Status", TL, new Vector2(28f, -24f), new Vector2(434f, 174f));
+            Heading(page, "01", "REGISTRO DE CAMPO", FieldMark.Notebook, new Vector2(34f, -14f));
+            Block(page, "Regla", TL, new Vector2(34f, -47f), new Vector2(378f, 1.5f), Rule);
+            var seal = UiKit.MakeCircle(page, "Sello botánico", TL, new Vector2(34f, -55f), new Vector2(51f, 51f), Pine);
+            habitatMark = UiKit.MakeIcon(seal.transform, Mark(FieldMark.DryLeaf), Center, Vector2.zero, new Vector2(33f, 33f), Brass);
+            Entry(page, "SALUD DEL HÁBITAT", 14f, Graphite, 96f, 53f, 208f, 21f, FontStyles.Bold);
+            habitatState = Entry(page, "", 24f, Ink, 95f, 75f, 227f, 31f, FontStyles.Bold);
+            percentText = UiKit.MakeLabel(page, "0%", 34f, Ink, TextAlignmentOptions.Right, Vector2.one,
+                new Vector2(-21f, -61f), new Vector2(94f, 45f), FontStyles.Bold);
+            healthFill = UiKit.MakeBar(page, "HealthBar", TL, new Vector2(34f, -114f), new Vector2(378f, 10f), Rule, Moss, out healthFillImage);
+            for (int i = 1; i < 4; i++)
+                Block(page, "Escala", TL, new Vector2(34f + 94.5f * i, -114f), new Vector2(2f, 13f), Ivory);
+            UiKit.MakeIcon(page, Mark(FieldMark.Award), TL, new Vector2(34f, -136f), new Vector2(22f, 22f), Rust);
+            pointsText = Entry(page, "", 19f, Ink, 62f, 133f, 146f, 29f, FontStyles.Bold);
+            UiKit.MakeIcon(page, Mark(FieldMark.Recycle), TL, new Vector2(214f, -136f), new Vector2(22f, 22f), Moss);
+            remainingText = Entry(page, "", 19f, Ink, 242f, 133f, 175f, 29f);
+        }
 
-            UiKit.MakePanel(status.transform, "Divider", new Vector2(0f, 1f), new Vector2(24f, -98f),
-                new Vector2(432f, 2f), new Color(1f, 1f, 1f, 0.08f)).raycastTarget = false;
-
-            pointsText = UiKit.MakeLabel(status.transform, "Puntos eco:  0", 24f, UiKit.Cream, TextAlignmentOptions.TopLeft,
-                new Vector2(0f, 1f), new Vector2(24f, -110f), new Vector2(432f, 32f), FontStyles.Bold);
-            remainingText = UiKit.MakeLabel(status.transform, "", 21f, UiKit.Soft, TextAlignmentOptions.TopLeft,
-                new Vector2(0f, 1f), new Vector2(24f, -146f), new Vector2(432f, 28f));
-
-            // 2. Panel superior derecho: Misiones (altura automática sin solaparse)
-            Image missions = UiKit.MakeBorderedPanel(r, "Missions", new Vector2(1f, 1f), new Vector2(-30f, -30f),
-                new Vector2(500f, 110f), UiKit.CardGlass, UiKit.CardBorder, 2f);
-            Transform innerMissions = missions.transform.Find("Inner");
-            if (innerMissions != null) innerMissions.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-
-            var layout = missions.gameObject.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(24, 24, 18, 22);
-            layout.spacing = 12f;
-            layout.childControlWidth = true;
-            layout.childControlHeight = true;
-            layout.childForceExpandWidth = true;
+        private void BuildMissions(Transform canvas)
+        {
+            missionPanel = Page(canvas, "Missions", Vector2.one, new Vector2(-28f, -24f), new Vector2(408f, 110f));
+            var layout = missionPanel.gameObject.AddComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(34, 20, 14, 16);
+            layout.spacing = 7f;
+            layout.childControlWidth = layout.childControlHeight = layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
-            missions.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-            missionPanel = missions.rectTransform;
-
-            // 3. Panel inferior izquierdo: Mochila compacta (termina en X=560, lejos del botón [E])
-            Image inventory = UiKit.MakeBorderedPanel(r, "Inventory", new Vector2(0f, 0f), new Vector2(30f, 30f),
-                new Vector2(530f, 178f), UiKit.CardGlass, UiKit.CardBorder, 2f);
-            inventoryPanel = inventory.rectTransform;
-            UiKit.MakeIcon(inventoryPanel, UiKit.IconGrid, new Vector2(0f, 1f), new Vector2(24f, -18f), new Vector2(18f, 18f), UiKit.GreenLight);
-            UiKit.MakeLabel(inventoryPanel, "MOCHILA", 20f, UiKit.GreenLight, TextAlignmentOptions.TopLeft,
-                new Vector2(0f, 1f), new Vector2(50f, -16f), new Vector2(240f, 28f), FontStyles.Bold);
-            countText = UiKit.MakeLabel(inventoryPanel, "0 / 6", 21f, UiKit.Cream, TextAlignmentOptions.TopRight,
-                new Vector2(1f, 1f), new Vector2(-24f, -16f), new Vector2(140f, 28f), FontStyles.Bold);
-            selectedText = UiKit.MakeLabel(inventoryPanel, "Mochila vacía", 21f, UiKit.Soft, TextAlignmentOptions.TopLeft,
-                new Vector2(0f, 1f), new Vector2(24f, -140f), new Vector2(482f, 28f));
-            EnsureSlots(6);
-
-            // 4. Indicación de interacción [E] centrada sin tocar la mochila
-            Image pill = UiKit.MakeBorderedPanel(r, "Prompt", new Vector2(0.5f, 0f), new Vector2(0f, 108f),
-                new Vector2(520f, 68f), UiKit.PanelSolid, UiKit.CardBorder, 2f);
-            promptPill = pill.gameObject;
-            Image key = UiKit.MakePanel(pill.transform, "Key", new Vector2(0f, 0.5f), new Vector2(14f, 0f), new Vector2(44f, 44f), UiKit.Blue);
-            UiKit.MakeLabel(key.transform, "E", 26f, Color.white, TextAlignmentOptions.Center, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(44f, 44f), FontStyles.Bold);
-            promptText = UiKit.MakeLabel(pill.transform, "", 25f, UiKit.Cream, TextAlignmentOptions.Left,
-                new Vector2(0f, 0.5f), new Vector2(74f, 0f), new Vector2(424f, 48f), FontStyles.Bold);
-            promptText.textWrappingMode = TextWrappingModes.NoWrap;
-            promptPill.SetActive(false);
-
-            // 5. Avisos y diálogos centrados en el espacio libre entre Restauración y Misiones
-            Image toast = UiKit.MakeBorderedPanel(r, "Toast", new Vector2(0.5f, 1f), new Vector2(0f, -30f),
-                new Vector2(780f, 86f), UiKit.PanelSolid, UiKit.CardBorder, 2f);
-            toastGroup = toast.gameObject.AddComponent<CanvasGroup>();
-            toastGroup.alpha = 0f;
-            Image toastBadge = UiKit.MakePanel(toast.transform, "Badge", new Vector2(0f, 0.5f), new Vector2(18f, 0f),
-                new Vector2(44f, 44f), new Color(0.14f, 0.30f, 0.21f, 0.9f));
-            UiKit.MakeIcon(toastBadge.transform, UiKit.IconInfo, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(24f, 24f), UiKit.GreenLight);
-            toastText = UiKit.MakeLabel(toast.transform, "", 23f, UiKit.Cream, TextAlignmentOptions.Left,
-                new Vector2(0f, 0.5f), new Vector2(78f, 0f), new Vector2(676f, 68f));
-
-            // 6. Banner de inicio de nivel
-            RectTransform banner = UiKit.Stretch(r, "Banner");
-            bannerGroup = banner.gameObject.AddComponent<CanvasGroup>();
-            bannerGroup.alpha = 0f;
-            bannerTitle = UiKit.MakeLabel(banner, "", 92f, UiKit.Cream, TextAlignmentOptions.Center, new Vector2(0.5f, 0.5f), new Vector2(0f, 150f), new Vector2(1500f, 130f), FontStyles.Bold);
-            bannerSubtitle = UiKit.MakeLabel(banner, "", 38f, UiKit.GreenLight, TextAlignmentOptions.Center, new Vector2(0.5f, 0.5f), new Vector2(0f, 70f), new Vector2(1500f, 60f));
-
-            // 7. Mira central
-            UiKit.MakeCircle(r, "Crosshair", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(9f, 9f), new Color(0.95f, 0.90f, 0.79f, 0.85f));
-
+            missionPanel.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var header = NewMissionRow("Encabezado", 31f);
+            Heading(header, "02", "TAREAS DE CAMPO", FieldMark.Tasks, Vector2.zero);
+            Block(header, "Regla", TL, new Vector2(0f, -30f), new Vector2(354f, 1f), Rule);
+            missionRows.Clear(); // La cabecera permanece al actualizar los objetivos.
             OnMissions(null);
         }
 
-        private void EnsureSlots(int count)
+        private RectTransform NewMissionRow(string name, float height)
         {
-            if (count > 6 && inventoryPanel != null)
-                inventoryPanel.sizeDelta = new Vector2(48f + count * 82f - 10f, 178f);
+            var go = new GameObject(name, typeof(RectTransform), typeof(LayoutElement));
+            go.transform.SetParent(missionPanel, false);
+            go.GetComponent<LayoutElement>().preferredHeight = height;
+            missionRows.Add(go);
+            return go.GetComponent<RectTransform>();
+        }
 
-            while (slots.Count < count)
+        private void OnMissions(IReadOnlyList<MissionRuntime> active)
+        {
+            foreach (GameObject row in missionRows) { row.SetActive(false); Destroy(row); }
+            missionRows.Clear();
+            if (active == null || active.Count == 0)
             {
-                int i = slots.Count;
-                RectTransform rt = UiKit.Rect(inventoryPanel, "Slot" + i, new Vector2(0f, 1f), new Vector2(24f + i * 82f, -56f), new Vector2(72f, 72f));
-                var slot = new Slot();
-                slot.border = UiKit.MakePanel(rt, "Border", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(80f, 80f), UiKit.Gold);
-                slot.border.raycastTarget = false;
-                slot.border.gameObject.SetActive(false);
-                Image bg = UiKit.MakePanel(rt, "Bg", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(72f, 72f), new Color(0f, 0f, 0f, 0.5f));
-                bg.raycastTarget = false;
-                slot.chip = UiKit.MakePanel(rt, "Chip", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(48f, 48f), Color.white);
-                slot.chip.raycastTarget = false;
-                slot.chip.gameObject.SetActive(false);
-                slot.letter = UiKit.MakeLabel(rt, "", 26f, UiKit.Ink, TextAlignmentOptions.Center, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(72f, 72f), FontStyles.Bold);
-                slots.Add(slot);
+                var row = NewMissionRow("Nota de campo", 39f);
+                Entry(row, "Habla con Elena para recibir una misión.", 19f, Graphite, 0f, 0f, 354f, 39f, FontStyles.Italic);
+                return;
+            }
+            foreach (MissionRuntime mission in active)
+            {
+                var row = NewMissionRow("Misión", 34f);
+                Fit(Entry(row, mission.Data.title, 22f, Ink, 0f, 0f, 354f, 34f, FontStyles.Bold), 17f, 22f);
+                for (int i = 0; i < mission.Data.objectives.Count; i++)
+                {
+                    var objective = mission.Data.objectives[i];
+                    bool done = mission.ObjectiveDone(i);
+                    int total = objective.requiredAmount, progress = Mathf.Min(mission.Progress[i], total);
+                    var line = NewMissionRow("Objetivo", 43f);
+                    UiKit.MakeIcon(line, Mark(done ? FieldMark.Checked : FieldMark.Unchecked), TL,
+                        new Vector2(0f, -4f), new Vector2(22f, 22f), done ? Moss : Graphite);
+                    Fit(Entry(line, objective.Describe(), 19f, done ? Moss : Ink, 29f, 0f, 261f, 32f), 14f, 19f);
+                    UiKit.MakeLabel(line, progress + "/" + total, 18f, Ink, TextAlignmentOptions.Right, Vector2.one,
+                        Vector2.zero, new Vector2(57f, 30f), FontStyles.Bold);
+                    var fill = UiKit.MakeBar(line, "Progreso", TL, new Vector2(29f, -37f), new Vector2(325f, 4f), Rule, Moss, out _);
+                    UiKit.SetBar(fill, total > 0 ? (float)progress / total : 1f);
+                }
             }
         }
 
-        // ------------------------------------------------------------------ EVENTOS
+        private void BuildInventory(Transform canvas)
+        {
+            inventoryPanel = Page(canvas, "Inventory", Vector2.zero, new Vector2(28f, 24f), new Vector2(434f, 149f));
+            Heading(inventoryPanel, "03", "MOCHILA", FieldMark.Backpack, new Vector2(34f, -14f));
+            countText = UiKit.MakeLabel(inventoryPanel, "0 / 6", 20f, Ink, TextAlignmentOptions.TopRight, Vector2.one,
+                new Vector2(-21f, -14f), new Vector2(90f, 28f), FontStyles.Bold);
+            selectedText = Entry(inventoryPanel, "Mochila vacía", 18f, Graphite, 34f, 110f, 379f, 28f);
+            Fit(selectedText, 15f, 18f);
+        }
+
+        private void EnsureSlots(int capacity)
+        {
+            inventoryPanel.sizeDelta = new Vector2(Mathf.Max(434f, 50f + 64f * capacity), 149f);
+            while (slots.Count < capacity)
+            {
+                int i = slots.Count;
+                var frame = Block(inventoryPanel, "Muestra " + (i + 1), TL, new Vector2(34f + 64f * i, -49f), new Vector2(57f, 54f), Rule);
+                var chip = Block(frame.transform, "Ficha", Center, Vector2.zero, new Vector2(51f, 48f), Ivory);
+                var number = UiKit.MakeLabel(chip.transform, (i + 1).ToString("00"), 17f, Graphite, TextAlignmentOptions.Center,
+                    Center, Vector2.zero, new Vector2(50f, 40f));
+                var symbol = UiKit.MakeIcon(chip.transform, Mark(FieldMark.Recycle), Center, Vector2.zero, new Vector2(36f, 36f), Ink);
+                slots.Add(new Slot { frame = frame, chip = chip, number = number, symbol = symbol });
+            }
+        }
+
+        private void OnInventory(PlayerInventory inventory)
+        {
+            EnsureSlots(inventory.Capacity);
+            for (int i = 0; i < slots.Count; i++)
+            {
+                var slot = slots[i];
+                bool has = i < inventory.Items.Count;
+                bool selected = has && i == inventory.SelectedIndex;
+                slot.frame.color = selected ? Pine : Rule;
+                slot.chip.color = has ? Color.Lerp(Ivory, inventory.Items[i].tint, .5f) : Ivory;
+                slot.number.enabled = !has;
+                slot.symbol.enabled = has;
+                if (has) slot.symbol.sprite = Mark(MarkFor(inventory.Items[i].wasteType));
+            }
+            countText.text = inventory.Items.Count + " / " + inventory.Capacity;
+            TrashData held = inventory.Selected;
+            selectedText.text = held == null ? "Mochila vacía" : held.displayName + " · " + held.wasteType.DisplayName() + "   [Q/R]";
+        }
+
+        private void BuildNotices(Transform canvas)
+        {
+            var pill = Block(canvas, "Prompt", new Vector2(.5f, 0f), new Vector2(0f, 64f), new Vector2(476f, 58f), Pine);
+            promptPill = pill.gameObject;
+            var key = Block(pill.transform, "Tecla", new Vector2(0f, .5f), new Vector2(10f, 0f), new Vector2(38f, 38f), Brass);
+            UiKit.MakeLabel(key.transform, "E", 24f, Ink, TextAlignmentOptions.Center, Center, Vector2.zero, new Vector2(38f, 38f), FontStyles.Bold);
+            promptText = Entry(pill.transform, "", 25f, Ivory, 61f, 5f, 405f, 48f, FontStyles.Bold);
+            Fit(promptText, 17f, 25f);
+            promptPill.SetActive(false);
+
+            var toast = Block(canvas, "Toast", new Vector2(.5f, 1f), new Vector2(0f, -108f), new Vector2(584f, 72f), Pine);
+            toastGroup = toast.gameObject.AddComponent<CanvasGroup>();
+            toastGroup.alpha = 0f;
+            UiKit.MakeIcon(toast.transform, Mark(FieldMark.Pencil), TL, new Vector2(16f, -21f), new Vector2(30f, 30f), Brass);
+            toastText = Entry(toast.transform, "", 22f, Ivory, 61f, 4f, 503f, 64f);
+            Fit(toastText, 17f, 22f);
+
+            var banner = Page(canvas, "Banner", Center, new Vector2(0f, 150f), new Vector2(502f, 108f));
+            bannerGroup = banner.gameObject.AddComponent<CanvasGroup>();
+            bannerGroup.alpha = 0f;
+            UiKit.MakeIcon(banner, Mark(FieldMark.Map), TL, new Vector2(38f, -29f), new Vector2(48f, 48f), Moss);
+            bannerTitle = Entry(banner, "", 17f, Rust, 104f, 15f, 380f, 27f, FontStyles.Bold);
+            bannerSubtitle = Entry(banner, "", 34f, Ink, 102f, 40f, 388f, 48f, FontStyles.Bold);
+        }
 
         private void OnHealth(float value) => health = value;
         private void OnPoints(int value) => points = value;
@@ -205,144 +246,48 @@ namespace EcoGenesis.Core
             toastTimer = 3.6f;
         }
 
-        private void OnInventory(PlayerInventory inventory)
-        {
-            EnsureSlots(inventory.Capacity);
-            for (int i = 0; i < slots.Count; i++)
-            {
-                bool has = i < inventory.Items.Count;
-                Slot slot = slots[i];
-                slot.chip.gameObject.SetActive(has);
-                slot.border.gameObject.SetActive(has && i == inventory.SelectedIndex);
-                if (has)
-                {
-                    TrashData item = inventory.Items[i];
-                    slot.chip.color = item.tint;
-                    string label = item.wasteType.DisplayName();
-                    slot.letter.text = label.Length > 0 ? label.Substring(0, 1) : "";
-                }
-                else
-                {
-                    slot.letter.text = "";
-                }
-            }
-
-            countText.text = inventory.Items.Count + " / " + inventory.Capacity;
-            TrashData selected = inventory.Selected;
-            selectedText.text = selected != null ? selected.displayName + " · " + selected.wasteType.DisplayName() + " (Q/R)" : "Mochila vacía";
-        }
-
-        private void OnMissions(IReadOnlyList<MissionRuntime> active)
-        {
-            foreach (GameObject row in missionRows) Destroy(row);
-            missionRows.Clear();
-
-            AddMissionHeader();
-
-            if (active == null || active.Count == 0)
-            {
-                AddMissionText("Habla con Elena para recibir una misión.", 22f, UiKit.Cream, FontStyles.Normal, 32f);
-                return;
-            }
-
-            foreach (MissionRuntime mission in active)
-            {
-                AddMissionText(mission.Data.title, 25f, UiKit.Cream, FontStyles.Bold, 34f);
-                for (int i = 0; i < mission.Data.objectives.Count; i++)
-                {
-                    MissionObjective objective = mission.Data.objectives[i];
-                    bool done = mission.ObjectiveDone(i);
-                    int progress = Mathf.Min(mission.Progress[i], objective.requiredAmount);
-                    AddObjectiveRow(objective.Describe(), progress, objective.requiredAmount, done);
-                }
-            }
-        }
-
-        private void AddMissionHeader()
-        {
-            var go = new GameObject("Header", typeof(RectTransform), typeof(LayoutElement));
-            go.transform.SetParent(missionPanel, false);
-            go.GetComponent<LayoutElement>().preferredHeight = 26f;
-            missionRows.Add(go);
-
-            UiKit.MakeIcon(go.transform, UiKit.IconLeaf, new Vector2(0f, 0.5f), Vector2.zero, new Vector2(18f, 18f), UiKit.GreenLight);
-            UiKit.MakeLabel(go.transform, "MISIONES", 20f, UiKit.GreenLight, TextAlignmentOptions.Left,
-                new Vector2(0f, 0.5f), new Vector2(26f, 0f), new Vector2(300f, 26f), FontStyles.Bold);
-        }
-
-        private void AddMissionText(string text, float size, Color color, FontStyles style, float minHeight)
-        {
-            var go = new GameObject("Row", typeof(RectTransform), typeof(LayoutElement));
-            go.transform.SetParent(missionPanel, false);
-            go.GetComponent<LayoutElement>().minHeight = minHeight;
-            var t = go.AddComponent<TextMeshProUGUI>();
-            t.text = text;
-            t.fontSize = size;
-            t.color = color;
-            t.fontStyle = style;
-            t.raycastTarget = false;
-            missionRows.Add(go);
-        }
-
-        private void AddObjectiveRow(string text, int progress, int total, bool done)
-        {
-            var go = new GameObject("Objective", typeof(RectTransform), typeof(LayoutElement));
-            go.transform.SetParent(missionPanel, false);
-            go.GetComponent<LayoutElement>().preferredHeight = 52f;
-            missionRows.Add(go);
-
-            Color color = done ? UiKit.GreenLight : UiKit.Cream;
-            UiKit.MakeLabel(go.transform, text, 20f, color, TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), Vector2.zero, new Vector2(365f, 30f));
-            UiKit.MakeLabel(go.transform, progress + " / " + total, 20f, color, TextAlignmentOptions.TopRight, new Vector2(1f, 1f), Vector2.zero, new Vector2(80f, 30f), FontStyles.Bold);
-            RectTransform fill = UiKit.MakeBar(go.transform, "Bar", new Vector2(0f, 0f), Vector2.zero, new Vector2(452f, 9f), new Color(0f, 0f, 0f, 0.48f), done ? UiKit.GreenLight : UiKit.Blue, out Image _);
-            UiKit.SetBar(fill, total > 0 ? (float)progress / total : 1f);
-        }
-
-        // ------------------------------------------------------------------ ACTUALIZACIÓN
-
         private void Update()
         {
             float dt = Time.unscaledDeltaTime;
-
-            shownHealth = Mathf.MoveTowards(shownHealth, health, 0.6f * dt);
+            shownHealth = Mathf.MoveTowards(shownHealth, health, .6f * dt);
             UiKit.SetBar(healthFill, shownHealth);
-            healthFillImage.color = Color.Lerp(UiKit.Hex("#C2A96B"), UiKit.Green, Mathf.SmoothStep(0f, 1f, shownHealth));
-            percentText.text = Mathf.RoundToInt(shownHealth * 100f) + "%";
-
-            if (shownPoints != points)
+            int percent = Mathf.RoundToInt(shownHealth * 100f);
+            if (percent != lastPercent)
             {
-                float speed = Mathf.Max(40f, Mathf.Abs(points - shownPoints) * 4f);
-                shownPoints = (int)Mathf.MoveTowards(shownPoints, points, speed * dt);
+                lastPercent = percent;
+                percentText.text = percent + "%";
+                healthFillImage.color = Color.Lerp(Rust, Moss, shownHealth);
             }
-            pointsText.text = "Puntos eco:  " + shownPoints;
-
+            int stage = shownHealth >= 1f ? 2 : shownHealth > 0f ? 1 : 0;
+            if (stage != habitatStage)
+            {
+                habitatStage = stage;
+                habitatState.text = stage == 0 ? "Degradado" : stage == 1 ? "En recuperación" : "Restaurado";
+                habitatMark.sprite = Mark(stage == 0 ? FieldMark.DryLeaf : stage == 1 ? FieldMark.Plant : FieldMark.Trees);
+            }
+            habitatMark.color = Color.Lerp(Brass, UiKit.GreenLight, shownHealth);
+            shownPoints = Mathf.MoveTowards(shownPoints, points, Mathf.Max(40f, Mathf.Abs(points - shownPoints) * 4f) * dt);
+            int displayed = Mathf.RoundToInt(shownPoints);
+            if (displayed != lastPoints)
+            {
+                lastPoints = displayed;
+                pointsText.text = displayed + " pts. eco";
+            }
             remainingTimer -= dt;
             if (remainingTimer <= 0f)
             {
-                remainingTimer = 0.7f;
+                remainingTimer = .7f;
                 int remaining = FindObjectsByType<TrashItem>().Length;
-                remainingText.text = remaining > 0 ? "Residuos en el parque:  " + remaining : "¡El parque está limpio!";
+                remainingText.text = remaining + (remaining == 1 ? " residuo" : " residuos");
             }
+            FadeNotice(toastGroup, ref toastTimer, 3.6f, .15f, .4f, dt);
+            FadeNotice(bannerGroup, ref bannerTimer, 4f, .5f, 1f, dt);
+        }
 
-            if (toastTimer > 0f)
-            {
-                toastTimer -= dt;
-                toastGroup.alpha = Mathf.Clamp01(Mathf.Min(toastTimer / 0.4f, (3.6f - toastTimer) / 0.15f));
-            }
-            else
-            {
-                toastGroup.alpha = 0f;
-            }
-
-            if (bannerTimer > 0f)
-            {
-                bannerTimer -= dt;
-                bannerGroup.alpha = Mathf.Clamp01(Mathf.Min(bannerTimer / 1f, (4f - bannerTimer) / 0.5f));
-            }
-            else
-            {
-                bannerGroup.alpha = 0f;
-            }
+        private static void FadeNotice(CanvasGroup group, ref float timer, float duration, float fadeIn, float fadeOut, float dt)
+        {
+            timer = Mathf.Max(0f, timer - dt);
+            group.alpha = Mathf.Clamp01(Mathf.Min(timer / fadeOut, (duration - timer) / fadeIn));
         }
     }
 }

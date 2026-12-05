@@ -1,4 +1,3 @@
-using EcoGenesis.Environment;
 using EcoGenesis.Interaction;
 using EcoGenesis.Player;
 using TMPro;
@@ -10,15 +9,12 @@ namespace EcoGenesis.Core
 {
     /// <summary>
     /// Radar y Brújula de Residuos de Alta Precisión (Smart Eco-Tracker):
-    /// - Se activa automáticamente cuando el jugador alcanza el 85% de recolección (últimos residuos difíciles de encontrar).
-    /// - Antes del 85% permanece oculto para mantener la pantalla limpia.
+    /// - Activo desde el primer residuo mientras se juega.
     /// - Muestra una flecha grande, gruesa y brillante que rota 360° apuntando en tiempo real al residuo más cercano.
     /// - Muestra la distancia exacta en metros con pulso visual.
     /// </summary>
     public class TrashCompassRadar : MonoBehaviour
     {
-        private const float ActivationThreshold = 0.85f; // Se activa al 85% de limpieza
-
         private Canvas canvas;
         private CanvasGroup canvasGroup;
         private RectTransform radarPanel;
@@ -30,12 +26,11 @@ namespace EcoGenesis.Core
 
         private Camera mainCamera;
         private PlayerController player;
-        private EnvironmentalManager environment;
+        private GameMenu menu;
+        private TrashItem[] items;
         private TrashItem closestTrash;
         private float closestDistance;
         private int remainingTrashCount;
-        private int initialTrashCount;
-        private bool hasInitializedCounts;
 
         private float sampleTimer;
         private float currentAngle;
@@ -66,17 +61,9 @@ namespace EcoGenesis.Core
 
         private void Start()
         {
-            environment = FindFirstObjectByType<EnvironmentalManager>();
-            player = FindFirstObjectByType<PlayerController>();
-            RegistrarConteoInicial();
-        }
-
-        private void RegistrarConteoInicial()
-        {
-            var items = FindObjectsByType<TrashItem>();
-            initialTrashCount = items.Length;
-            remainingTrashCount = initialTrashCount;
-            hasInitializedCounts = true;
+            menu = FindAnyObjectByType<GameMenu>();
+            player = FindAnyObjectByType<PlayerController>();
+            items = FindObjectsByType<TrashItem>(FindObjectsInactive.Include);
         }
 
         private void BuildUi()
@@ -94,20 +81,13 @@ namespace EcoGenesis.Core
             scaler.matchWidthOrHeight = 0.5f;
 
             // Panel contenedor del Radar en la parte superior central
-            Image panel = UiKit.MakeBorderedPanel(
-                go.transform,
-                "RadarPanel",
-                new Vector2(0.5f, 1f),
-                new Vector2(0f, -24f),
-                new Vector2(330f, 78f),
-                new Color(0.03f, 0.08f, 0.06f, 0.94f),
-                new Color(0.18f, 0.85f, 0.52f, 0.90f),
-                2.5f
-            );
+            Image panel = FieldGuideUI.Block(go.transform, "RadarPanel", new Vector2(.5f, 1f),
+                new Vector2(0f, -24f), new Vector2(310f, 72f), FieldGuideUI.Pine);
             radarPanel = panel.rectTransform;
+            FieldGuideUI.Block(radarPanel, "Filete", new Vector2(0f, 1f), Vector2.zero, new Vector2(4f, 72f), FieldGuideUI.Brass);
 
             canvasGroup = panel.gameObject.AddComponent<CanvasGroup>();
-            canvasGroup.alpha = 0f; // Empieza oculto hasta llegar al 85%
+            canvasGroup.alpha = 0f;
             canvasGroup.blocksRaycasts = false;
             canvasGroup.interactable = false;
 
@@ -118,7 +98,7 @@ namespace EcoGenesis.Core
                 new Vector2(0f, 0.5f),
                 new Vector2(10f, 0f),
                 new Vector2(58f, 58f),
-                new Color(0.06f, 0.16f, 0.12f, 0.98f)
+                FieldGuideUI.Brass
             );
 
             // Borde exterior del dial
@@ -128,8 +108,15 @@ namespace EcoGenesis.Core
                 new Vector2(0.5f, 0.5f),
                 Vector2.zero,
                 new Vector2(54f, 54f),
-                new Color(0.2f, 0.9f, 0.55f, 0.35f)
+                FieldGuideUI.Ink
             );
+            for (int i = 0; i < 12; i++)
+            {
+                float a = i * Mathf.PI / 6f;
+                var tick = FieldGuideUI.Block(dialBg.transform, "Graduación", FieldGuideUI.Center,
+                    new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * 23f, new Vector2(1.7f, i % 3 == 0 ? 6f : 3f), FieldGuideUI.Ivory);
+                tick.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -i * 30f);
+            }
 
             // Flecha grande, gruesa y de alto contraste
             if (thickArrowSprite == null) thickArrowSprite = BuildThickArrowSprite();
@@ -139,18 +126,18 @@ namespace EcoGenesis.Core
             arrowRect.sizeDelta = new Vector2(40f, 40f); // Flecha grande y visible
             arrowImage = arrowGO.GetComponent<Image>();
             arrowImage.sprite = thickArrowSprite;
-            arrowImage.color = new Color(0.22f, 0.95f, 0.60f, 1f); // Verde neón brillante
+            arrowImage.color = FieldGuideUI.Brass;
 
             // Título superior
             titleText = UiKit.MakeLabel(
                 radarPanel,
-                "📡 RASTREO FINAL ACTIVADO",
-                14f,
-                new Color(0.22f, 0.95f, 0.60f, 1f),
+                "RADAR  /  RUMBO",
+                16f,
+                FieldGuideUI.Brass,
                 TextAlignmentOptions.Left,
                 new Vector2(0f, 0.5f),
                 new Vector2(80f, 14f),
-                new Vector2(235f, 22f),
+                new Vector2(222f, 22f),
                 FontStyles.Bold
             );
 
@@ -163,13 +150,19 @@ namespace EcoGenesis.Core
                 TextAlignmentOptions.Left,
                 new Vector2(0f, 0.5f),
                 new Vector2(80f, -13f),
-                new Vector2(235f, 26f),
+                new Vector2(222f, 26f),
                 FontStyles.Bold
             );
         }
 
         private void Update()
         {
+            if (menu != null && !menu.IsPlaying)
+            {
+                canvasGroup.alpha = 0f;
+                sampleTimer = 0f;
+                return;
+            }
             if (mainCamera == null || !mainCamera.gameObject.activeInHierarchy)
             {
                 mainCamera = Camera.main;
@@ -187,29 +180,10 @@ namespace EcoGenesis.Core
 
             // Muestreo periódico de residuos
             sampleTimer -= Time.unscaledDeltaTime;
-            if (sampleTimer <= 0f)
+            if (sampleTimer <= 0f || (closestTrash != null && !closestTrash.isActiveAndEnabled))
             {
                 sampleTimer = 0.12f;
                 BuscarResiduoMasCercano();
-            }
-
-            // Calcular porcentaje de avance
-            float health = environment != null ? environment.Health01 : 0f;
-            float collectedRatio = 0f;
-            if (initialTrashCount > 0)
-            {
-                int collected = initialTrashCount - remainingTrashCount;
-                collectedRatio = Mathf.Clamp01((float)collected / initialTrashCount);
-            }
-
-            // Condición solicitada: Visible cuando se alcanza el 85% de recolección
-            bool activarPorPorcentaje = collectedRatio >= ActivationThreshold || health >= ActivationThreshold || (hasInitializedCounts && remainingTrashCount <= 3 && remainingTrashCount > 0);
-
-            if (!activarPorPorcentaje)
-            {
-                // Oculto antes del 85% para no estorbar
-                canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, 0f, 3f * Time.unscaledDeltaTime);
-                return;
             }
 
             ActualizarBrujula();
@@ -218,7 +192,6 @@ namespace EcoGenesis.Core
         private void BuscarResiduoMasCercano()
         {
             Vector3 playerPos = player.transform.position;
-            var items = FindObjectsByType<TrashItem>();
 
             closestTrash = null;
             closestDistance = float.MaxValue;
@@ -226,7 +199,7 @@ namespace EcoGenesis.Core
 
             foreach (var item in items)
             {
-                if (item == null || !item.gameObject.activeInHierarchy) continue;
+                if (item == null || !item.isActiveAndEnabled) continue;
 
                 remainingTrashCount++;
                 float d = Vector3.Distance(playerPos, item.transform.position);
@@ -237,11 +210,6 @@ namespace EcoGenesis.Core
                 }
             }
 
-            if (!hasInitializedCounts || remainingTrashCount > initialTrashCount)
-            {
-                initialTrashCount = Mathf.Max(initialTrashCount, remainingTrashCount);
-                hasInitializedCounts = true;
-            }
         }
 
         private void ActualizarBrujula()
@@ -252,8 +220,8 @@ namespace EcoGenesis.Core
             if (remainingTrashCount == 0 || closestTrash == null)
             {
                 canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, 0.9f, 4f * Time.unscaledDeltaTime);
-                titleText.text = "🏆 ¡TODO RECOGIDO!";
-                titleText.color = UiKit.Gold;
+                titleText.text = "RASTREO  /  COMPLETO";
+                titleText.color = FieldGuideUI.Brass;
                 distanceText.text = "Deposita en los tachos";
                 arrowImage.color = UiKit.Gold;
                 arrowRect.localRotation = Quaternion.Euler(0f, 0f, 0f);
@@ -297,17 +265,17 @@ namespace EcoGenesis.Core
 
             if (closestDistance <= 3.2f)
             {
-                titleText.text = "🎯 ¡RESIDUO AL FRENTE!";
-                titleText.color = new Color(0.35f, 1f, 0.65f, 1f);
-                distanceText.text = $"<color=#57FFA3>{distMeters}m</color> · Restan solo {remainingTrashCount}";
-                arrowImage.color = new Color(0.35f, 1f, 0.65f, 1f);
+                titleText.text = "RADAR  /  MUY CERCA";
+                titleText.color = UiKit.GreenLight;
+                distanceText.text = $"{distMeters} m   ·   Restan {remainingTrashCount}";
+                arrowImage.color = UiKit.GreenLight;
             }
             else
             {
-                titleText.text = "📡 RASTREO FINAL (85%+)";
-                titleText.color = new Color(0.25f, 0.95f, 0.55f, 1f);
-                distanceText.text = $"{distMeters} metros · Restan {remainingTrashCount}";
-                arrowImage.color = new Color(0.20f, 0.88f, 0.50f, 1f);
+                titleText.text = "RADAR  /  RUMBO";
+                titleText.color = FieldGuideUI.Brass;
+                distanceText.text = $"{distMeters} m   ·   Restan {remainingTrashCount}";
+                arrowImage.color = FieldGuideUI.Brass;
             }
         }
 

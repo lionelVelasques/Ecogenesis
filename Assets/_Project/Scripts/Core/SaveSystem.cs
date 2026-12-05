@@ -28,6 +28,7 @@ namespace EcoGenesis.Core
         {
             public int version = 1;
             public string scene;
+            public bool recreational;
             public float health;
             public int points;
             public Vector3 playerPosition;
@@ -55,16 +56,16 @@ namespace EcoGenesis.Core
         private static string FilePath => Path.Combine(Application.persistentDataPath, "ecogenesis_save.json");
         public bool HasSave => File.Exists(FilePath);
 
-        /// <summary>Nombre de la escena (nivel) de la partida guardada, o null si no hay.</summary>
-        public static string SavedSceneName()
+        /// <summary>Distingue los dos modos del parque; devuelve -1 si no hay nivel guardado.</summary>
+        public static int SavedLevelIndex()
         {
-            if (!File.Exists(FilePath)) return null;
+            if (!File.Exists(FilePath)) return -1;
             try
             {
                 SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(FilePath));
-                return data != null ? data.scene : null;
+                return data == null ? -1 : data.recreational ? 3 : LevelCatalog.IndexOfScene(data.scene);
             }
-            catch (Exception) { return null; }
+            catch (Exception) { return -1; }
         }
 
         private void OnEnable() => GameEvents.MissionCompleted += OnMissionCompleted;
@@ -96,6 +97,7 @@ namespace EcoGenesis.Core
             var data = new SaveData
             {
                 scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
+                recreational = LevelCatalog.IsLevel4Active,
                 health = environment.Health,
                 points = score.Points,
                 playerPosition = player.transform.position,

@@ -212,16 +212,16 @@ namespace EcoGenesis.Core
         public static Sprite Circle { get { if (circle == null) circle = BuildRounded(64, 32, false); return circle; } }
         public static Sprite Glow { get { if (glow == null) glow = BuildGlow(128, 36); return glow; } }
 
-        public static Sprite IconPlay => iconPlay ??= BuildIcon(64, p =>
+        public static Sprite IconPlay => iconPlay != null ? iconPlay : iconPlay = BuildIcon(64, p =>
             SdTriangle(p, new Vector2(-0.32f, 0.48f), new Vector2(-0.32f, -0.48f), new Vector2(0.54f, 0f)) - 0.08f);
 
-        public static Sprite IconGrid => iconGrid ??= BuildIcon(64, p =>
+        public static Sprite IconGrid => iconGrid != null ? iconGrid : iconGrid = BuildIcon(64, p =>
         {
             Vector2 q = new Vector2(Mathf.Abs(p.x), Mathf.Abs(p.y)) - new Vector2(0.32f, 0.32f);
             return SdBox(q, new Vector2(0.20f, 0.20f)) - 0.06f;
         });
 
-        public static Sprite IconSliders => iconSliders ??= BuildIcon(64, p =>
+        public static Sprite IconSliders => iconSliders != null ? iconSliders : iconSliders = BuildIcon(64, p =>
         {
             float l1 = Mathf.Min(SdSegment(p, new Vector2(-0.62f, 0.44f), new Vector2(0.62f, 0.44f)) - 0.055f, (p - new Vector2(-0.22f, 0.44f)).magnitude - 0.15f);
             float l2 = Mathf.Min(SdSegment(p, new Vector2(-0.62f, 0.00f), new Vector2(0.62f, 0.00f)) - 0.055f, (p - new Vector2(0.26f, 0.00f)).magnitude - 0.15f);
@@ -229,7 +229,7 @@ namespace EcoGenesis.Core
             return Mathf.Min(l1, Mathf.Min(l2, l3));
         });
 
-        public static Sprite IconInfo => iconInfo ??= BuildIcon(64, p =>
+        public static Sprite IconInfo => iconInfo != null ? iconInfo : iconInfo = BuildIcon(64, p =>
         {
             float ring = Mathf.Abs(p.magnitude - 0.64f) - 0.07f;
             float dot = (p - new Vector2(0f, 0.28f)).magnitude - 0.085f;
@@ -237,7 +237,7 @@ namespace EcoGenesis.Core
             return Mathf.Min(ring, Mathf.Min(dot, stem));
         });
 
-        public static Sprite IconPower => iconPower ??= BuildIcon(64, p =>
+        public static Sprite IconPower => iconPower != null ? iconPower : iconPower = BuildIcon(64, p =>
         {
             float ang = Mathf.Abs(Mathf.Atan2(p.x, p.y));
             float ring = Mathf.Abs(p.magnitude - 0.56f) - 0.08f;
@@ -246,7 +246,7 @@ namespace EcoGenesis.Core
             return Mathf.Min(ring, bar);
         });
 
-        public static Sprite IconLeaf => iconLeaf ??= BuildIcon(64, p =>
+        public static Sprite IconLeaf => iconLeaf != null ? iconLeaf : iconLeaf = BuildIcon(64, p =>
         {
             float c = 0.7071f;
             Vector2 q = new Vector2(p.x * c - p.y * c, p.x * c + p.y * c);
@@ -255,9 +255,9 @@ namespace EcoGenesis.Core
             return Mathf.Max(d1, d2);
         });
 
-        public static Sprite IconStar => iconStar ??= BuildIcon(64, p => SdStar5(p, 0.74f, 0.44f));
+        public static Sprite IconStar => iconStar != null ? iconStar : iconStar = Resources.Load<Sprite>("UI/LevelStar");
 
-        public static Sprite IconSave => iconSave ??= BuildIcon(64, p =>
+        public static Sprite IconSave => iconSave != null ? iconSave : iconSave = BuildIcon(64, p =>
         {
             float shaft = SdSegment(p, new Vector2(0f, 0.56f), new Vector2(0f, -0.14f)) - 0.075f;
             float headL = SdSegment(p, new Vector2(-0.28f, 0.12f), new Vector2(0f, -0.18f)) - 0.075f;
@@ -268,7 +268,7 @@ namespace EcoGenesis.Core
             return Mathf.Min(Mathf.Min(shaft, Mathf.Min(headL, headR)), Mathf.Min(trayB, Mathf.Min(trayL, trayR)));
         });
 
-        public static Sprite IconRefresh => iconRefresh ??= BuildIcon(64, p =>
+        public static Sprite IconRefresh => iconRefresh != null ? iconRefresh : iconRefresh = BuildIcon(64, p =>
         {
             float ang = Mathf.Atan2(p.y, p.x);
             float ring = Mathf.Abs(p.magnitude - 0.52f) - 0.08f;
@@ -384,22 +384,6 @@ namespace EcoGenesis.Core
                 new Vector2(Vector2.Dot(pq1, pq1), s * (v1.x * e1.y - v1.y * e1.x))),
                 new Vector2(Vector2.Dot(pq2, pq2), s * (v2.x * e2.y - v2.y * e2.x)));
             return -Mathf.Sqrt(d.x) * Mathf.Sign(d.y);
-        }
-
-        private static float SdStar5(Vector2 p, float r, float rf)
-        {
-            const float k1x = 0.809016994f;
-            const float k1y = -0.587785252f;
-            const float k2x = -k1x;
-            const float k2y = k1y;
-            p.x = Mathf.Abs(p.x);
-            p -= 2f * Mathf.Max(Vector2.Dot(new Vector2(k1x, k1y), p), 0f) * new Vector2(k1x, k1y);
-            p -= 2f * Mathf.Max(Vector2.Dot(new Vector2(k2x, k2y), p), 0f) * new Vector2(k2x, k2y);
-            p.x = Mathf.Abs(p.x);
-            p.y -= r;
-            Vector2 ba = rf * new Vector2(-k1y, k1x) - new Vector2(0f, 1f);
-            float h = Mathf.Clamp(Vector2.Dot(p, ba) / Vector2.Dot(ba, ba), 0f, r);
-            return (p - ba * h).magnitude * Mathf.Sign(p.y * ba.x - p.x * ba.y);
         }
 
         public static Canvas MakeCanvas(string name, int order)

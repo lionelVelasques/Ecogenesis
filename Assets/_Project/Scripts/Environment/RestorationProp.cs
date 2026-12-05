@@ -38,6 +38,10 @@ namespace EcoGenesis.Environment
         [SerializeField, Min(0.05f)] private float smoothSpeed = 1.2f;
         [SerializeField] private List<ColorPart> parts = new List<ColorPart>();
         [SerializeField] private List<LightPart> lights = new List<LightPart>();
+        [Tooltip("Pieza decorativa que se endereza al reparar el objeto.")]
+        [SerializeField] private Transform damagedDetail;
+        [SerializeField] private Vector3 damagedTilt;
+        private Quaternion damagedRotation, repairedRotation;
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
@@ -72,6 +76,19 @@ namespace EcoGenesis.Environment
         public void AddLight(Light light, float pollutedIntensity, float cleanIntensity)
         {
             lights.Add(new LightPart { light = light, polluted = pollutedIntensity, clean = cleanIntensity });
+        }
+
+        public void SetDamagedDetail(Transform detail, Vector3 tilt)
+        {
+            damagedDetail = detail;
+            damagedTilt = tilt;
+        }
+
+        private void Start()
+        {
+            if (damagedDetail == null) return;
+            repairedRotation = damagedDetail.localRotation;
+            damagedRotation = repairedRotation * Quaternion.Euler(damagedTilt);
         }
 
         // ---------- Ciclo de vida ----------
@@ -127,6 +144,8 @@ namespace EcoGenesis.Environment
         {
             if (stageTo > stageFrom) t = Mathf.Clamp01(Mathf.InverseLerp(stageFrom, stageTo, t));
             float eased = t * t * (3f - 2f * t);
+            if (damagedDetail != null)
+                damagedDetail.localRotation = Quaternion.Slerp(damagedRotation, repairedRotation, eased);
 
             float scale = Mathf.Lerp(pollutedScale, cleanScale, eased);
             transform.localScale = baseScale * scale;

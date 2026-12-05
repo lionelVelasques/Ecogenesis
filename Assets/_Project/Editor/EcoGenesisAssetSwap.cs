@@ -248,13 +248,22 @@ namespace EcoGenesis.EditorTools
                 holder.transform.position = pos;
                 GameObject rock = Spawn(Pick(pools.rock), holder.transform, pos, Rand(0.7f, 1.6f));
 
-                Bounds b = Measure(rock);
-                var col = holder.AddComponent<BoxCollider>();
-                col.center = b.center - pos;
-                col.size = b.size;
+                FitRockColliders(rock);
                 made++;
             }
             return made;
+        }
+
+        internal static void FitRockColliders(GameObject rock)
+        {
+            // Las agrupaciones de piedras tienen huecos y alturas distintas; una caja los tapa.
+            foreach (var filter in rock.GetComponentsInChildren<MeshFilter>())
+            {
+                if (filter.sharedMesh == null) continue;
+                var collider = filter.GetComponent<MeshCollider>();
+                if (collider == null) collider = filter.gameObject.AddComponent<MeshCollider>();
+                collider.sharedMesh = filter.sharedMesh;
+            }
         }
 
         private static int ReplaceMushrooms(Transform root, Pools pools)

@@ -118,8 +118,8 @@ namespace EcoGenesis.Environment
 
         private void Apply(float t)
         {
-            lastApplied = t;
             ApplyStages(t);
+            lastApplied = t;
             ApplyLighting(t);
             ApplyVolumes(t);
             ApplyWater(t);
@@ -131,7 +131,7 @@ namespace EcoGenesis.Environment
             foreach (RestorationStage stage in stages)
             {
                 bool should = t >= stage.threshold;
-                if (should == stage.reached) continue;
+                if (lastApplied >= 0f && should == stage.reached) continue;
                 stage.reached = should;
 
                 SetActive(stage.activateOnReach, should);
@@ -165,7 +165,8 @@ namespace EcoGenesis.Environment
 
         private void ApplyVolumes(float t)
         {
-            if (pollutedVolume != null) pollutedVolume.weight = 1f - t;
+            // URP interpola por prioridad: la base contaminada queda debajo del perfil limpio.
+            if (pollutedVolume != null) pollutedVolume.weight = cleanVolume != null ? 1f : 1f - t;
             if (cleanVolume != null) cleanVolume.weight = t;
         }
 

@@ -176,7 +176,7 @@ namespace EcoGenesis.Core
                 string subtitle = $"¡{data.displayName.ToUpper()} RECICLADO!";
                 Color color = UiKit.GreenLight;
                 Color border = UiKit.GreenVibrant;
-                SpawnPopup(spawnPos, title, subtitle, color, border, UiKit.IconLeaf);
+                SpawnPopup(spawnPos, title, subtitle, color, border, FieldGuideUI.Mark(FieldGuideUI.MarkFor(data.wasteType)));
             }
             else
             {

@@ -28,6 +28,7 @@ namespace EcoGenesis.Interaction
             if (tintRenderers == null || tintRenderers.Length == 0)
                 tintRenderers = GetComponentsInChildren<Renderer>();
             ApplyTint();
+            UpdatePictogram();
         }
 
         public void Configure(WasteType type, string displayName, Color color)
@@ -35,7 +36,31 @@ namespace EcoGenesis.Interaction
             acceptedType = type;
             binName = displayName;
             binColor = color;
-            if (Application.isPlaying) ApplyTint();
+            if (Application.isPlaying)
+            {
+                ApplyTint();
+                UpdatePictogram();
+            }
+        }
+
+        // La placa repite el pictograma de la mochila, incluso cuando el mundo está desaturado.
+        private void UpdatePictogram()
+        {
+            var symbol = transform.Find("Symbol");
+            if (symbol == null || !symbol.TryGetComponent<MeshFilter>(out var filter) || filter.sharedMesh == null) return;
+            var mark = symbol.GetComponentInChildren<SpriteRenderer>(true);
+            if (mark == null)
+            {
+                var go = new GameObject("Pictograma");
+                go.transform.SetParent(symbol, false);
+                mark = go.AddComponent<SpriteRenderer>();
+            }
+            Bounds b = filter.sharedMesh.bounds;
+            mark.sprite = FieldGuideUI.Mark(FieldGuideUI.MarkFor(acceptedType));
+            mark.color = FieldGuideUI.Ink;
+            mark.transform.localPosition = new Vector3(b.center.x, b.center.y, b.min.z - .004f);
+            mark.transform.localScale = Vector3.one * (b.size.x * 1.4f / mark.sprite.bounds.size.x);
+            symbol.GetComponent<MeshRenderer>().enabled = false;
         }
 
         public void Interact(GameObject interactor)

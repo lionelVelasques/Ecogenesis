@@ -59,10 +59,10 @@ MonoBehaviour:
   active: 1
   postExposure:
     m_OverrideState: 1
-    m_Value: 0.35
+    m_Value: -0.18
   contrast:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: -10
   colorFilter:
     m_OverrideState: 1
     m_Value: {r: 0.93333334, g: 0.9411765, b: 0.91764706, a: 1}
@@ -71,7 +71,7 @@ MonoBehaviour:
     m_Value: 0
   saturation:
     m_OverrideState: 1
-    m_Value: -22
+    m_Value: -92
 --- !u!114 &4233003531817345169
 MonoBehaviour:
   m_ObjectHideFlags: 3

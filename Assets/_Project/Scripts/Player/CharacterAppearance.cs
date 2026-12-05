@@ -9,7 +9,9 @@ namespace EcoGenesis.Player
         private readonly Transform body;
         private readonly GameObject bun, visor, curls;
         private readonly MaterialPropertyBlock tint = new MaterialPropertyBlock();
-        private readonly string[] names = { "Original", "Alba", "Río", "Sol" };
+        private const int BrigadistaIndex = 4;
+        private readonly string[] names = { "Original", "Alba", "Río", "Sol", "Brigadista" };
+        private GameObject brigadista;
         private int selected;
         public string Name => names[selected];
         public int Selected => selected;
@@ -52,6 +54,27 @@ namespace EcoGenesis.Player
         private void Apply()
         {
             if (body == null) return;
+            Transform model = body.parent;
+            if (selected == BrigadistaIndex && brigadista == null)
+            {
+                var prefab = Resources.Load<GameObject>("Characters/Brigadista");
+                if (prefab != null)
+                {
+                    brigadista = Object.Instantiate(prefab, model.parent, false);
+                    brigadista.transform.localPosition = model.localPosition;
+                }
+                else selected = 0;
+            }
+            model.gameObject.SetActive(selected != BrigadistaIndex);
+            if (brigadista != null)
+            {
+                bool useBrigadista = selected == BrigadistaIndex;
+                brigadista.SetActive(useBrigadista);
+                var controller = model.GetComponentInParent<PlayerController>();
+                if (controller != null)
+                    controller.SetVisualAnimator((useBrigadista ? brigadista : model.gameObject).GetComponentInChildren<Animator>());
+            }
+            if (selected == BrigadistaIndex) return;
             bun.SetActive(selected == 1);
             visor.SetActive(selected == 2);
             curls.SetActive(selected == 3);

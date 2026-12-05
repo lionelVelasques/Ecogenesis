@@ -50,7 +50,6 @@ namespace EcoGenesis.EditorTools
         {
             meshes.Clear();
             materials.Clear();
-            if (AssetDatabase.IsValidFolder(MeshFolder)) AssetDatabase.DeleteAsset(MeshFolder);
             EnsureFolder(MeshFolder);
 
             EcoGenesisSetupTool.BuildPrototypeScene(); // escena base limpia con sistemas, HUD y misiones
@@ -339,6 +338,7 @@ namespace EcoGenesis.EditorTools
                 GameObject back = Add(bench.transform, "Back", Box(1.5f, 0.5f, 0.08f), dead, new Vector3(0f, 0.55f, -0.24f));
                 rp.AddPart(seat.GetComponent<MeshRenderer>(), dead, Earth);
                 rp.AddPart(back.GetComponent<MeshRenderer>(), dead, Earth);
+                rp.SetDamagedDetail(back.transform, new Vector3(24f, 0f, 9f));
                 Add(bench.transform, "LegL", Box(0.1f, 0.45f, 0.45f), Grey, new Vector3(-0.6f, 0f, 0f));
                 Add(bench.transform, "LegR", Box(0.1f, 0.45f, 0.45f), Grey, new Vector3(0.6f, 0f, 0f));
 
@@ -708,15 +708,16 @@ namespace EcoGenesis.EditorTools
         internal static VolumeProfile MakeProfile(string name, bool polluted)
         {
             string path = Root + "/Materials/" + name + ".asset";
-            AssetDatabase.DeleteAsset(path);
+            var existingProfile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(path);
+            if (existingProfile != null) return existingProfile;
 
             var profile = ScriptableObject.CreateInstance<VolumeProfile>();
             AssetDatabase.CreateAsset(profile, path);
 
             var adjust = profile.Add<ColorAdjustments>(true);
-            adjust.saturation.Override(polluted ? -22f : 18f);
-            adjust.contrast.Override(polluted ? 0f : 10f);
-            adjust.postExposure.Override(polluted ? 0.35f : 0.3f);
+            adjust.saturation.Override(polluted ? -92f : 18f);
+            adjust.contrast.Override(polluted ? -10f : 10f);
+            adjust.postExposure.Override(polluted ? -0.18f : 0.3f);
             adjust.colorFilter.Override(polluted ? Hex("#EEF0EA") : Hex("#FFF4DF"));
             AssetDatabase.AddObjectToAsset(adjust, profile);
 
@@ -794,9 +795,12 @@ namespace EcoGenesis.EditorTools
         {
             if (meshes.TryGetValue(key, out Mesh cached) && cached != null) return cached;
 
+            string path = MeshFolder + "/" + key + ".asset";
+            Mesh existing = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if (existing != null) return meshes[key] = existing;
             Mesh mesh = make();
             mesh.name = key;
-            AssetDatabase.CreateAsset(mesh, MeshFolder + "/" + key + ".asset");
+            AssetDatabase.CreateAsset(mesh, path);
             meshes[key] = mesh;
             return mesh;
         }

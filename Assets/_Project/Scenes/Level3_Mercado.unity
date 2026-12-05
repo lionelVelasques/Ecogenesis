@@ -501,6 +501,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.62352943, g: 0.7058824, b: 0.7529412, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &7260507
 GameObject:
   m_ObjectHideFlags: 0
@@ -1016,6 +1018,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &14702303
 GameObject:
   m_ObjectHideFlags: 0
@@ -1226,6 +1230,8 @@ MonoBehaviour:
     polluted: {r: 0.6039216, g: 0.627451, b: 0.6392157, a: 1}
     clean: {r: 1, g: 1, b: 1, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &19031015
 GameObject:
   m_ObjectHideFlags: 0
@@ -1362,7 +1368,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 19470697}
-  - component: {fileID: 19470698}
   m_Layer: 0
   m_Name: NatureRock_10
   m_TagString: Untagged
@@ -1386,27 +1391,6 @@ Transform:
   - {fileID: 155220185}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &19470698
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 19470696}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.5495603, y: 0.7598282, z: 1.5558106}
-  m_Center: {x: 0.111465454, y: 0.37991416, z: -0.25746346}
 --- !u!1 &21322192
 GameObject:
   m_ObjectHideFlags: 0
@@ -1809,6 +1793,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &24629813
 GameObject:
   m_ObjectHideFlags: 0
@@ -1943,6 +1929,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &29273858
 GameObject:
   m_ObjectHideFlags: 0
@@ -2261,6 +2249,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &34184780
 GameObject:
   m_ObjectHideFlags: 0
@@ -2644,6 +2634,8 @@ MonoBehaviour:
     polluted: {r: 0.49803922, g: 0.5411765, b: 0.47058824, a: 1}
     clean: {r: 0.49803922, g: 0.6392157, b: 0.43137255, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &39393772
 GameObject:
   m_ObjectHideFlags: 0
@@ -3522,6 +3514,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &53533587
 GameObject:
   m_ObjectHideFlags: 0
@@ -3679,7 +3673,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 10e557b97bb3606429991a89ae7603e1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 758383946}
   m_SourcePrefab: {fileID: 100100000, guid: 10e557b97bb3606429991a89ae7603e1, type: 3}
 --- !u!4 &53922606 stripped
 Transform:
@@ -3787,6 +3784,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &55883665
 GameObject:
   m_ObjectHideFlags: 0
@@ -4248,6 +4247,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &64652585
 GameObject:
   m_ObjectHideFlags: 0
@@ -4439,6 +4440,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &65283420
 GameObject:
   m_ObjectHideFlags: 0
@@ -4630,6 +4633,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &68348952
 GameObject:
   m_ObjectHideFlags: 0
@@ -5034,6 +5039,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &77641876
 GameObject:
   m_ObjectHideFlags: 0
@@ -5225,6 +5232,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &80111865
 GameObject:
   m_ObjectHideFlags: 0
@@ -5539,6 +5548,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &86664210
 GameObject:
   m_ObjectHideFlags: 0
@@ -5730,6 +5741,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &88298330
 GameObject:
   m_ObjectHideFlags: 0
@@ -5932,6 +5945,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &94291642
 GameObject:
   m_ObjectHideFlags: 0
@@ -6258,6 +6273,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &95907384
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -6416,6 +6433,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &97057574
 GameObject:
   m_ObjectHideFlags: 0
@@ -6653,6 +6672,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &100911329
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7171,6 +7192,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &110793252
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7272,6 +7295,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &112730665
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7373,6 +7398,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &113766475
 GameObject:
   m_ObjectHideFlags: 0
@@ -7609,6 +7636,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &114117559
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -7765,7 +7794,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 115448617}
-  - component: {fileID: 115448618}
   m_Layer: 0
   m_Name: NatureRock_8
   m_TagString: Untagged
@@ -7789,27 +7817,6 @@ Transform:
   - {fileID: 2019578704}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &115448618
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 115448616}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 17.714584, y: 1.1043463, z: 16.443361}
-  m_Center: {x: -0.83777237, y: 0.55217314, z: -0.22454381}
 --- !u!1 &115486232
 GameObject:
   m_ObjectHideFlags: 0
@@ -8001,6 +8008,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &119225476
 GameObject:
   m_ObjectHideFlags: 0
@@ -8148,6 +8157,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 122085329}
   m_Mesh: {fileID: 4300000, guid: 38e45cb57a816084db98904198d39a95, type: 2}
+--- !u!1 &122536749 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ed86c83be1ce947418c37bb685be18c8, type: 3}
+  m_PrefabInstance: {fileID: 279009953}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &125437672
 GameObject:
   m_ObjectHideFlags: 0
@@ -8519,6 +8533,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &129510514
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8620,6 +8636,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &129588179
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8721,6 +8739,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &129746528
 GameObject:
   m_ObjectHideFlags: 0
@@ -8912,6 +8932,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &131076023
 GameObject:
   m_ObjectHideFlags: 0
@@ -9374,6 +9396,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &137172006
 GameObject:
   m_ObjectHideFlags: 0
@@ -9745,6 +9769,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &139479884
 GameObject:
   m_ObjectHideFlags: 0
@@ -9936,6 +9962,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &141699481
 GameObject:
   m_ObjectHideFlags: 0
@@ -10434,6 +10462,8 @@ MonoBehaviour:
   - light: {fileID: 418335320}
     polluted: 0
     clean: 1.8
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &151367050
 GameObject:
   m_ObjectHideFlags: 0
@@ -10712,7 +10742,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1a5cefb00ac1ec74ab0deb1ee77e0b10, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1082403535}
   m_SourcePrefab: {fileID: 100100000, guid: 1a5cefb00ac1ec74ab0deb1ee77e0b10, type: 3}
 --- !u!4 &155220185 stripped
 Transform:
@@ -10864,6 +10897,8 @@ MonoBehaviour:
     polluted: {r: 0.36862746, g: 0.3529412, b: 0.2901961, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &156862680
 GameObject:
   m_ObjectHideFlags: 0
@@ -11106,6 +11141,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &158745875
 GameObject:
   m_ObjectHideFlags: 0
@@ -11567,6 +11604,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &164120486
 GameObject:
   m_ObjectHideFlags: 0
@@ -12221,6 +12260,8 @@ MonoBehaviour:
     polluted: {r: 0.49019608, g: 0.47058824, b: 0.42352942, a: 1}
     clean: {r: 0.5803922, g: 0.4509804, b: 0.30588236, a: 1}
   lights: []
+  damagedDetail: {fileID: 913930428}
+  damagedTilt: {x: 24, y: 0, z: 9}
 --- !u!1 &178910298
 GameObject:
   m_ObjectHideFlags: 0
@@ -12534,6 +12575,8 @@ MonoBehaviour:
     polluted: {r: 0.49019608, g: 0.47058824, b: 0.42352942, a: 1}
     clean: {r: 0.5803922, g: 0.4509804, b: 0.30588236, a: 1}
   lights: []
+  damagedDetail: {fileID: 840721850}
+  damagedTilt: {x: 24, y: 0, z: 9}
 --- !u!1 &181131932
 GameObject:
   m_ObjectHideFlags: 0
@@ -12680,6 +12723,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &184527520
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -13018,6 +13063,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &189726829
 GameObject:
   m_ObjectHideFlags: 0
@@ -13209,6 +13256,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &190930346
 GameObject:
   m_ObjectHideFlags: 0
@@ -13490,6 +13539,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &197543103
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13591,6 +13642,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &198221870
 GameObject:
   m_ObjectHideFlags: 0
@@ -13879,6 +13932,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &199084683
 GameObject:
   m_ObjectHideFlags: 0
@@ -13944,6 +13999,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.7882353, g: 0.7176471, b: 0.6039216, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &199165480
 GameObject:
   m_ObjectHideFlags: 0
@@ -14135,6 +14192,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &199864134
 GameObject:
   m_ObjectHideFlags: 0
@@ -14198,6 +14257,8 @@ MonoBehaviour:
     polluted: {r: 0.6039216, g: 0.627451, b: 0.6392157, a: 1}
     clean: {r: 1, g: 1, b: 1, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &200312304
 GameObject:
   m_ObjectHideFlags: 0
@@ -14433,6 +14494,8 @@ MonoBehaviour:
     polluted: {r: 0.36862746, g: 0.3529412, b: 0.2901961, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &204447855
 GameObject:
   m_ObjectHideFlags: 0
@@ -14948,6 +15011,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &211407290
 GameObject:
   m_ObjectHideFlags: 0
@@ -15501,6 +15566,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &218308590
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15602,6 +15669,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &219867444
 GameObject:
   m_ObjectHideFlags: 0
@@ -15980,6 +16049,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &222859493
 GameObject:
   m_ObjectHideFlags: 0
@@ -16126,6 +16197,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &222882073
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -16526,6 +16599,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &227686030
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16627,6 +16702,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &229957711
 GameObject:
   m_ObjectHideFlags: 0
@@ -17773,6 +17850,8 @@ MonoBehaviour:
     polluted: {r: 0.50980395, g: 0.5294118, b: 0.5372549, a: 1}
     clean: {r: 0.8509804, g: 0.77254903, b: 0.6039216, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &238748082
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -18045,6 +18124,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.49803922, b: 0.4509804, a: 1}
     clean: {r: 0.24705882, g: 0.47843137, b: 0.2901961, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!65 &241307944
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -18224,6 +18305,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &248107945
 GameObject:
   m_ObjectHideFlags: 0
@@ -18381,7 +18464,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f226e09e2462fd9409f0f1b94b0d512a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 904811368}
   m_SourcePrefab: {fileID: 100100000, guid: f226e09e2462fd9409f0f1b94b0d512a, type: 3}
 --- !u!4 &248351812 stripped
 Transform:
@@ -18450,6 +18536,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &251052704
 GameObject:
   m_ObjectHideFlags: 0
@@ -18823,6 +18911,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.9098039, g: 0.7254902, b: 0.23529412, a: 1}
   lights: []
+  damagedDetail: {fileID: 1525097675}
+  damagedTilt: {x: 10, y: 0, z: -14}
 --- !u!1001 &256539902
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18924,6 +19014,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &257232344
 GameObject:
   m_ObjectHideFlags: 0
@@ -19295,6 +19387,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &267112773
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19396,6 +19490,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &267937407
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19497,6 +19593,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &269445520
 GameObject:
   m_ObjectHideFlags: 0
@@ -19688,6 +19786,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &274413420
 GameObject:
   m_ObjectHideFlags: 0
@@ -19840,6 +19940,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &275827350
 GameObject:
   m_ObjectHideFlags: 0
@@ -20269,13 +20371,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ed86c83be1ce947418c37bb685be18c8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 279009957}
   m_SourcePrefab: {fileID: 100100000, guid: ed86c83be1ce947418c37bb685be18c8, type: 3}
 --- !u!4 &279009954 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ed86c83be1ce947418c37bb685be18c8, type: 3}
   m_PrefabInstance: {fileID: 279009953}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &279009957
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 122536749}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6013398370121929852, guid: ed86c83be1ce947418c37bb685be18c8, type: 3}
 --- !u!1 &282262671
 GameObject:
   m_ObjectHideFlags: 0
@@ -20441,6 +20568,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &283001284
 GameObject:
   m_ObjectHideFlags: 0
@@ -20677,6 +20806,8 @@ MonoBehaviour:
     polluted: {r: 0.5137255, g: 0.5411765, b: 0.5254902, a: 1}
     clean: {r: 0.5254902, g: 0.6627451, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &285106577
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -21379,6 +21510,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &293294261
 GameObject:
   m_ObjectHideFlags: 0
@@ -21388,7 +21521,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 293294262}
-  - component: {fileID: 293294263}
   m_Layer: 0
   m_Name: NatureRock_12
   m_TagString: Untagged
@@ -21412,27 +21544,6 @@ Transform:
   - {fileID: 591901466}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &293294263
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 293294261}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 18.318346, y: 1.5984051, z: 15.367348}
-  m_Center: {x: 1.1268797, y: 0.79920256, z: -1.5452881}
 --- !u!1 &294083970
 GameObject:
   m_ObjectHideFlags: 0
@@ -22958,6 +23069,8 @@ MonoBehaviour:
     polluted: {r: 0.49803922, g: 0.5411765, b: 0.47058824, a: 1}
     clean: {r: 0.49803922, g: 0.6392157, b: 0.43137255, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &317985405
 GameObject:
   m_ObjectHideFlags: 0
@@ -23239,6 +23352,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &320278149
 GameObject:
   m_ObjectHideFlags: 0
@@ -24183,6 +24298,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &332297762
 GameObject:
   m_ObjectHideFlags: 0
@@ -24374,6 +24491,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &332936177
 GameObject:
   m_ObjectHideFlags: 0
@@ -24609,6 +24728,8 @@ MonoBehaviour:
     polluted: {r: 0.36862746, g: 0.3529412, b: 0.2901961, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &336955357
 GameObject:
   m_ObjectHideFlags: 0
@@ -24800,6 +24921,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &338096090
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24901,6 +25024,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &338732342
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25002,6 +25127,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &339306188
 GameObject:
   m_ObjectHideFlags: 0
@@ -25194,6 +25321,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &342845591
 GameObject:
   m_ObjectHideFlags: 0
@@ -25405,6 +25534,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &343608411
 GameObject:
   m_ObjectHideFlags: 0
@@ -25922,7 +26053,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1017629626}
   m_SourcePrefab: {fileID: 100100000, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
 --- !u!4 &347476104 stripped
 Transform:
@@ -26120,6 +26254,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &348831081
 GameObject:
   m_ObjectHideFlags: 0
@@ -26678,6 +26814,8 @@ MonoBehaviour:
     polluted: {r: 0.50980395, g: 0.5294118, b: 0.5372549, a: 1}
     clean: {r: 0.8509804, g: 0.77254903, b: 0.6039216, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &354109270
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -27016,6 +27154,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &356740675
 GameObject:
   m_ObjectHideFlags: 0
@@ -27208,6 +27348,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &360032834
 GameObject:
   m_ObjectHideFlags: 0
@@ -27399,6 +27541,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &360977666
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27500,6 +27644,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &362408210
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27601,6 +27747,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &364142063
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27702,6 +27850,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &364686681
 GameObject:
   m_ObjectHideFlags: 0
@@ -28202,6 +28352,8 @@ MonoBehaviour:
     polluted: {r: 0.49019608, g: 0.47058824, b: 0.42352942, a: 1}
     clean: {r: 0.5803922, g: 0.4509804, b: 0.30588236, a: 1}
   lights: []
+  damagedDetail: {fileID: 1151952817}
+  damagedTilt: {x: 24, y: 0, z: 9}
 --- !u!1 &372067170
 GameObject:
   m_ObjectHideFlags: 0
@@ -28258,6 +28410,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &372067173
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -29300,6 +29454,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &382565059
 GameObject:
   m_ObjectHideFlags: 0
@@ -30708,6 +30864,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &408213421
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30809,6 +30967,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &408798020
 GameObject:
   m_ObjectHideFlags: 0
@@ -31000,6 +31160,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &410393810
 GameObject:
   m_ObjectHideFlags: 0
@@ -31282,6 +31444,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &413064462
 GameObject:
   m_ObjectHideFlags: 0
@@ -31370,6 +31534,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &414975729
 GameObject:
   m_ObjectHideFlags: 0
@@ -31472,6 +31638,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.7882353, g: 0.47843137, b: 0.22745098, a: 1}
   lights: []
+  damagedDetail: {fileID: 905792403}
+  damagedTilt: {x: 10, y: 0, z: -14}
 --- !u!1 &415083777
 GameObject:
   m_ObjectHideFlags: 0
@@ -31739,6 +31907,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &417355096
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -31897,6 +32067,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &418335318
 GameObject:
   m_ObjectHideFlags: 0
@@ -32832,6 +33004,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &431353264
 GameObject:
   m_ObjectHideFlags: 0
@@ -33203,6 +33377,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &435575117
 GameObject:
   m_ObjectHideFlags: 0
@@ -33259,6 +33435,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &435575120
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -33769,6 +33947,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &440249196
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -34377,6 +34557,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &446164882
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34478,6 +34660,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &446798017
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34579,6 +34763,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &447571860
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34646,7 +34832,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: b1b5cd07d35b99f47ad95ef29c05bb87, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1719555943}
   m_SourcePrefab: {fileID: 100100000, guid: b1b5cd07d35b99f47ad95ef29c05bb87, type: 3}
 --- !u!4 &447571861 stripped
 Transform:
@@ -34799,6 +34988,8 @@ MonoBehaviour:
     polluted: {r: 0.6117647, g: 0.79607844, b: 0.8901961, a: 1}
     clean: {r: 0.74509805, g: 0.8901961, b: 0.9490196, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &449501777
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -35542,6 +35733,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &459397715
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -35734,6 +35927,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &465465026
 GameObject:
   m_ObjectHideFlags: 0
@@ -36424,6 +36619,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.7882353, g: 0.7176471, b: 0.6039216, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &469275240
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -36525,6 +36722,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &470587642
 GameObject:
   m_ObjectHideFlags: 0
@@ -36720,6 +36919,8 @@ MonoBehaviour:
     polluted: {r: 0.49803922, g: 0.5411765, b: 0.47058824, a: 1}
     clean: {r: 0.49803922, g: 0.6392157, b: 0.43137255, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &474602014
 GameObject:
   m_ObjectHideFlags: 0
@@ -37142,6 +37343,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &478863092
 GameObject:
   m_ObjectHideFlags: 0
@@ -37316,6 +37519,8 @@ MonoBehaviour:
   - light: {fileID: 1523894182}
     polluted: 0
     clean: 1.8
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &480373730
 GameObject:
   m_ObjectHideFlags: 0
@@ -37372,6 +37577,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &480373733
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -38071,6 +38278,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &491287117
 GameObject:
   m_ObjectHideFlags: 0
@@ -38217,6 +38426,8 @@ MonoBehaviour:
     polluted: {r: 0.41960785, g: 0.3529412, b: 0.23529412, a: 1}
     clean: {r: 0.2901961, g: 0.5686275, b: 0.72156864, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &491644173
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -39049,6 +39260,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &506545020
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -39261,6 +39474,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.7882353, g: 0.7176471, b: 0.6039216, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &515314840
 GameObject:
   m_ObjectHideFlags: 0
@@ -40255,6 +40470,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &524309996
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40356,6 +40573,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &530096023
 GameObject:
   m_ObjectHideFlags: 0
@@ -40638,6 +40857,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &537274296
 GameObject:
   m_ObjectHideFlags: 0
@@ -41021,6 +41242,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.7176471, g: 0.76862746, b: 0.6901961, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &550915239
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41122,6 +41345,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &551120440
 GameObject:
   m_ObjectHideFlags: 0
@@ -41318,6 +41543,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.49803922, b: 0.4509804, a: 1}
     clean: {r: 0.24705882, g: 0.47843137, b: 0.2901961, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!65 &551769473
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -41451,6 +41678,8 @@ MonoBehaviour:
     polluted: {r: 0.49803922, g: 0.5411765, b: 0.47058824, a: 1}
     clean: {r: 0.49803922, g: 0.6392157, b: 0.43137255, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &553103996
 GameObject:
   m_ObjectHideFlags: 0
@@ -41699,6 +41928,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &557909779
 GameObject:
   m_ObjectHideFlags: 0
@@ -41980,6 +42211,8 @@ MonoBehaviour:
     polluted: {r: 0.6039216, g: 0.627451, b: 0.6392157, a: 1}
     clean: {r: 1, g: 1, b: 1, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &565553411
 GameObject:
   m_ObjectHideFlags: 0
@@ -42126,6 +42359,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &566169691
 GameObject:
   m_ObjectHideFlags: 0
@@ -42181,6 +42416,8 @@ MonoBehaviour:
     polluted: {r: 0.36862746, g: 0.3529412, b: 0.2901961, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &566320173
 GameObject:
   m_ObjectHideFlags: 0
@@ -42271,6 +42508,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 566320173}
   m_Mesh: {fileID: 4300000, guid: 121a5ef2e587850468ecc83a8e964f79, type: 2}
+--- !u!1 &567037251 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
+  m_PrefabInstance: {fileID: 2019578703}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &567468885
 GameObject:
   m_ObjectHideFlags: 0
@@ -42518,7 +42760,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f226e09e2462fd9409f0f1b94b0d512a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 833941246}
   m_SourcePrefab: {fileID: 100100000, guid: f226e09e2462fd9409f0f1b94b0d512a, type: 3}
 --- !u!4 &569169973 stripped
 Transform:
@@ -42581,6 +42826,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &571076327
 GameObject:
   m_ObjectHideFlags: 0
@@ -42772,6 +43019,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &574785988
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42873,6 +43122,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &578783144
 GameObject:
   m_ObjectHideFlags: 0
@@ -43018,6 +43269,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &579473919
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43119,6 +43372,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &580937051
 GameObject:
   m_ObjectHideFlags: 0
@@ -43445,6 +43700,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &584097121
 GameObject:
   m_ObjectHideFlags: 0
@@ -43996,6 +44253,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &591901465
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44063,7 +44322,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1160281960}
   m_SourcePrefab: {fileID: 100100000, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
 --- !u!4 &591901466 stripped
 Transform:
@@ -45309,6 +45571,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &608175946
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -45410,6 +45674,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &609201199
 GameObject:
   m_ObjectHideFlags: 0
@@ -46088,6 +46354,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &621051560
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46189,6 +46457,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &621183434
 GameObject:
   m_ObjectHideFlags: 0
@@ -46291,6 +46561,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 1373051463}
+  damagedTilt: {x: 10, y: 0, z: -14}
 --- !u!1 &623848583
 GameObject:
   m_ObjectHideFlags: 0
@@ -46349,6 +46621,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &624295678
 GameObject:
   m_ObjectHideFlags: 0
@@ -46531,6 +46805,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &628234615
 GameObject:
   m_ObjectHideFlags: 0
@@ -46798,6 +47074,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &632855124
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46899,6 +47177,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &634500560
 GameObject:
   m_ObjectHideFlags: 0
@@ -47360,6 +47640,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &642802346
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47461,6 +47743,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &643045165
 GameObject:
   m_ObjectHideFlags: 0
@@ -47646,6 +47930,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.62352943, g: 0.7058824, b: 0.7529412, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &645276672
 GameObject:
   m_ObjectHideFlags: 0
@@ -47702,6 +47988,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &645276675
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -47905,6 +48193,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &648658702
 GameObject:
   m_ObjectHideFlags: 0
@@ -48060,6 +48350,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.62352943, g: 0.7058824, b: 0.7529412, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &650929511
 GameObject:
   m_ObjectHideFlags: 0
@@ -48252,6 +48544,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &653020471
 GameObject:
   m_ObjectHideFlags: 0
@@ -48785,6 +49079,8 @@ MonoBehaviour:
     polluted: {r: 0.49019608, g: 0.47058824, b: 0.42352942, a: 1}
     clean: {r: 0.5803922, g: 0.4509804, b: 0.30588236, a: 1}
   lights: []
+  damagedDetail: {fileID: 781875117}
+  damagedTilt: {x: 24, y: 0, z: 9}
 --- !u!1 &664376117
 GameObject:
   m_ObjectHideFlags: 0
@@ -48875,6 +49171,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 664376117}
   m_Mesh: {fileID: 4300000, guid: 3265629e9165fb4439549802b534d79a, type: 2}
+--- !u!1 &664391042 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2dfef7183e069674b91be2c89914d4cd, type: 3}
+  m_PrefabInstance: {fileID: 1721891833}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &664405899
 GameObject:
   m_ObjectHideFlags: 0
@@ -49111,6 +49412,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &666659245
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49212,6 +49515,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &667497671
 GameObject:
   m_ObjectHideFlags: 0
@@ -49268,6 +49573,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &667497674
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -49670,6 +49977,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &676089045
 GameObject:
   m_ObjectHideFlags: 0
@@ -49908,6 +50217,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &677928665
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -50156,6 +50467,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &681951201
 GameObject:
   m_ObjectHideFlags: 0
@@ -50212,6 +50525,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &681951204
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -50359,6 +50674,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &684223915
 GameObject:
   m_ObjectHideFlags: 0
@@ -51209,6 +51526,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &695388479
 GameObject:
   m_ObjectHideFlags: 0
@@ -51985,6 +52304,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &707119930
 GameObject:
   m_ObjectHideFlags: 0
@@ -52155,6 +52476,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &708224287
 GameObject:
   m_ObjectHideFlags: 0
@@ -52481,6 +52804,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &710569540
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -52999,6 +53324,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &721861708
 GameObject:
   m_ObjectHideFlags: 0
@@ -53458,6 +53785,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &727375919
 GameObject:
   m_ObjectHideFlags: 0
@@ -53524,7 +53853,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 728049268}
-  - component: {fileID: 728049269}
   m_Layer: 0
   m_Name: NatureRock_6
   m_TagString: Untagged
@@ -53548,27 +53876,6 @@ Transform:
   - {fileID: 279009954}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &728049269
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 728049267}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.3806798, y: 0.8129204, z: 1.3181468}
-  m_Center: {x: 0.010923386, y: 0.40646017, z: 0.13022327}
 --- !u!1001 &730649888
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -53670,6 +53977,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &732247740
 GameObject:
   m_ObjectHideFlags: 0
@@ -53861,6 +54170,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &732765663
 GameObject:
   m_ObjectHideFlags: 0
@@ -54604,6 +54915,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.62352943, g: 0.7058824, b: 0.7529412, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &741661123
 GameObject:
   m_ObjectHideFlags: 0
@@ -54660,6 +54973,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &741661126
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -54996,6 +55311,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &745295038
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55097,6 +55414,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &747124200
 GameObject:
   m_ObjectHideFlags: 0
@@ -55468,6 +55787,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &750907079
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55569,6 +55890,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &751164013
 GameObject:
   m_ObjectHideFlags: 0
@@ -55624,6 +55947,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &752613364
 GameObject:
   m_ObjectHideFlags: 0
@@ -55851,6 +56176,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &758383943 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 10e557b97bb3606429991a89ae7603e1, type: 3}
+  m_PrefabInstance: {fileID: 53922605}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &758383946
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758383943}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2531292865908147816, guid: 10e557b97bb3606429991a89ae7603e1, type: 3}
 --- !u!1 &758624289
 GameObject:
   m_ObjectHideFlags: 0
@@ -56145,6 +56497,8 @@ MonoBehaviour:
     polluted: {r: 0.50980395, g: 0.5294118, b: 0.5372549, a: 1}
     clean: {r: 0.9137255, g: 0.8509804, b: 0.7058824, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &763521599
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -56303,6 +56657,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &765750186
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -56404,6 +56760,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &766251399
 GameObject:
   m_ObjectHideFlags: 0
@@ -56460,6 +56818,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &766251402
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -56663,6 +57023,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &767010448
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -57074,6 +57436,8 @@ MonoBehaviour:
     polluted: {r: 0.49019608, g: 0.47058824, b: 0.42352942, a: 1}
     clean: {r: 0.5803922, g: 0.4509804, b: 0.30588236, a: 1}
   lights: []
+  damagedDetail: {fileID: 799024168}
+  damagedTilt: {x: 24, y: 0, z: 9}
 --- !u!1001 &771884306
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -57175,6 +57539,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &772910331
 GameObject:
   m_ObjectHideFlags: 0
@@ -57996,6 +58362,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &784931530
 GameObject:
   m_ObjectHideFlags: 0
@@ -58322,6 +58690,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &787322891
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -58660,6 +59030,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &791233688
 GameObject:
   m_ObjectHideFlags: 0
@@ -58772,6 +59144,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &796675194
 GameObject:
   m_ObjectHideFlags: 0
@@ -58856,6 +59230,8 @@ MonoBehaviour:
   - light: {fileID: 1489815709}
     polluted: 0
     clean: 1.8
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &796748372
 GameObject:
   m_ObjectHideFlags: 0
@@ -59182,6 +59558,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &800988833
 GameObject:
   m_ObjectHideFlags: 0
@@ -59690,6 +60068,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &809460930
 GameObject:
   m_ObjectHideFlags: 0
@@ -59962,6 +60342,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &818710610
 GameObject:
   m_ObjectHideFlags: 0
@@ -60153,6 +60535,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &819869530
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60254,6 +60638,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &821053799
 GameObject:
   m_ObjectHideFlags: 0
@@ -60445,6 +60831,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &823828569
 GameObject:
   m_ObjectHideFlags: 0
@@ -61166,6 +61554,33 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 833890139}
   m_Mesh: {fileID: 4300000, guid: 312f3301c1738c34e8ab94e3ec93a9ad, type: 2}
+--- !u!1 &833941243 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f226e09e2462fd9409f0f1b94b0d512a, type: 3}
+  m_PrefabInstance: {fileID: 569169972}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &833941246
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 833941243}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3490166150629317045, guid: f226e09e2462fd9409f0f1b94b0d512a, type: 3}
 --- !u!1 &834478514
 GameObject:
   m_ObjectHideFlags: 0
@@ -61400,6 +61815,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &836658540
 GameObject:
   m_ObjectHideFlags: 0
@@ -61771,6 +62188,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &839430299
 GameObject:
   m_ObjectHideFlags: 0
@@ -62173,6 +62592,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &845736379
 GameObject:
   m_ObjectHideFlags: 0
@@ -62437,6 +62858,8 @@ MonoBehaviour:
     polluted: {r: 0.49019608, g: 0.47058824, b: 0.42352942, a: 1}
     clean: {r: 0.5803922, g: 0.4509804, b: 0.30588236, a: 1}
   lights: []
+  damagedDetail: {fileID: 311892102}
+  damagedTilt: {x: 24, y: 0, z: 9}
 --- !u!1 &850199971
 GameObject:
   m_ObjectHideFlags: 0
@@ -62962,6 +63385,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.8509804, g: 0.79607844, b: 0.64705884, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &863737671
 GameObject:
   m_ObjectHideFlags: 0
@@ -63153,6 +63578,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &867150277
 GameObject:
   m_ObjectHideFlags: 0
@@ -63210,6 +63637,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &867872422
 GameObject:
   m_ObjectHideFlags: 0
@@ -63266,6 +63695,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &867872425
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -63559,6 +63990,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &872152972
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -63672,6 +64105,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &872921908
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -63920,6 +64355,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &878039362
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64021,6 +64458,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &878961009
 GameObject:
   m_ObjectHideFlags: 0
@@ -64712,6 +65151,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &884816346
 GameObject:
   m_ObjectHideFlags: 0
@@ -65197,6 +65638,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &893216846
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -65298,6 +65741,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &894220678
 GameObject:
   m_ObjectHideFlags: 0
@@ -65871,6 +66316,33 @@ Transform:
   - {fileID: 790878882}
   m_Father: {fileID: 298721327}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &904811365 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: f226e09e2462fd9409f0f1b94b0d512a, type: 3}
+  m_PrefabInstance: {fileID: 248351811}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &904811368
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904811365}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -3490166150629317045, guid: f226e09e2462fd9409f0f1b94b0d512a, type: 3}
 --- !u!1001 &905323011
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -65972,6 +66444,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &905792402
 GameObject:
   m_ObjectHideFlags: 0
@@ -66511,6 +66985,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &915995783
 GameObject:
   m_ObjectHideFlags: 0
@@ -66663,6 +67139,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &918385234
 GameObject:
   m_ObjectHideFlags: 0
@@ -66728,6 +67206,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.62352943, g: 0.7058824, b: 0.7529412, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &919090515
 GameObject:
   m_ObjectHideFlags: 0
@@ -67369,6 +67849,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &929118692
 GameObject:
   m_ObjectHideFlags: 0
@@ -67560,6 +68042,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &935097085
 GameObject:
   m_ObjectHideFlags: 0
@@ -67751,6 +68235,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &936630511
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -67852,6 +68338,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &937686259
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -67953,6 +68441,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &938291919
 GameObject:
   m_ObjectHideFlags: 0
@@ -68009,6 +68499,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &938291922
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -68212,6 +68704,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &939230331
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -68460,6 +68954,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &943514529
 GameObject:
   m_ObjectHideFlags: 0
@@ -68682,6 +69178,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &948446641
 GameObject:
   m_ObjectHideFlags: 0
@@ -69069,6 +69567,8 @@ MonoBehaviour:
   - light: {fileID: 1611114642}
     polluted: 0
     clean: 1.8
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &952291330
 GameObject:
   m_ObjectHideFlags: 0
@@ -69125,6 +69625,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &952291333
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -69335,6 +69837,8 @@ MonoBehaviour:
     polluted: {r: 0.6039216, g: 0.627451, b: 0.6392157, a: 1}
     clean: {r: 1, g: 1, b: 1, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &956440483
 GameObject:
   m_ObjectHideFlags: 0
@@ -69504,6 +70008,8 @@ MonoBehaviour:
     polluted: {r: 0.49803922, g: 0.5411765, b: 0.47058824, a: 1}
     clean: {r: 0.49803922, g: 0.6392157, b: 0.43137255, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &957807315
 GameObject:
   m_ObjectHideFlags: 0
@@ -69588,6 +70094,8 @@ MonoBehaviour:
   - light: {fileID: 1782254056}
     polluted: 0
     clean: 1.8
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &958354354
 GameObject:
   m_ObjectHideFlags: 0
@@ -69882,6 +70390,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 960894999}
   m_Mesh: {fileID: 4300000, guid: 0ed9fe8e623f66c4cac8767765e78416, type: 2}
+--- !u!1 &962962162 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 2dfef7183e069674b91be2c89914d4cd, type: 3}
+  m_PrefabInstance: {fileID: 1926663448}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &964578669
 GameObject:
   m_ObjectHideFlags: 0
@@ -70434,6 +70947,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &970461194
 GameObject:
   m_ObjectHideFlags: 0
@@ -70625,6 +71140,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &971693911
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -70726,6 +71243,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &971735707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -70827,6 +71346,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &972050256
 GameObject:
   m_ObjectHideFlags: 0
@@ -70973,6 +71494,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &974473446
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -71357,6 +71880,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &983640843
 GameObject:
   m_ObjectHideFlags: 0
@@ -71548,6 +72073,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &988796908
 GameObject:
   m_ObjectHideFlags: 0
@@ -71963,6 +72490,8 @@ MonoBehaviour:
     polluted: {r: 0.36862746, g: 0.3529412, b: 0.2901961, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &996618613
 GameObject:
   m_ObjectHideFlags: 0
@@ -72019,6 +72548,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &996618616
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -72141,6 +72672,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.62352943, g: 0.7058824, b: 0.7529412, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1000219696
 GameObject:
   m_ObjectHideFlags: 0
@@ -72422,6 +72955,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1002596175
 GameObject:
   m_ObjectHideFlags: 0
@@ -72577,6 +73112,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1003851668
 GameObject:
   m_ObjectHideFlags: 0
@@ -72633,6 +73170,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1003851671
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -72824,6 +73363,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1006169743
 GameObject:
   m_ObjectHideFlags: 0
@@ -72958,6 +73499,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1007656636
 GameObject:
   m_ObjectHideFlags: 0
@@ -73137,6 +73680,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1010562300
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -73467,6 +74012,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.7176471, g: 0.76862746, b: 0.6901961, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1013617481
 GameObject:
   m_ObjectHideFlags: 0
@@ -73704,6 +74251,33 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1016294556}
   m_Mesh: {fileID: 4300000, guid: 2f04f61f7f5a1da4fa1f980ec0c24840, type: 2}
+--- !u!1 &1017629623 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
+  m_PrefabInstance: {fileID: 347476103}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1017629626
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1017629623}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2374418370212988714, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
 --- !u!1 &1019006200
 GameObject:
   m_ObjectHideFlags: 0
@@ -74244,6 +74818,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1028123164
 GameObject:
   m_ObjectHideFlags: 0
@@ -74671,6 +75247,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1033475295
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -74883,6 +75461,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1038395509
 GameObject:
   m_ObjectHideFlags: 0
@@ -75375,6 +75955,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1043866823
 GameObject:
   m_ObjectHideFlags: 0
@@ -75693,6 +76275,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1044737441
 GameObject:
   m_ObjectHideFlags: 0
@@ -76031,6 +76615,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1049648530
 GameObject:
   m_ObjectHideFlags: 0
@@ -76188,7 +76774,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1628495198}
   m_SourcePrefab: {fileID: 100100000, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
 --- !u!4 &1051341974 stripped
 Transform:
@@ -76520,6 +77109,8 @@ MonoBehaviour:
     polluted: {r: 0.49803922, g: 0.5411765, b: 0.47058824, a: 1}
     clean: {r: 0.49803922, g: 0.6392157, b: 0.43137255, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1062819833
 GameObject:
   m_ObjectHideFlags: 0
@@ -76693,6 +77284,8 @@ MonoBehaviour:
     polluted: {r: 0.49019608, g: 0.47058824, b: 0.42352942, a: 1}
     clean: {r: 0.5803922, g: 0.4509804, b: 0.30588236, a: 1}
   lights: []
+  damagedDetail: {fileID: 800988834}
+  damagedTilt: {x: 24, y: 0, z: 9}
 --- !u!1 &1067019783
 GameObject:
   m_ObjectHideFlags: 0
@@ -77154,6 +77747,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1069990689
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -77255,6 +77850,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1070413389
 GameObject:
   m_ObjectHideFlags: 0
@@ -77536,6 +78133,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1073211086
 GameObject:
   m_ObjectHideFlags: 0
@@ -77592,6 +78191,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1073211089
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -77826,6 +78427,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1076110620
 GameObject:
   m_ObjectHideFlags: 0
@@ -77978,6 +78581,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.8509804, g: 0.79607844, b: 0.64705884, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1079222817
 GameObject:
   m_ObjectHideFlags: 0
@@ -78350,6 +78955,35 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.9098039, g: 0.7254902, b: 0.23529412, a: 1}
   lights: []
+  damagedDetail: {fileID: 498118598}
+  damagedTilt: {x: 10, y: 0, z: -14}
+--- !u!1 &1082403532 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1a5cefb00ac1ec74ab0deb1ee77e0b10, type: 3}
+  m_PrefabInstance: {fileID: 155220184}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1082403535
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082403532}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7450845959589152506, guid: 1a5cefb00ac1ec74ab0deb1ee77e0b10, type: 3}
 --- !u!1001 &1083098811
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -78451,6 +79085,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1083126075
 GameObject:
   m_ObjectHideFlags: 0
@@ -78732,6 +79368,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1085319550
 GameObject:
   m_ObjectHideFlags: 0
@@ -79169,7 +79807,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1094373639}
-  - component: {fileID: 1094373640}
   m_Layer: 0
   m_Name: NatureRock_0
   m_TagString: Untagged
@@ -79193,27 +79830,6 @@ Transform:
   - {fileID: 347476104}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1094373640
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1094373638}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 14.38576, y: 1.3775148, z: 15.523872}
-  m_Center: {x: 0.40970182, y: 0.6887574, z: 1.042839}
 --- !u!1 &1094645335
 GameObject:
   m_ObjectHideFlags: 0
@@ -79405,6 +80021,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1097611658
 GameObject:
   m_ObjectHideFlags: 0
@@ -79694,6 +80312,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.7882353, g: 0.47843137, b: 0.22745098, a: 1}
   lights: []
+  damagedDetail: {fileID: 231232032}
+  damagedTilt: {x: 10, y: 0, z: -14}
 --- !u!1 &1103876977
 GameObject:
   m_ObjectHideFlags: 0
@@ -80152,6 +80772,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1108335257
 GameObject:
   m_ObjectHideFlags: 0
@@ -80681,7 +81303,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1115569469}
-  - component: {fileID: 1115569470}
   m_Layer: 0
   m_Name: NatureRock_5
   m_TagString: Untagged
@@ -80705,27 +81326,6 @@ Transform:
   - {fileID: 2041972096}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1115569470
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1115569468}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.4209166, y: 1.5389394, z: 2.2802494}
-  m_Center: {x: 0.04991722, y: 0.7694697, z: 0.24230385}
 --- !u!1 &1118493690
 GameObject:
   m_ObjectHideFlags: 0
@@ -80861,6 +81461,8 @@ MonoBehaviour:
     polluted: {r: 0.4862745, g: 0.5254902, b: 0.52156866, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1118586122
 GameObject:
   m_ObjectHideFlags: 0
@@ -80948,6 +81550,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1119199841
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -81286,6 +81890,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1122532243
 GameObject:
   m_ObjectHideFlags: 0
@@ -81707,6 +82313,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1128945344
 GameObject:
   m_ObjectHideFlags: 0
@@ -81884,6 +82492,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1132276978
 GameObject:
   m_ObjectHideFlags: 0
@@ -82210,6 +82820,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1137633274
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -82477,6 +83089,8 @@ MonoBehaviour:
     polluted: {r: 0.6039216, g: 0.627451, b: 0.6392157, a: 1}
     clean: {r: 1, g: 1, b: 1, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1147452896
 GameObject:
   m_ObjectHideFlags: 0
@@ -82534,6 +83148,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1148053070
 GameObject:
   m_ObjectHideFlags: 0
@@ -82818,6 +83434,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1150452144
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -82919,6 +83537,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1150857079
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -83020,6 +83640,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1151952816
 GameObject:
   m_ObjectHideFlags: 0
@@ -83301,6 +83923,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1154406204
 GameObject:
   m_ObjectHideFlags: 0
@@ -83615,6 +84239,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1159718352
 GameObject:
   m_ObjectHideFlags: 0
@@ -83806,6 +84432,35 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
+--- !u!1 &1160281957 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
+  m_PrefabInstance: {fileID: 591901465}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1160281960
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1160281957}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2374418370212988714, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
 --- !u!1 &1160417123
 GameObject:
   m_ObjectHideFlags: 0
@@ -84304,6 +84959,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1168366951
 GameObject:
   m_ObjectHideFlags: 0
@@ -84998,6 +85655,8 @@ MonoBehaviour:
     polluted: {r: 0.6039216, g: 0.627451, b: 0.6392157, a: 1}
     clean: {r: 1, g: 1, b: 1, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1176466133
 GameObject:
   m_ObjectHideFlags: 0
@@ -85406,6 +86065,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1180987161
 GameObject:
   m_ObjectHideFlags: 0
@@ -85586,6 +86247,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1181904218
 GameObject:
   m_ObjectHideFlags: 0
@@ -85832,6 +86495,8 @@ MonoBehaviour:
     polluted: {r: 0.49803922, g: 0.5411765, b: 0.47058824, a: 1}
     clean: {r: 0.49803922, g: 0.6392157, b: 0.43137255, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1183937577
 GameObject:
   m_ObjectHideFlags: 0
@@ -85889,6 +86554,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1183981768
 GameObject:
   m_ObjectHideFlags: 0
@@ -86869,6 +87536,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1193382628
 GameObject:
   m_ObjectHideFlags: 0
@@ -87240,6 +87909,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1195176108
 GameObject:
   m_ObjectHideFlags: 0
@@ -87436,6 +88107,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1197248286
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -87594,6 +88267,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1199918103
 GameObject:
   m_ObjectHideFlags: 0
@@ -87875,6 +88550,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1203811367
 GameObject:
   m_ObjectHideFlags: 0
@@ -88589,7 +89266,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1212991105}
-  - component: {fileID: 1212991106}
   m_Layer: 0
   m_Name: NatureRock_4
   m_TagString: Untagged
@@ -88613,27 +89289,6 @@ Transform:
   - {fileID: 53922606}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1212991106
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1212991104}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 8.293446, y: 1.1918641, z: 9.106405}
-  m_Center: {x: -0.16646767, y: 0.59593207, z: -0.0038394928}
 --- !u!1 &1213302838
 GameObject:
   m_ObjectHideFlags: 0
@@ -89856,6 +90511,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1232428786
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -90059,6 +90716,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1237239237
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -90352,6 +91011,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1243450752
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -90465,6 +91126,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1244248841
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -90623,6 +91286,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1247341649
 GameObject:
   m_ObjectHideFlags: 0
@@ -90688,6 +91353,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.8509804, g: 0.79607844, b: 0.64705884, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1247862916
 GameObject:
   m_ObjectHideFlags: 0
@@ -91014,6 +91681,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1256912918
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -91262,6 +91931,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1263343448
 GameObject:
   m_ObjectHideFlags: 0
@@ -91729,6 +92400,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1270094421
 GameObject:
   m_ObjectHideFlags: 0
@@ -92010,6 +92683,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1271586701
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -92111,6 +92786,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1271835184
 GameObject:
   m_ObjectHideFlags: 0
@@ -92877,6 +93554,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1282439045
 GameObject:
   m_ObjectHideFlags: 0
@@ -93295,6 +93974,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1285342235
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -93531,6 +94212,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1288278356
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -93867,7 +94550,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1297388752}
-  - component: {fileID: 1297388753}
   m_Layer: 0
   m_Name: NatureRock_9
   m_TagString: Untagged
@@ -93891,27 +94573,6 @@ Transform:
   - {fileID: 1721891834}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1297388753
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1297388751}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 12.151701, y: 0.9132629, z: 12.954488}
-  m_Center: {x: -0.07548523, y: 0.45663145, z: -0.008834839}
 --- !u!1001 &1298991083
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94013,6 +94674,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1299237197
 GameObject:
   m_ObjectHideFlags: 0
@@ -94069,6 +94732,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1299237200
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -94278,6 +94943,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1304906664
 GameObject:
   m_ObjectHideFlags: 0
@@ -94596,6 +95263,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1305720545
 GameObject:
   m_ObjectHideFlags: 0
@@ -94658,6 +95327,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.62352943, g: 0.7058824, b: 0.7529412, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1306504411
 GameObject:
   m_ObjectHideFlags: 0
@@ -95029,6 +95700,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1311384616
 GameObject:
   m_ObjectHideFlags: 0
@@ -95220,6 +95893,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1313177307
 GameObject:
   m_ObjectHideFlags: 0
@@ -95319,7 +95994,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1313885247}
-  - component: {fileID: 1313885248}
   m_Layer: 0
   m_Name: NatureRock_13
   m_TagString: Untagged
@@ -95343,27 +96017,6 @@ Transform:
   - {fileID: 1051341974}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1313885248
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1313885246}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 9.267321, y: 0.9584063, z: 12.214457}
-  m_Center: {x: -0.41476345, y: 0.47920316, z: -1.164983}
 --- !u!1 &1318660133
 GameObject:
   m_ObjectHideFlags: 0
@@ -95898,6 +96551,8 @@ MonoBehaviour:
   - light: {fileID: 198221872}
     polluted: 0
     clean: 1.8
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1327894088
 GameObject:
   m_ObjectHideFlags: 0
@@ -96044,6 +96699,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1332376714
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -96436,6 +97093,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.7176471, g: 0.76862746, b: 0.6901961, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1337847914
 GameObject:
   m_ObjectHideFlags: 0
@@ -96976,6 +97635,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1347308765
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -97500,6 +98161,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1354280127}
   m_Mesh: {fileID: 4300000, guid: 9eac2af119640a441947648948049f4a, type: 2}
+--- !u!1 &1356356184 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6a51b218d4461234f917ac97827fc231, type: 3}
+  m_PrefabInstance: {fileID: 1748546993}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1356413310
 GameObject:
   m_ObjectHideFlags: 0
@@ -97812,6 +98478,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1359408673
 GameObject:
   m_ObjectHideFlags: 0
@@ -98363,6 +99031,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1363223147
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98464,6 +99134,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1366127343
 GameObject:
   m_ObjectHideFlags: 0
@@ -98712,6 +99384,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1369330794
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -98813,6 +99487,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1369460601
 GameObject:
   m_ObjectHideFlags: 0
@@ -99049,6 +99725,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1372385755
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -99782,6 +100460,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1382699577
 GameObject:
   m_ObjectHideFlags: 0
@@ -100153,6 +100833,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1387079412
 GameObject:
   m_ObjectHideFlags: 0
@@ -100209,6 +100891,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1387765667
 GameObject:
   m_ObjectHideFlags: 0
@@ -100265,6 +100949,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1387765670
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -100423,6 +101109,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1388317120
 GameObject:
   m_ObjectHideFlags: 0
@@ -100795,6 +101483,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1392279498
 GameObject:
   m_ObjectHideFlags: 0
@@ -101649,6 +102339,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1402357842
 GameObject:
   m_ObjectHideFlags: 0
@@ -101975,6 +102667,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1407771124
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -102305,6 +102999,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1412570375
 GameObject:
   m_ObjectHideFlags: 0
@@ -102496,6 +103192,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1414095175
 GameObject:
   m_ObjectHideFlags: 0
@@ -102912,6 +103610,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1419562486
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -103013,6 +103713,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1422276708
 GameObject:
   m_ObjectHideFlags: 0
@@ -103294,6 +103996,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1425105970
 GameObject:
   m_ObjectHideFlags: 0
@@ -103485,6 +104189,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1432455012
 GameObject:
   m_ObjectHideFlags: 0
@@ -103550,6 +104256,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.7176471, g: 0.76862746, b: 0.6901961, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1434457572
 GameObject:
   m_ObjectHideFlags: 0
@@ -103922,6 +104630,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1439052206
 GameObject:
   m_ObjectHideFlags: 0
@@ -103931,7 +104641,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1439052207}
-  - component: {fileID: 1439052208}
   m_Layer: 0
   m_Name: NatureRock_11
   m_TagString: Untagged
@@ -103955,27 +104664,6 @@ Transform:
   - {fileID: 248351812}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1439052208
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1439052206}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 6.60157, y: 0.98258436, z: 6.537425}
-  m_Center: {x: 0.12517929, y: 0.49129224, z: 0.24803686}
 --- !u!1 &1439733152
 GameObject:
   m_ObjectHideFlags: 0
@@ -104121,6 +104809,8 @@ MonoBehaviour:
     polluted: {r: 0.36862746, g: 0.3529412, b: 0.2901961, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1442533760
 GameObject:
   m_ObjectHideFlags: 0
@@ -104186,6 +104876,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.7176471, g: 0.76862746, b: 0.6901961, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1443055363
 GameObject:
   m_ObjectHideFlags: 0
@@ -104467,6 +105159,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1445901767
 GameObject:
   m_ObjectHideFlags: 0
@@ -104523,6 +105217,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1445901770
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -105182,6 +105878,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1454427843
 GameObject:
   m_ObjectHideFlags: 0
@@ -105643,6 +106341,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1459873693
 GameObject:
   m_ObjectHideFlags: 0
@@ -106137,6 +106837,8 @@ MonoBehaviour:
   - light: {fileID: 1705330735}
     polluted: 0
     clean: 1.8
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1464208293
 GameObject:
   m_ObjectHideFlags: 0
@@ -106449,6 +107151,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1465716935
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -106550,6 +107254,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1467534044
 GameObject:
   m_ObjectHideFlags: 0
@@ -107241,6 +107947,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1475393175
 GameObject:
   m_ObjectHideFlags: 0
@@ -107432,6 +108140,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1477943558
 GameObject:
   m_ObjectHideFlags: 0
@@ -107854,6 +108564,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 1522621596}
+  damagedTilt: {x: 10, y: 0, z: -14}
 --- !u!1 &1485045089
 GameObject:
   m_ObjectHideFlags: 0
@@ -107911,6 +108623,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1485213356
 GameObject:
   m_ObjectHideFlags: 0
@@ -107967,6 +108681,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1485213359
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -109117,6 +109833,8 @@ MonoBehaviour:
     polluted: {r: 0.6039216, g: 0.627451, b: 0.6392157, a: 1}
     clean: {r: 1, g: 1, b: 1, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1504023498
 GameObject:
   m_ObjectHideFlags: 0
@@ -109533,6 +110251,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1506403541
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -109962,6 +110682,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1514803370
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -110063,6 +110785,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1514838454
 GameObject:
   m_ObjectHideFlags: 0
@@ -110749,6 +111473,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1523356771
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -110907,6 +111633,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1523894180
 GameObject:
   m_ObjectHideFlags: 0
@@ -111825,6 +112553,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1535706584
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -111926,6 +112656,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1536824774
 GameObject:
   m_ObjectHideFlags: 0
@@ -112117,6 +112849,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1539770908
 GameObject:
   m_ObjectHideFlags: 0
@@ -112884,7 +113618,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1548231638}
-  - component: {fileID: 1548231639}
   m_Layer: 0
   m_Name: NatureRock_2
   m_TagString: Untagged
@@ -112908,27 +113641,6 @@ Transform:
   - {fileID: 1748546994}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1548231639
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1548231637}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 9.511286, y: 0.78979015, z: 6.836438}
-  m_Center: {x: -0.18370438, y: 0.39489508, z: -0.02244711}
 --- !u!1 &1555074235
 GameObject:
   m_ObjectHideFlags: 0
@@ -113390,6 +114102,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1563558135
 GameObject:
   m_ObjectHideFlags: 0
@@ -113543,6 +114257,8 @@ MonoBehaviour:
     polluted: {r: 0.6039216, g: 0.627451, b: 0.6392157, a: 1}
     clean: {r: 1, g: 1, b: 1, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1570624743
 GameObject:
   m_ObjectHideFlags: 0
@@ -113993,6 +114709,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1575568330
 GameObject:
   m_ObjectHideFlags: 0
@@ -114056,6 +114774,8 @@ MonoBehaviour:
     polluted: {r: 0.6039216, g: 0.627451, b: 0.6392157, a: 1}
     clean: {r: 1, g: 1, b: 1, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1577388537
 GameObject:
   m_ObjectHideFlags: 0
@@ -114458,6 +115178,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1578854089
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -114559,6 +115281,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1578946779
 GameObject:
   m_ObjectHideFlags: 0
@@ -114568,7 +115292,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1578946780}
-  - component: {fileID: 1578946781}
   m_Layer: 0
   m_Name: NatureRock_3
   m_TagString: Untagged
@@ -114592,27 +115315,6 @@ Transform:
   - {fileID: 1926663449}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1578946781
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1578946779}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 9.168259, y: 0.7646292, z: 7.483797}
-  m_Center: {x: 0.033565998, y: 0.3823146, z: -0.054058075}
 --- !u!1 &1579899747
 GameObject:
   m_ObjectHideFlags: 0
@@ -114984,6 +115686,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1582782782
 GameObject:
   m_ObjectHideFlags: 0
@@ -115266,6 +115970,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1585147633
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -115367,6 +116073,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1586009255
 GameObject:
   m_ObjectHideFlags: 0
@@ -115897,6 +116605,8 @@ MonoBehaviour:
     polluted: {r: 0.6039216, g: 0.627451, b: 0.6392157, a: 1}
     clean: {r: 1, g: 1, b: 1, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1595375999
 GameObject:
   m_ObjectHideFlags: 0
@@ -116088,6 +116798,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1597256077
 GameObject:
   m_ObjectHideFlags: 0
@@ -116144,6 +116856,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1597256080
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -116302,6 +117016,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1597668437
 GameObject:
   m_ObjectHideFlags: 0
@@ -116449,6 +117165,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.49803922, b: 0.4509804, a: 1}
     clean: {r: 0.24705882, g: 0.47843137, b: 0.2901961, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!65 &1598137687
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -116704,6 +117422,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1601782573
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -116873,6 +117593,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1604969371
 GameObject:
   m_ObjectHideFlags: 0
@@ -117211,6 +117933,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1611058627
 GameObject:
   m_ObjectHideFlags: 0
@@ -117294,6 +118018,8 @@ MonoBehaviour:
     polluted: {r: 0.49019608, g: 0.47058824, b: 0.42352942, a: 1}
     clean: {r: 0.5803922, g: 0.4509804, b: 0.30588236, a: 1}
   lights: []
+  damagedDetail: {fileID: 890297878}
+  damagedTilt: {x: 24, y: 0, z: 9}
 --- !u!1 &1611114640
 GameObject:
   m_ObjectHideFlags: 0
@@ -117582,6 +118308,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1614570304
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -117683,6 +118411,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1614621461
 GameObject:
   m_ObjectHideFlags: 0
@@ -118236,6 +118966,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1623178595
 GameObject:
   m_ObjectHideFlags: 0
@@ -118373,6 +119105,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1627074446
 GameObject:
   m_ObjectHideFlags: 0
@@ -118564,6 +119298,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1627628165
 GameObject:
   m_ObjectHideFlags: 0
@@ -118710,6 +119446,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1627847272
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -118767,6 +119505,33 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1627847269}
   m_Mesh: {fileID: 4300000, guid: da0285abbf9c7d144acc31dbdf856117, type: 2}
+--- !u!1 &1628495195 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
+  m_PrefabInstance: {fileID: 1051341973}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1628495198
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1628495195}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2374418370212988714, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
 --- !u!1001 &1628995692
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -118868,6 +119633,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1629488721
 GameObject:
   m_ObjectHideFlags: 0
@@ -119186,6 +119953,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1632526216
 GameObject:
   m_ObjectHideFlags: 0
@@ -120212,6 +120981,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1651686287
 GameObject:
   m_ObjectHideFlags: 0
@@ -120710,6 +121481,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1656503319
 GameObject:
   m_ObjectHideFlags: 0
@@ -120809,7 +121582,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1657704732}
-  - component: {fileID: 1657704733}
   m_Layer: 0
   m_Name: NatureRock_7
   m_TagString: Untagged
@@ -120833,27 +121605,6 @@ Transform:
   - {fileID: 447571861}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1657704733
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1657704731}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10.517387, y: 0.9047513, z: 6.0925617}
-  m_Center: {x: 1.8149261, y: 0.45237565, z: 4.004446}
 --- !u!1001 &1658365066
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -120955,6 +121706,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1658996967
 GameObject:
   m_ObjectHideFlags: 0
@@ -121380,6 +122133,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.827451, g: 0.6509804, b: 0.54901963, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1667568844
 GameObject:
   m_ObjectHideFlags: 0
@@ -121436,6 +122191,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1667568847
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -122036,6 +122793,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.62352943, g: 0.7058824, b: 0.7529412, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1676880189
 GameObject:
   m_ObjectHideFlags: 0
@@ -122639,6 +123398,8 @@ MonoBehaviour:
     polluted: {r: 0.6039216, g: 0.627451, b: 0.6392157, a: 1}
     clean: {r: 1, g: 1, b: 1, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1681305453
 GameObject:
   m_ObjectHideFlags: 0
@@ -122695,6 +123456,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1683200415
 GameObject:
   m_ObjectHideFlags: 0
@@ -123023,6 +123786,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.7176471, g: 0.76862746, b: 0.6901961, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1690552954
 GameObject:
   m_ObjectHideFlags: 0
@@ -123388,6 +124153,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1696337738
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -123502,6 +124269,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.49803922, b: 0.4509804, a: 1}
     clean: {r: 0.24705882, g: 0.47843137, b: 0.2901961, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!65 &1696709432
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -123861,6 +124630,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1701882219
 GameObject:
   m_ObjectHideFlags: 0
@@ -123917,6 +124688,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1701882222
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -124300,6 +125073,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1704918169
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -124915,6 +125690,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1717622314
 GameObject:
   m_ObjectHideFlags: 0
@@ -125105,6 +125882,33 @@ Transform:
   - {fileID: 683314398}
   m_Father: {fileID: 141699482}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1719555940 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b1b5cd07d35b99f47ad95ef29c05bb87, type: 3}
+  m_PrefabInstance: {fileID: 447571860}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &1719555943
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1719555940}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -5066737997661129693, guid: b1b5cd07d35b99f47ad95ef29c05bb87, type: 3}
 --- !u!1 &1720227180
 GameObject:
   m_ObjectHideFlags: 0
@@ -125352,13 +126156,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2dfef7183e069674b91be2c89914d4cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1721891837}
   m_SourcePrefab: {fileID: 100100000, guid: 2dfef7183e069674b91be2c89914d4cd, type: 3}
 --- !u!4 &1721891834 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2dfef7183e069674b91be2c89914d4cd, type: 3}
   m_PrefabInstance: {fileID: 1721891833}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &1721891837
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 664391042}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6819634184834564818, guid: 2dfef7183e069674b91be2c89914d4cd, type: 3}
 --- !u!1001 &1723542922
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -125460,6 +126289,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1723946813
 GameObject:
   m_ObjectHideFlags: 0
@@ -125921,6 +126752,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1733590715
 GameObject:
   m_ObjectHideFlags: 0
@@ -126067,6 +126900,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1734247863
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -127038,6 +127873,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1743587565
 GameObject:
   m_ObjectHideFlags: 0
@@ -127103,6 +127940,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.8509804, g: 0.79607844, b: 0.64705884, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1745897763
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -127204,6 +128043,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1746616409
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -127305,6 +128146,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1748546993
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -127372,13 +128215,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 6a51b218d4461234f917ac97827fc231, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1748546997}
   m_SourcePrefab: {fileID: 100100000, guid: 6a51b218d4461234f917ac97827fc231, type: 3}
 --- !u!4 &1748546994 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6a51b218d4461234f917ac97827fc231, type: 3}
   m_PrefabInstance: {fileID: 1748546993}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &1748546997
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1356356184}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -7150401402928122947, guid: 6a51b218d4461234f917ac97827fc231, type: 3}
 --- !u!1 &1750301131
 GameObject:
   m_ObjectHideFlags: 0
@@ -128529,6 +129397,8 @@ MonoBehaviour:
   - light: {fileID: 1098783436}
     polluted: 0
     clean: 1.8
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1767557537
 GameObject:
   m_ObjectHideFlags: 0
@@ -128720,6 +129590,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1768281419
 GameObject:
   m_ObjectHideFlags: 0
@@ -128969,6 +129841,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.8509804, g: 0.79607844, b: 0.64705884, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1774765294
 GameObject:
   m_ObjectHideFlags: 0
@@ -129539,6 +130413,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1782088445
 GameObject:
   m_ObjectHideFlags: 0
@@ -130075,6 +130951,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1787309532
 GameObject:
   m_ObjectHideFlags: 0
@@ -130477,6 +131355,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1789855138
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -130578,6 +131458,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1792657123
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -130679,6 +131561,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1794484429
 GameObject:
   m_ObjectHideFlags: 0
@@ -131062,6 +131946,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1801279402
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -131265,6 +132151,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1805717454
 GameObject:
   m_ObjectHideFlags: 0
@@ -131456,6 +132344,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1806519127
 GameObject:
   m_ObjectHideFlags: 0
@@ -131722,6 +132612,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1806767654
 GameObject:
   m_ObjectHideFlags: 0
@@ -131913,6 +132805,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1810275906
 GameObject:
   m_ObjectHideFlags: 0
@@ -132554,6 +133448,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1821972129
 GameObject:
   m_ObjectHideFlags: 0
@@ -133140,6 +134036,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1833526427
 GameObject:
   m_ObjectHideFlags: 0
@@ -133556,6 +134454,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1838178077
 GameObject:
   m_ObjectHideFlags: 0
@@ -134373,6 +135273,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1850444344
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -134474,6 +135376,13 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
+--- !u!1 &1850866587 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ed86c83be1ce947418c37bb685be18c8, type: 3}
+  m_PrefabInstance: {fileID: 2041972095}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1851168283
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -134575,6 +135484,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1852233365
 GameObject:
   m_ObjectHideFlags: 0
@@ -134856,6 +135767,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1857146049
 GameObject:
   m_ObjectHideFlags: 0
@@ -135143,6 +136056,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1858856288
 GameObject:
   m_ObjectHideFlags: 0
@@ -135498,6 +136413,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1867688860
 GameObject:
   m_ObjectHideFlags: 0
@@ -135780,6 +136697,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1872349996
 GameObject:
   m_ObjectHideFlags: 0
@@ -136184,6 +137103,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1877133878
 GameObject:
   m_ObjectHideFlags: 0
@@ -136250,7 +137171,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1877766846}
-  - component: {fileID: 1877766847}
   m_Layer: 0
   m_Name: NatureRock_1
   m_TagString: Untagged
@@ -136274,27 +137194,6 @@ Transform:
   - {fileID: 569169973}
   m_Father: {fileID: 1660951872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &1877766847
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1877766845}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 6.3269873, y: 0.95324886, z: 6.6074257}
-  m_Center: {x: -0.081417084, y: 0.47662446, z: 0.058638573}
 --- !u!1 &1878692626
 GameObject:
   m_ObjectHideFlags: 0
@@ -137299,6 +138198,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1895217713
 GameObject:
   m_ObjectHideFlags: 0
@@ -137527,6 +138428,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1897244932
 GameObject:
   m_ObjectHideFlags: 0
@@ -137583,6 +138486,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.65882355, g: 0.627451, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1897244935
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -138404,6 +139309,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1906838233
 GameObject:
   m_ObjectHideFlags: 0
@@ -138595,6 +139502,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1907663335
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -138696,6 +139605,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1907838685
 GameObject:
   m_ObjectHideFlags: 0
@@ -139592,6 +140503,8 @@ MonoBehaviour:
     polluted: {r: 0.49803922, g: 0.5411765, b: 0.47058824, a: 1}
     clean: {r: 0.49803922, g: 0.6392157, b: 0.43137255, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1922463598
 GameObject:
   m_ObjectHideFlags: 0
@@ -139828,6 +140741,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1926051458
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -139952,13 +140867,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 2dfef7183e069674b91be2c89914d4cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1926663452}
   m_SourcePrefab: {fileID: 100100000, guid: 2dfef7183e069674b91be2c89914d4cd, type: 3}
 --- !u!4 &1926663449 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2dfef7183e069674b91be2c89914d4cd, type: 3}
   m_PrefabInstance: {fileID: 1926663448}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &1926663452
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962962162}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6819634184834564818, guid: 2dfef7183e069674b91be2c89914d4cd, type: 3}
 --- !u!1 &1926901555
 GameObject:
   m_ObjectHideFlags: 0
@@ -140050,6 +140990,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &1927250436
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -140252,6 +141194,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1938050821
 GameObject:
   m_ObjectHideFlags: 0
@@ -140309,6 +141253,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1939629915
 GameObject:
   m_ObjectHideFlags: 0
@@ -140590,6 +141536,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1944022815
 GameObject:
   m_ObjectHideFlags: 0
@@ -141080,7 +142028,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8bbed21461935b4edc5a81edda7c77c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EcoGenesis.Environment.EnvironmentalManager
-  startingHealth: 15
+  startingHealth: 0
   balanceFromScene: 1
   fallbackGainPerItem: 2
 --- !u!114 &1945004400
@@ -141229,6 +142177,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1947699647
 GameObject:
   m_ObjectHideFlags: 0
@@ -141556,6 +142506,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1953484967
 GameObject:
   m_ObjectHideFlags: 0
@@ -141870,6 +142822,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1957015949
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -141971,6 +142925,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1959568492
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -142072,6 +143028,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1964618529
 GameObject:
   m_ObjectHideFlags: 0
@@ -143196,6 +144154,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &1978729982
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -143297,6 +144257,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1979697085
 GameObject:
   m_ObjectHideFlags: 0
@@ -143532,6 +144494,8 @@ MonoBehaviour:
     polluted: {r: 0.49803922, g: 0.5411765, b: 0.47058824, a: 1}
     clean: {r: 0.49803922, g: 0.6392157, b: 0.43137255, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1986827213
 GameObject:
   m_ObjectHideFlags: 0
@@ -143724,6 +144688,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1987993957
 GameObject:
   m_ObjectHideFlags: 0
@@ -143779,6 +144745,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &1989162737
 GameObject:
   m_ObjectHideFlags: 0
@@ -144284,6 +145252,8 @@ MonoBehaviour:
     polluted: {r: 0.49803922, g: 0.5411765, b: 0.47058824, a: 1}
     clean: {r: 0.49803922, g: 0.6392157, b: 0.43137255, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2003525512
 GameObject:
   m_ObjectHideFlags: 0
@@ -144340,6 +145310,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.5019608, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.5411765, b: 0.36862746, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2003905492
 GameObject:
   m_ObjectHideFlags: 0
@@ -144722,6 +145694,8 @@ MonoBehaviour:
     polluted: {r: 0.48235294, g: 0.45490196, b: 0.3529412, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2009302787
 GameObject:
   m_ObjectHideFlags: 0
@@ -144913,6 +145887,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2009951163
 GameObject:
   m_ObjectHideFlags: 0
@@ -145104,6 +146080,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2014834782
 GameObject:
   m_ObjectHideFlags: 0
@@ -145442,13 +146420,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2019578707}
   m_SourcePrefab: {fileID: 100100000, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
 --- !u!4 &2019578704 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
   m_PrefabInstance: {fileID: 2019578703}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &2019578707
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567037251}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2374418370212988714, guid: d49fc04d42db7f040a9076d2cf15f22e, type: 3}
 --- !u!1 &2019582512
 GameObject:
   m_ObjectHideFlags: 0
@@ -146121,6 +147124,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2029374537
 GameObject:
   m_ObjectHideFlags: 0
@@ -146394,6 +147399,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &2029691439
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -146642,6 +147649,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2033781191
 GameObject:
   m_ObjectHideFlags: 0
@@ -146833,6 +147842,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2038862165
 GameObject:
   m_ObjectHideFlags: 0
@@ -147242,6 +148253,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &2041933390
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -147366,13 +148379,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ed86c83be1ce947418c37bb685be18c8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2041972099}
   m_SourcePrefab: {fileID: 100100000, guid: ed86c83be1ce947418c37bb685be18c8, type: 3}
 --- !u!4 &2041972096 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ed86c83be1ce947418c37bb685be18c8, type: 3}
   m_PrefabInstance: {fileID: 2041972095}
   m_PrefabAsset: {fileID: 0}
+--- !u!64 &2041972099
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850866587}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 6013398370121929852, guid: ed86c83be1ce947418c37bb685be18c8, type: 3}
 --- !u!1 &2042468482
 GameObject:
   m_ObjectHideFlags: 0
@@ -147654,6 +148692,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2044512625
 GameObject:
   m_ObjectHideFlags: 0
@@ -147716,6 +148756,8 @@ MonoBehaviour:
     polluted: {r: 0.49411765, g: 0.50980395, b: 0.5176471, a: 1}
     clean: {r: 0.8509804, g: 0.79607844, b: 0.64705884, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2044740101
 GameObject:
   m_ObjectHideFlags: 0
@@ -147953,6 +148995,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2050113510
 GameObject:
   m_ObjectHideFlags: 0
@@ -148414,6 +149458,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2055480923
 GameObject:
   m_ObjectHideFlags: 0
@@ -148560,6 +149606,8 @@ MonoBehaviour:
     polluted: {r: 0.47843137, g: 0.50980395, b: 0.47058824, a: 1}
     clean: {r: 0.43529412, g: 0.68235296, b: 0.41960785, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &2055862969
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -149025,6 +150073,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2062409060
 GameObject:
   m_ObjectHideFlags: 0
@@ -149618,6 +150668,8 @@ MonoBehaviour:
     polluted: {r: 0.36862746, g: 0.3529412, b: 0.2901961, a: 1}
     clean: {r: 0.30980393, g: 0.54509807, b: 0.34117648, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &2068831599
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -149719,6 +150771,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2071832359
 GameObject:
   m_ObjectHideFlags: 0
@@ -150062,6 +151116,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2074590938
 GameObject:
   m_ObjectHideFlags: 0
@@ -150747,6 +151803,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2084660333
 GameObject:
   m_ObjectHideFlags: 0
@@ -151059,6 +152117,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2091699845
 GameObject:
   m_ObjectHideFlags: 0
@@ -151446,6 +152506,8 @@ MonoBehaviour:
     polluted: {r: 0.52156866, g: 0.5411765, b: 0.5019608, a: 1}
     clean: {r: 0.56078434, g: 0.7490196, b: 0.4509804, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &2096659627
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -151559,6 +152621,8 @@ MonoBehaviour:
     polluted: {r: 0.5411765, g: 0.52156866, b: 0.4392157, a: 1}
     clean: {r: 0.49019608, g: 0.6901961, b: 0.47843137, a: 1}
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!23 &2098855170
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -152158,6 +153222,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2110977870
 GameObject:
   m_ObjectHideFlags: 0
@@ -152470,6 +153536,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2112299912
 GameObject:
   m_ObjectHideFlags: 0
@@ -152711,6 +153779,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &2116825674
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -152812,6 +153882,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &2117322577
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -152913,6 +153985,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2120576212
 GameObject:
   m_ObjectHideFlags: 0
@@ -153365,6 +154439,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2133351025
 GameObject:
   m_ObjectHideFlags: 0
@@ -153556,6 +154632,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &2134800174
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -153657,6 +154735,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &2136030455
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -153758,6 +154838,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1001 &2136826972
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -153859,6 +154941,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2137415925
 GameObject:
   m_ObjectHideFlags: 0
@@ -154050,6 +155134,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2139306177
 GameObject:
   m_ObjectHideFlags: 0
@@ -154140,6 +155226,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2140380511
 GameObject:
   m_ObjectHideFlags: 0
@@ -154331,6 +155419,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1 &2143839890
 GameObject:
   m_ObjectHideFlags: 0
@@ -154522,6 +155612,8 @@ MonoBehaviour:
   smoothSpeed: 1.2
   parts: []
   lights: []
+  damagedDetail: {fileID: 0}
+  damagedTilt: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
