@@ -19,16 +19,20 @@ namespace EcoGenesis.Interaction
     {
         private const float WorldScale = 0.0075f; // Escala para Canvas WorldSpace
         private const float MaxDetectDistance = 5.5f;
-        private const float InteractDistance = 2.4f;
+        private const float InteractDistance = 2.85f;
 
         private Canvas canvas;
         private RectTransform canvasRect;
         private RectTransform markerBadge;
         private CanvasGroup canvasGroup;
         private Image badgeBg;
+        private Image keyBoxImage;
         private TextMeshProUGUI keyText;
         private TextMeshProUGUI actionText;
         private Camera mainCam;
+        private PlayerController cachedPlayer;
+        private InteractionDetector cachedDetector;
+        private PlayerInventory cachedInventory;
 
         private Transform currentTarget;
         private Vector3 currentPos;
@@ -47,7 +51,7 @@ namespace EcoGenesis.Interaction
 
         private static void EnsureInstance()
         {
-            if (FindFirstObjectByType<InteractMarker3D>() != null) return;
+            if (FindAnyObjectByType<InteractMarker3D>() != null) return;
             var go = new GameObject("InteractMarker3D");
             go.AddComponent<InteractMarker3D>();
         }
@@ -97,6 +101,7 @@ namespace EcoGenesis.Interaction
                 new Vector2(38f, 38f),
                 UiKit.Blue
             );
+            keyBoxImage = keyBox;
             keyText = UiKit.MakeLabel(
                 keyBox.transform,
                 "E",
@@ -132,26 +137,31 @@ namespace EcoGenesis.Interaction
                 if (mainCam == null) return;
             }
 
-            var player = FindFirstObjectByType<PlayerController>();
-            if (player == null)
+            if (cachedPlayer == null)
             {
-                SetVisible(false);
-                return;
+                cachedPlayer = FindAnyObjectByType<PlayerController>();
+                if (cachedPlayer == null)
+                {
+                    SetVisible(false);
+                    return;
+                }
+                cachedDetector = cachedPlayer.GetComponent<InteractionDetector>();
+                cachedInventory = cachedPlayer.GetComponent<PlayerInventory>();
             }
+            var player = cachedPlayer;
 
             // 1. Determinar el mejor objetivo: el detectado por el InteractionDetector o el residuo más cercano
             Transform bestTarget = null;
             string prompt = "Recoger";
             float bestDistance = float.MaxValue;
 
-            var detector = player.GetComponent<InteractionDetector>();
-            if (detector != null && detector.Current != null)
+            if (cachedDetector != null && cachedDetector.Current != null)
             {
-                var comp = detector.Current as Component;
+                var comp = cachedDetector.Current as Component;
                 if (comp != null && comp.gameObject.activeInHierarchy)
                 {
                     bestTarget = comp.transform;
-                    prompt = CleanPrompt(detector.Current.Prompt);
+                    prompt = CleanPrompt(cachedDetector.Current.Prompt);
                     bestDistance = Vector3.Distance(player.transform.position, bestTarget.position);
                 }
             }
@@ -209,7 +219,7 @@ namespace EcoGenesis.Interaction
             // Billboard perfecto: siempre mirando hacia la cámara
             canvasRect.forward = mainCam.transform.forward;
 
-            // 3. Estilo visual dinámico según cercanía
+            // 3. Estilo visual dinámico según cercanía y coincidencia de tacho
             bool inInteractRange = bestDistance <= InteractDistance;
 
             float targetAlpha = inInteractRange ? 1f : Mathf.InverseLerp(MaxDetectDistance, InteractDistance + 0.6f, bestDistance) * 0.75f;
@@ -220,9 +230,32 @@ namespace EcoGenesis.Interaction
             currentScale = Mathf.Lerp(currentScale, targetScale, 1f - Mathf.Exp(-12f * Time.unscaledDeltaTime));
             canvasRect.localScale = Vector3.one * (WorldScale * currentScale);
 
-            // Color del borde: resalta cuando estás en rango exacto para presionar [E]
-            Color targetBorder = inInteractRange ? UiKit.GreenLight : new Color(0.35f, 0.6f, 0.45f, 0.4f);
-            badgeBg.color = inInteractRange ? new Color(0.05f, 0.14f, 0.09f, 0.95f) : new Color(0.04f, 0.10f, 0.07f, 0.75f);
+            BinController binTarget = currentTarget.GetComponent<BinController>();
+            if (binTarget != null && cachedInventory != null && cachedInventory.Selected != null)
+            {
+                bool matches = binTarget.AcceptedType == cachedInventory.Selected.wasteType;
+                if (matches)
+                {
+                    badgeBg.color = new Color(0.22f, 0.96f, 0.48f, 1f);
+                    if (keyBoxImage != null) keyBoxImage.color = new Color(0.14f, 0.72f, 0.34f, 1f);
+                    actionText.color = new Color(0.75f, 1f, 0.82f, 1f);
+                    actionText.text = "OK: " + prompt;
+                }
+                else
+                {
+                    badgeBg.color = new Color(0.96f, 0.26f, 0.22f, 1f);
+                    if (keyBoxImage != null) keyBoxImage.color = new Color(0.76f, 0.16f, 0.16f, 1f);
+                    actionText.color = new Color(1f, 0.72f, 0.70f, 1f);
+                    actionText.text = "Otro tacho";
+                }
+            }
+            else
+            {
+                Color targetBorder = inInteractRange ? UiKit.GreenLight : new Color(0.35f, 0.6f, 0.45f, 0.4f);
+                badgeBg.color = targetBorder;
+                if (keyBoxImage != null) keyBoxImage.color = UiKit.Blue;
+                actionText.color = UiKit.Cream;
+            }
         }
 
         private static string CleanPrompt(string raw)

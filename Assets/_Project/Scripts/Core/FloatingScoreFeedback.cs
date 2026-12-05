@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using EcoGenesis.Data;
+using EcoGenesis.Environment;
 using EcoGenesis.Interaction;
 using EcoGenesis.Player;
 using TMPro;
@@ -32,6 +33,7 @@ namespace EcoGenesis.Core
         private Canvas canvas;
         private RectTransform canvasRect;
         private Camera mainCamera;
+        private ScoreManager scoreManager;
         private readonly List<FloatingItem> activeItems = new List<FloatingItem>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -46,7 +48,7 @@ namespace EcoGenesis.Core
 
         private static void EnsureInstance()
         {
-            if (FindFirstObjectByType<FloatingScoreFeedback>() != null) return;
+            if (FindAnyObjectByType<FloatingScoreFeedback>() != null) return;
             var go = new GameObject("FloatingScoreFeedback");
             go.AddComponent<FloatingScoreFeedback>();
         }
@@ -167,15 +169,17 @@ namespace EcoGenesis.Core
         private void OnTrashSorted(TrashData data, bool correct)
         {
             if (data == null) return;
+            if (scoreManager == null) scoreManager = FindAnyObjectByType<ScoreManager>();
 
             Vector3 spawnPos = GetBestFeedbackPosition();
 
             if (correct)
             {
-                string title = $"+{data.points} PUNTOS";
+                int streak = scoreManager != null ? scoreManager.Streak : 0;
+                string title = streak >= 2 ? $"+{data.points} PUNTOS · RACHA x{streak}" : $"+{data.points} PUNTOS";
                 string subtitle = $"¡{data.displayName.ToUpper()} RECICLADO!";
-                Color color = UiKit.GreenLight;
-                Color border = UiKit.GreenVibrant;
+                Color color = streak >= 3 ? UiKit.Gold : UiKit.GreenLight;
+                Color border = streak >= 3 ? UiKit.Gold : UiKit.GreenVibrant;
                 SpawnPopup(spawnPos, title, subtitle, color, border, UiKit.IconLeaf);
             }
             else
@@ -196,7 +200,7 @@ namespace EcoGenesis.Core
         {
             if (mission == null) return;
             Vector3 spawnPos = GetBestFeedbackPosition();
-            string title = "🏆 ¡MISIÓN COMPLETADA!";
+            string title = "¡MISIÓN COMPLETADA!";
             string subtitle = mission.title;
             Color gold = UiKit.Gold;
             SpawnPopup(spawnPos, title, subtitle, gold, gold, UiKit.IconStar, 2.4f, 1.6f);
@@ -204,7 +208,7 @@ namespace EcoGenesis.Core
 
         private Vector3 GetBestFeedbackPosition()
         {
-            var player = FindFirstObjectByType<PlayerController>();
+            var player = FindAnyObjectByType<PlayerController>();
             Vector3 basePos = player != null ? player.transform.position + Vector3.up * 1.8f : Vector3.zero;
 
             // Si hay un contenedor de basura muy cerca del jugador, usar la parte superior del contenedor

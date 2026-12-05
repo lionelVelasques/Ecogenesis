@@ -18,6 +18,8 @@ namespace EcoGenesis.Interaction
             phase = Random.value * Mathf.PI * 2f;
         }
 
+        public void ResetBasePosition() => startLocal = transform.localPosition;
+
         private void Update()
         {
             float y = Mathf.Sin(Time.time * bobSpeed + phase) * bobHeight;

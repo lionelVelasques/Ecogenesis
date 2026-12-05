@@ -17,7 +17,8 @@ namespace EcoGenesis.EditorTools
     /// </summary>
     public static class EcoGenesisAssetSwap
     {
-        private const string NatureFolder = "Assets/_Project/Art/Nature";
+        private const string NatureFolder = "Assets/_Project/Art/EcoGenesis_Assets/Stylized Nature MegaKit[Standard]/FBX (Unity)";
+        private const string FallbackNatureFolder = "Assets/_Project/Art";
         private static System.Random random;
 
         private sealed class Pools
@@ -94,7 +95,14 @@ namespace EcoGenesis.EditorTools
 
         private static Pools Gather()
         {
-            string[] guids = AssetDatabase.FindAssets("t:GameObject", new[] { NatureFolder });
+            string searchFolder = AssetDatabase.IsValidFolder(NatureFolder) ? NatureFolder : FallbackNatureFolder;
+            if (!AssetDatabase.IsValidFolder(searchFolder))
+            {
+                Debug.LogWarning("[EcoGenesis] Carpeta de naturaleza no encontrada: " + NatureFolder);
+                return null;
+            }
+
+            string[] guids = AssetDatabase.FindAssets("t:GameObject", new[] { searchFolder });
             var pools = new Pools();
 
             foreach (string guid in guids)
@@ -112,7 +120,7 @@ namespace EcoGenesis.EditorTools
                 else if (name.StartsWith("Bush") && name.Contains("Flowers")) pools.bushFlowers.Add(model);
                 else if (name.StartsWith("Bush")) pools.bush.Add(model);
                 else if (name.Contains("Mushroom")) pools.mushroom.Add(model);
-                else if (name.StartsWith("Rock")) pools.rock.Add(model);
+                else if (name.StartsWith("Rock_")) pools.rock.Add(model);
                 else if (name.StartsWith("Clover") || name.StartsWith("Grass") || name.StartsWith("Fern")) pools.grass.Add(model);
                 else if (name.Contains("Flower")) pools.flower.Add(model);
             }

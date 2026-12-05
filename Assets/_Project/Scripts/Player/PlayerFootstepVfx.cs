@@ -31,7 +31,7 @@ namespace EcoGenesis.Player
 
         private static void EnsureInstance()
         {
-            if (FindFirstObjectByType<PlayerFootstepVfx>() != null) return;
+            if (FindAnyObjectByType<PlayerFootstepVfx>() != null) return;
             var go = new GameObject("PlayerFootstepVfx");
             go.AddComponent<PlayerFootstepVfx>();
         }
@@ -43,7 +43,7 @@ namespace EcoGenesis.Player
 
         private void Start()
         {
-            player = FindFirstObjectByType<PlayerController>();
+            player = FindAnyObjectByType<PlayerController>();
             if (player != null) controller = player.GetComponent<CharacterController>();
         }
 
@@ -102,7 +102,7 @@ namespace EcoGenesis.Player
         {
             if (player == null)
             {
-                player = FindFirstObjectByType<PlayerController>();
+                player = FindAnyObjectByType<PlayerController>();
                 if (player != null) controller = player.GetComponent<CharacterController>();
                 if (player == null) return;
             }

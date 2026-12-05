@@ -144,22 +144,24 @@ namespace EcoGenesis.Environment
         {
             if (sun != null)
             {
-                sun.color = sunColor.Evaluate(t);
-                sun.intensity = Mathf.Lerp(sunIntensityRange.x, sunIntensityRange.y, t);
+                sun.color = Color.Lerp(Hex("#C7C3B6"), Hex("#FFF2D4"), t);
+                sun.intensity = Mathf.Lerp(0.95f, 1.60f, t);
             }
 
             if (controlAmbient)
             {
-                RenderSettings.ambientMode = AmbientMode.Flat;
-                RenderSettings.ambientLight = ambientColor.Evaluate(t);
+                RenderSettings.ambientMode = AmbientMode.Trilight;
+                RenderSettings.ambientSkyColor = Color.Lerp(Hex("#73777A"), Hex("#9CD6FF"), t);
+                RenderSettings.ambientEquatorColor = Color.Lerp(Hex("#868278"), Hex("#DFF2D4"), t);
+                RenderSettings.ambientGroundColor = Color.Lerp(Hex("#46423A"), Hex("#5D8256"), t);
             }
 
             if (controlFog)
             {
                 RenderSettings.fog = true;
                 RenderSettings.fogMode = FogMode.Exponential;
-                RenderSettings.fogColor = fogColor.Evaluate(t);
-                RenderSettings.fogDensity = Mathf.Lerp(fogDensityRange.x, fogDensityRange.y, t);
+                RenderSettings.fogColor = Color.Lerp(Hex("#9FA29D"), Hex("#D6ECF7"), t);
+                RenderSettings.fogDensity = Mathf.Lerp(0.0115f, 0.0014f, t);
             }
         }
 

@@ -319,7 +319,7 @@ namespace EcoGenesis.EditorTools
             GameObject oldHud = FindRoot(scene, "HUD");
             if (oldHud != null) Object.DestroyImmediate(oldHud);
 
-            if (Object.FindObjectsByType<EventSystem>(FindObjectsSortMode.None).Length == 0)
+            if (Object.FindAnyObjectByType<EventSystem>() == null)
             {
                 var es = new GameObject("EventSystem", typeof(EventSystem));
                 es.AddComponent<InputSystemUIInputModule>().AssignDefaultActions();

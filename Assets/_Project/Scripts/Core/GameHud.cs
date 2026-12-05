@@ -18,14 +18,15 @@ namespace EcoGenesis.Core
         private sealed class Slot
         {
             public Image border;
+            public Image tintBg;
+            public Image icon;
             public Image chip;
-            public TextMeshProUGUI letter;
         }
 
         private CanvasGroup root;
         private RectTransform healthFill;
         private Image healthFillImage;
-        private TextMeshProUGUI percentText, pointsText, remainingText, selectedText, countText, promptText, toastText, bannerTitle, bannerSubtitle;
+        private TextMeshProUGUI percentText, pointsText, remainingText, timerText, recordText, selectedText, countText, promptText, toastText, bannerTitle, bannerSubtitle;
         private RectTransform missionPanel;
         private readonly List<GameObject> missionRows = new List<GameObject>();
         private RectTransform inventoryPanel;
@@ -33,10 +34,46 @@ namespace EcoGenesis.Core
         private GameObject promptPill;
         private CanvasGroup toastGroup, bannerGroup;
 
-        private float health, shownHealth, toastTimer, bannerTimer, remainingTimer;
-        private int points, shownPoints;
+        private LevelManager levelManager;
+        private float health, shownHealth, toastTimer, bannerTimer, remainingTimer, bestTimeSeconds;
+        private int points, shownPoints, lastWholeSeconds = -1;
+        private bool searchedLevelManager;
 
         private void Awake() => BuildUi();
+
+        private void Start()
+        {
+            RefreshLevelRecord();
+            PlayerInventory inv = FindAnyObjectByType<PlayerInventory>();
+            if (inv != null) OnInventory(inv);
+        }
+
+        private void RefreshLevelRecord()
+        {
+            searchedLevelManager = true;
+            levelManager = FindAnyObjectByType<LevelManager>();
+            if (recordText == null) return;
+
+            if (levelManager != null && levelManager.Index >= 0)
+            {
+                bestTimeSeconds = LevelCatalog.BestTime(levelManager.Index);
+                if (bestTimeSeconds > 0f)
+                {
+                    recordText.text = "Récord: " + LevelCatalog.FormatTime(bestTimeSeconds);
+                    recordText.color = UiKit.Gold;
+                }
+                else
+                {
+                    recordText.text = "Sin récord";
+                    recordText.color = UiKit.Soft;
+                }
+            }
+            else
+            {
+                recordText.text = "Sin récord";
+                recordText.color = UiKit.Soft;
+            }
+        }
 
         private void OnEnable()
         {
@@ -81,9 +118,9 @@ namespace EcoGenesis.Core
             root.interactable = false;
             Transform r = canvas.transform;
 
-            // 1. Panel superior izquierdo: Restauración, puntos y residuos restantes
+            // 1. Panel superior izquierdo: Restauración, puntos, residuos restantes y cronómetro
             Image status = UiKit.MakeBorderedPanel(r, "Status", new Vector2(0f, 1f), new Vector2(30f, -30f),
-                new Vector2(480f, 186f), UiKit.CardGlass, UiKit.CardBorder, 2f);
+                new Vector2(480f, 224f), UiKit.CardGlass, UiKit.CardBorder, 2f);
             UiKit.MakeIcon(status.transform, UiKit.IconLeaf, new Vector2(0f, 1f), new Vector2(24f, -18f), new Vector2(20f, 20f), UiKit.GreenLight);
             UiKit.MakeLabel(status.transform, "RESTAURACIÓN", 20f, UiKit.GreenLight, TextAlignmentOptions.TopLeft,
                 new Vector2(0f, 1f), new Vector2(52f, -16f), new Vector2(260f, 28f), FontStyles.Bold);
@@ -100,6 +137,11 @@ namespace EcoGenesis.Core
                 new Vector2(0f, 1f), new Vector2(24f, -110f), new Vector2(432f, 32f), FontStyles.Bold);
             remainingText = UiKit.MakeLabel(status.transform, "", 21f, UiKit.Soft, TextAlignmentOptions.TopLeft,
                 new Vector2(0f, 1f), new Vector2(24f, -146f), new Vector2(432f, 28f));
+
+            timerText = UiKit.MakeLabel(status.transform, "Tiempo: 00:00", 21f, UiKit.Cream, TextAlignmentOptions.TopLeft,
+                new Vector2(0f, 1f), new Vector2(24f, -182f), new Vector2(210f, 28f), FontStyles.Bold);
+            recordText = UiKit.MakeLabel(status.transform, "Récord: --:--", 20f, UiKit.Soft, TextAlignmentOptions.TopRight,
+                new Vector2(1f, 1f), new Vector2(-24f, -182f), new Vector2(220f, 28f), FontStyles.Bold);
 
             // 2. Panel superior derecho: Misiones (altura automática sin solaparse)
             Image missions = UiKit.MakeBorderedPanel(r, "Missions", new Vector2(1f, 1f), new Vector2(-30f, -30f),
@@ -178,12 +220,28 @@ namespace EcoGenesis.Core
                 slot.border = UiKit.MakePanel(rt, "Border", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(80f, 80f), UiKit.Gold);
                 slot.border.raycastTarget = false;
                 slot.border.gameObject.SetActive(false);
+
                 Image bg = UiKit.MakePanel(rt, "Bg", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(72f, 72f), new Color(0f, 0f, 0f, 0.5f));
                 bg.raycastTarget = false;
-                slot.chip = UiKit.MakePanel(rt, "Chip", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(48f, 48f), Color.white);
+
+                slot.tintBg = UiKit.MakePanel(rt, "TintBg", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(66f, 66f), Color.clear);
+                slot.tintBg.raycastTarget = false;
+                slot.tintBg.gameObject.SetActive(false);
+
+                RectTransform iconRt = UiKit.Rect(rt, "Icon", new Vector2(0.5f, 0.5f), new Vector2(0f, 5f), new Vector2(50f, 50f));
+                slot.icon = iconRt.gameObject.AddComponent<Image>();
+                slot.icon.preserveAspect = true;
+                slot.icon.color = Color.white;
+                slot.icon.raycastTarget = false;
+                slot.icon.gameObject.SetActive(false);
+
+                slot.chip = UiKit.MakePanel(rt, "Chip", new Vector2(0.5f, 0f), new Vector2(0f, 5f), new Vector2(50f, 7f), Color.white);
                 slot.chip.raycastTarget = false;
                 slot.chip.gameObject.SetActive(false);
-                slot.letter = UiKit.MakeLabel(rt, "", 26f, UiKit.Ink, TextAlignmentOptions.Center, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(72f, 72f), FontStyles.Bold);
+
+                UiKit.MakeLabel(rt, (i + 1).ToString(), 13f, new Color(0.95f, 0.90f, 0.79f, 0.78f),
+                    TextAlignmentOptions.TopLeft, new Vector2(0f, 1f), new Vector2(5f, -3f), new Vector2(18f, 18f), FontStyles.Bold);
+
                 slots.Add(slot);
             }
         }
@@ -212,24 +270,22 @@ namespace EcoGenesis.Core
             {
                 bool has = i < inventory.Items.Count;
                 Slot slot = slots[i];
+                slot.icon.gameObject.SetActive(has);
+                slot.tintBg.gameObject.SetActive(has);
                 slot.chip.gameObject.SetActive(has);
                 slot.border.gameObject.SetActive(has && i == inventory.SelectedIndex);
                 if (has)
                 {
                     TrashData item = inventory.Items[i];
+                    slot.icon.sprite = item.icon != null ? item.icon : WasteIconFactory.GetSprite(item.wasteType);
                     slot.chip.color = item.tint;
-                    string label = item.wasteType.DisplayName();
-                    slot.letter.text = label.Length > 0 ? label.Substring(0, 1) : "";
-                }
-                else
-                {
-                    slot.letter.text = "";
+                    slot.tintBg.color = new Color(item.tint.r, item.tint.g, item.tint.b, 0.18f);
                 }
             }
 
             countText.text = inventory.Items.Count + " / " + inventory.Capacity;
             TrashData selected = inventory.Selected;
-            selectedText.text = selected != null ? selected.displayName + " · " + selected.wasteType.DisplayName() + " (Q/R)" : "Mochila vacía";
+            selectedText.text = selected != null ? selected.displayName + " · " + selected.wasteType.DisplayName() + "  [1-6 / Q]" : "Mochila vacía";
         }
 
         private void OnMissions(IReadOnlyList<MissionRuntime> active)
@@ -322,6 +378,19 @@ namespace EcoGenesis.Core
                 remainingTimer = 0.7f;
                 int remaining = FindObjectsByType<TrashItem>().Length;
                 remainingText.text = remaining > 0 ? "Residuos en el parque:  " + remaining : "¡El parque está limpio!";
+            }
+
+            if (levelManager == null && !searchedLevelManager) RefreshLevelRecord();
+            if (levelManager != null && timerText != null)
+            {
+                float elapsed = levelManager.Elapsed;
+                int whole = Mathf.FloorToInt(elapsed);
+                if (whole != lastWholeSeconds)
+                {
+                    lastWholeSeconds = whole;
+                    timerText.text = "Tiempo: " + LevelCatalog.FormatTime(elapsed);
+                    timerText.color = bestTimeSeconds > 0f && elapsed > bestTimeSeconds ? UiKit.Soft : UiKit.Cream;
+                }
             }
 
             if (toastTimer > 0f)
