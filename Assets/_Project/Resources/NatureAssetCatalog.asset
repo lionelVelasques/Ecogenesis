@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0db1692f2e308fe46818be778fac777b, type: 3}
   m_Name: NatureAssetCatalog
-  m_EditorClassIdentifier: Assembly-CSharp::EcoGenesis.Environment.NatureAssetCatalog
+  m_EditorClassIdentifier: Assembly-CSharp:EcoGenesis.Environment:NatureAssetCatalog
   commonTrees:
   - {fileID: 919132149155446097, guid: 588efd8353c377941aa56db1a99fedeb, type: 3}
   - {fileID: 919132149155446097, guid: 084d3ee0377078a4289be2f2eb6477e4, type: 3}
