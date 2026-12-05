@@ -7,9 +7,9 @@ using UnityEngine;
 namespace EcoGenesis.Audio
 {
     /// <summary>
-    /// Mezcla viva del audio según la salud del parque: contaminado = drone grave y zumbido industrial;
-    /// restaurado = lo-fi cálido, pájaros y agua. También reproduce efectos de recoger, acertar, errar,
-    /// misiones, pasos y clics de interfaz. Todo el audio se genera por código (ProceduralAudio).
+    /// Mezcla viva del audio según la salud del parque: contaminado = tema apagado y zumbido industrial;
+    /// restaurado = tema nítido, pájaros y agua. La música principal es una pista pregrabada asignada
+    /// en la escena; los efectos y el ambiente se generan por código (ProceduralAudio).
     /// </summary>
     public class AudioDirector : MonoBehaviour
     {
@@ -18,11 +18,14 @@ namespace EcoGenesis.Audio
         [SerializeField] private EnvironmentalManager environment;
         [SerializeField] private PlayerController player;
         [SerializeField] private Transform waterPoint;
+        [SerializeField] private AudioClip themeMusic;
+        [SerializeField, Range(0f, 1f)] private float themeVolume = 0.6f;
 
-        private AudioSource musicClean, musicPolluted, wind, hum, water, sfx, steps, birdSource;
+        private AudioSource musicTheme, musicClean, musicPolluted, wind, hum, water, sfx, steps, birdSource;
+        private AudioLowPassFilter themeFilter;
         private AudioClip[] birdClips, stepClips;
         private AudioClip pickup, correct, wrong, mission, click;
-        private float health, shownHealth, birdTimer = 6f, stepTimer;
+        private float health, shownHealth, birdTimer = 6f, stepTimer, musicFade;
 
         public static void PlayUiClick()
         {
@@ -41,8 +44,21 @@ namespace EcoGenesis.Audio
             birdClips = ProceduralAudio.Birds();
             stepClips = new[] { ProceduralAudio.Footstep(1), ProceduralAudio.Footstep(2) };
 
-            musicClean = CreateSource("MusicClean", ProceduralAudio.LofiClean(), true, 0f);
-            musicPolluted = CreateSource("MusicPolluted", ProceduralAudio.PollutedDrone(), true, 0f);
+            if (themeMusic != null)
+            {
+                // Pista principal del juego: se filtra y gana presencia conforme revive el parque.
+                musicTheme = CreateSource("MusicTheme", themeMusic, true, 0f);
+                themeFilter = musicTheme.gameObject.AddComponent<AudioLowPassFilter>();
+                themeFilter.cutoffFrequency = 22000f;
+                themeFilter.lowpassResonanceQ = 0.7f;
+            }
+            else
+            {
+                // Respaldo procedural si la pista no está asignada en la escena.
+                musicClean = CreateSource("MusicClean", ProceduralAudio.LofiClean(), true, 0f);
+                musicPolluted = CreateSource("MusicPolluted", ProceduralAudio.PollutedDrone(), true, 0f);
+            }
+
             wind = CreateSource("Wind", ProceduralAudio.Wind(), true, 0f);
             hum = CreateSource("Hum", ProceduralAudio.Hum(), true, 0f);
             water = CreateSource("Water", ProceduralAudio.Water(), true, 1f);
@@ -84,9 +100,9 @@ namespace EcoGenesis.Audio
         {
             health = environment != null ? environment.Health01 : 0f;
             shownHealth = health;
-            foreach (AudioSource s in new[] { musicClean, musicPolluted, wind, hum, water })
+            foreach (AudioSource s in new[] { musicTheme, musicClean, musicPolluted, wind, hum, water })
             {
-                if (s.clip != null) s.Play();
+                if (s != null && s.clip != null) s.Play();
             }
         }
 
@@ -94,6 +110,8 @@ namespace EcoGenesis.Audio
         {
             AudioListener.volume = GameSettings.Master;
             shownHealth = Mathf.MoveTowards(shownHealth, health, 0.25f * Time.unscaledDeltaTime);
+            // Entrada suave de la música al cargar cada escena.
+            musicFade = Mathf.MoveTowards(musicFade, 1f, 0.45f * Time.unscaledDeltaTime);
             ApplyMix(shownHealth);
             UpdateBirds();
             UpdateFootsteps();
@@ -105,8 +123,21 @@ namespace EcoGenesis.Audio
             float music = GameSettings.Music;
             float fx = GameSettings.Effects;
 
-            musicClean.volume = cleanMix * 0.55f * music;
-            musicPolluted.volume = (1f - cleanMix) * 0.7f * music;
+            if (musicTheme != null)
+            {
+                musicTheme.volume = themeVolume * Mathf.Lerp(0.72f, 1f, h) * music * musicFade;
+                if (themeFilter != null)
+                {
+                    // Contaminado = sonido cálido y apagado; restaurado = pista abierta y luminosa.
+                    themeFilter.cutoffFrequency = Mathf.Lerp(5500f, 22000f, Mathf.SmoothStep(0f, 1f, h));
+                    themeFilter.lowpassResonanceQ = Mathf.Lerp(1.2f, 0.7f, h);
+                }
+            }
+            else
+            {
+                if (musicClean != null) musicClean.volume = cleanMix * 0.55f * music;
+                if (musicPolluted != null) musicPolluted.volume = (1f - cleanMix) * 0.7f * music;
+            }
             hum.volume = (1f - h) * 0.22f * fx;
             wind.volume = Mathf.Lerp(0.30f, 0.12f, h) * fx;
             water.volume = Mathf.Lerp(0.05f, 0.5f, h) * fx;

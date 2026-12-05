@@ -120675,6 +120675,8 @@ MonoBehaviour:
   environment: {fileID: 513631252}
   player: {fileID: 620881595}
   waterPoint: {fileID: 67896171}
+  themeMusic: {fileID: 8300000, guid: d4de50d1998c5c745b0114de88ea6b21, type: 3}
+  themeVolume: 0.6
 --- !u!4 &1375254341
 Transform:
   m_ObjectHideFlags: 0

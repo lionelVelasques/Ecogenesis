@@ -644,8 +644,8 @@ namespace EcoGenesis.Core
 
             Image techRight = UiKit.MakePanel(card.transform, "TechRight", new Vector2(1f, 1f), new Vector2(-48f, -386f),
                 new Vector2(430f, 96f), new Color(0f, 0f, 0f, 0.26f));
-            UiKit.MakeLabel(techRight.transform, "<color=#8CE09B><b>ARTE E INTERFAZ</b></color>\nNaturaleza: Quaternius (CC0)\nIconos: Tabler Icons (MIT)",
-                21f, UiKit.Cream, TextAlignmentOptions.Left, new Vector2(0f, 0.5f), new Vector2(22f, 0f), new Vector2(386f, 88f));
+            UiKit.MakeLabel(techRight.transform, "<color=#8CE09B><b>ARTE, INTERFAZ Y AUDIO</b></color>\nNaturaleza: Quaternius (CC0) · Iconos: Tabler (MIT)\nMúsica: sonican — «Acoustic Nature» (Pixabay)",
+                18f, UiKit.Cream, TextAlignmentOptions.Left, new Vector2(0f, 0.5f), new Vector2(22f, 0f), new Vector2(390f, 88f));
 
             // Pie institucional
             Image uniBox = UiKit.MakePanel(card.transform, "UniBox", new Vector2(0.5f, 1f), new Vector2(0f, -502f),
