@@ -7,6 +7,7 @@ namespace EcoGenesis.Interaction
     public class NpcTalker : MonoBehaviour, IInteractable
     {
         [SerializeField] private string npcName = "NPC";
+        [SerializeField] private string npcRole = "Jardinero";
         [SerializeField, TextArea] private string[] lines;
 
         private int index;
@@ -19,6 +20,13 @@ namespace EcoGenesis.Interaction
             lines = dialogue;
         }
 
+        public void Configure(string displayName, string role, string[] dialogue)
+        {
+            npcName = displayName;
+            npcRole = string.IsNullOrEmpty(role) ? "Vecino" : role;
+            lines = dialogue;
+        }
+
         public void Interact(GameObject interactor)
         {
             Vector3 toPlayer = interactor.transform.position - transform.position;
@@ -26,7 +34,7 @@ namespace EcoGenesis.Interaction
             if (toPlayer.sqrMagnitude > 0.01f) transform.rotation = Quaternion.LookRotation(toPlayer);
 
             if (lines == null || lines.Length == 0) return;
-            GameEvents.RaiseMessage(npcName + ": " + lines[index]);
+            DialogueOverlay.Show(npcName, npcRole, lines[index], UiKit.Gold);
             index = (index + 1) % lines.Length;
         }
     }

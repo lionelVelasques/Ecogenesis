@@ -17,8 +17,6 @@ namespace EcoGenesis.Core
     /// </summary>
     public class TrashCompassRadar : MonoBehaviour
     {
-        private const float ActivationThreshold = 0.85f; // Se activa al 85% de limpieza
-
         private Canvas canvas;
         private CanvasGroup canvasGroup;
         private RectTransform radarPanel;
@@ -31,6 +29,7 @@ namespace EcoGenesis.Core
         private Camera mainCamera;
         private PlayerController player;
         private EnvironmentalManager environment;
+        private LevelManager levelManager;
         private TrashItem closestTrash;
         private float closestDistance;
         private int remainingTrashCount;
@@ -54,7 +53,7 @@ namespace EcoGenesis.Core
 
         private static void EnsureInstance()
         {
-            if (FindFirstObjectByType<TrashCompassRadar>() != null) return;
+            if (FindAnyObjectByType<TrashCompassRadar>() != null) return;
             var go = new GameObject("TrashCompassRadar");
             go.AddComponent<TrashCompassRadar>();
         }
@@ -66,8 +65,9 @@ namespace EcoGenesis.Core
 
         private void Start()
         {
-            environment = FindFirstObjectByType<EnvironmentalManager>();
-            player = FindFirstObjectByType<PlayerController>();
+            environment = FindAnyObjectByType<EnvironmentalManager>();
+            levelManager = FindAnyObjectByType<LevelManager>();
+            player = FindAnyObjectByType<PlayerController>();
             RegistrarConteoInicial();
         }
 
@@ -144,7 +144,7 @@ namespace EcoGenesis.Core
             // Título superior
             titleText = UiKit.MakeLabel(
                 radarPanel,
-                "📡 RASTREO FINAL ACTIVADO",
+                "RASTREO DE RESIDUOS",
                 14f,
                 new Color(0.22f, 0.95f, 0.60f, 1f),
                 TextAlignmentOptions.Left,
@@ -177,12 +177,23 @@ namespace EcoGenesis.Core
 
             if (player == null)
             {
-                player = FindFirstObjectByType<PlayerController>();
+                player = FindAnyObjectByType<PlayerController>();
                 if (player == null)
                 {
                     canvasGroup.alpha = 0f;
                     return;
                 }
+            }
+
+            if (levelManager == null)
+            {
+                levelManager = FindAnyObjectByType<LevelManager>();
+            }
+
+            if (Time.timeScale <= 0f || (levelManager != null && (!levelManager.Running || levelManager.IsDone)))
+            {
+                canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, 0f, 5f * Time.unscaledDeltaTime);
+                return;
             }
 
             // Muestreo periódico de residuos
@@ -191,25 +202,6 @@ namespace EcoGenesis.Core
             {
                 sampleTimer = 0.12f;
                 BuscarResiduoMasCercano();
-            }
-
-            // Calcular porcentaje de avance
-            float health = environment != null ? environment.Health01 : 0f;
-            float collectedRatio = 0f;
-            if (initialTrashCount > 0)
-            {
-                int collected = initialTrashCount - remainingTrashCount;
-                collectedRatio = Mathf.Clamp01((float)collected / initialTrashCount);
-            }
-
-            // Condición solicitada: Visible cuando se alcanza el 85% de recolección
-            bool activarPorPorcentaje = collectedRatio >= ActivationThreshold || health >= ActivationThreshold || (hasInitializedCounts && remainingTrashCount <= 3 && remainingTrashCount > 0);
-
-            if (!activarPorPorcentaje)
-            {
-                // Oculto antes del 85% para no estorbar
-                canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, 0f, 3f * Time.unscaledDeltaTime);
-                return;
             }
 
             ActualizarBrujula();
@@ -252,7 +244,7 @@ namespace EcoGenesis.Core
             if (remainingTrashCount == 0 || closestTrash == null)
             {
                 canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, 0.9f, 4f * Time.unscaledDeltaTime);
-                titleText.text = "🏆 ¡TODO RECOGIDO!";
+                titleText.text = "¡TODO RECOGIDO!";
                 titleText.color = UiKit.Gold;
                 distanceText.text = "Deposita en los tachos";
                 arrowImage.color = UiKit.Gold;
@@ -297,14 +289,14 @@ namespace EcoGenesis.Core
 
             if (closestDistance <= 3.2f)
             {
-                titleText.text = "🎯 ¡RESIDUO AL FRENTE!";
+                titleText.text = "¡RESIDUO AL FRENTE!";
                 titleText.color = new Color(0.35f, 1f, 0.65f, 1f);
                 distanceText.text = $"<color=#57FFA3>{distMeters}m</color> · Restan solo {remainingTrashCount}";
                 arrowImage.color = new Color(0.35f, 1f, 0.65f, 1f);
             }
             else
             {
-                titleText.text = "📡 RASTREO FINAL (85%+)";
+                titleText.text = "RASTREO DE RESIDUOS";
                 titleText.color = new Color(0.25f, 0.95f, 0.55f, 1f);
                 distanceText.text = $"{distMeters} metros · Restan {remainingTrashCount}";
                 arrowImage.color = new Color(0.20f, 0.88f, 0.50f, 1f);

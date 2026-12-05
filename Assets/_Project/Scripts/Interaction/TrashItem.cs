@@ -9,6 +9,8 @@ namespace EcoGenesis.Interaction
     {
         [SerializeField] private TrashData data;
 
+        public static Vector3 LastCollectedPosition { get; private set; }
+
         public TrashData Data => data;
         public string Prompt => data != null ? "Recoger " + data.displayName : "Recoger";
 
@@ -26,6 +28,7 @@ namespace EcoGenesis.Interaction
                 return;
             }
 
+            LastCollectedPosition = transform.position;
             GameEvents.RaiseTrashCollected(data);
             gameObject.SetActive(false);
         }

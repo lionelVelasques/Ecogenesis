@@ -31,7 +31,7 @@ namespace EcoGenesis.Environment
 
         private static void Spawn()
         {
-            if (FindFirstObjectByType<FireflyParticles>() != null) return;
+            if (FindAnyObjectByType<FireflyParticles>() != null) return;
             new GameObject("FireflyParticles").AddComponent<FireflyParticles>();
         }
 
@@ -120,7 +120,7 @@ namespace EcoGenesis.Environment
         {
             if (target == null)
             {
-                var player = FindFirstObjectByType<PlayerController>();
+                var player = FindAnyObjectByType<PlayerController>();
                 if (player != null) target = player.transform;
             }
             if (target != null) transform.position = target.position;

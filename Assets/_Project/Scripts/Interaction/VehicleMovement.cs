@@ -42,7 +42,7 @@ namespace EcoGenesis.Interaction
 
         private void Start()
         {
-            jugador = FindFirstObjectByType<PlayerController>();
+            jugador = FindAnyObjectByType<PlayerController>();
             ReiniciarAuto();
         }
 
