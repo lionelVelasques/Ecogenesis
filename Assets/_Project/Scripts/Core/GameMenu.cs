@@ -22,9 +22,14 @@ namespace EcoGenesis.Core
 
         // Solo se omite el menú al cargar un nivel desde esta sesión.
         private static bool? pendingLevelLoad;
+        internal static bool ShowingTitleLandscape { get; private set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetMenuStart() => pendingLevelLoad = null;
+        private static void ResetMenuStart()
+        {
+            pendingLevelLoad = null;
+            ShowingTitleLandscape = false;
+        }
 
         private State state = State.Menu;
         internal bool IsPlaying => state == State.Playing;
@@ -56,6 +61,7 @@ namespace EcoGenesis.Core
         private void Awake()
         {
             Time.timeScale = 1f;
+            ShowingTitleLandscape = !pendingLevelLoad.HasValue;
             cam = Camera.main;
             input = FindAnyObjectByType<PlayerInputReader>();
             character = new CharacterAppearance(input != null ? input.transform : null);
@@ -78,6 +84,7 @@ namespace EcoGenesis.Core
 
         private void OnEnable() => LevelManager.Completed += OnLevelCompleted;
         private void OnDisable() => LevelManager.Completed -= OnLevelCompleted;
+        private void OnDestroy() => ShowingTitleLandscape = false;
 
         private void Start()
         {
@@ -130,6 +137,7 @@ namespace EcoGenesis.Core
             state = State.Playing;
             if (hud != null) hud.SetVisible(true);
             if (load && save != null) save.Load();
+            ShowingTitleLandscape = false;
             if (save != null) save.AutoSave = true;
             if (level != null) level.Running = true;
             if (gameCamera != null) gameCamera.enabled = true;
@@ -303,8 +311,8 @@ namespace EcoGenesis.Core
             RectTransform motes = UiKit.Stretch(p.transform, "AmbientParticles");
             motes.gameObject.AddComponent<UiAmbientParticles>();
 
-            UiKit.MakeGlow(p.transform, "CardGlow", new Vector2(0f, 0.5f), new Vector2(36f, 0f),
-                new Vector2(682f, 1012f), new Color(0.32f, 0.88f, 0.52f, 0.34f), true);
+            UiKit.MakeGlow(p.transform, "Sombra del cuaderno", new Vector2(0f, 0.5f), new Vector2(51f, -8f),
+                new Vector2(666f, 988f), new Color(0.035f, 0.085f, 0.06f, 0.44f), false);
 
             var card = FieldGuideUI.Page(p.transform, "MainCard", new Vector2(0f, 0.5f), new Vector2(72f, 0f),
                 new Vector2(610f, 940f));

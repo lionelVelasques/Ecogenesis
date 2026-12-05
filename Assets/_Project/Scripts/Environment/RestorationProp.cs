@@ -49,8 +49,7 @@ namespace EcoGenesis.Environment
         private Renderer[] allRenderers;
         private Vector3 baseScale;
         private float target;
-        private float shown;
-        private bool dirty = true;
+        private SceneryBlend scenery;
         private bool renderersVisible = true;
 
         // Si este objeto es la mitad de un par "seco <-> vivo" (árboles), la transición se escalona:
@@ -127,12 +126,7 @@ namespace EcoGenesis.Environment
 
         private void Update()
         {
-            float next = Mathf.MoveTowards(shown, target, smoothSpeed * Time.deltaTime);
-            if (!dirty && Mathf.Approximately(next, shown)) return;
-
-            shown = next;
-            dirty = false;
-            Apply(shown);
+            if (scenery.Advance(target, smoothSpeed, out float look)) Apply(look);
         }
 
         private void OnHealthChanged(float health01)

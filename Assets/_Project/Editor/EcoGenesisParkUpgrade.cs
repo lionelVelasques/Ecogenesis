@@ -680,7 +680,7 @@ namespace EcoGenesis.EditorTools
 
         internal static void SetupLooks(GameObject sunGo, GameObject systems)
         {
-            sunGo.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
+            sunGo.transform.rotation = Quaternion.Euler(37f, -30f, 0f);
             sunGo.GetComponent<Light>().shadows = LightShadows.Soft;
 
             Camera cam = Camera.main;
@@ -716,9 +716,9 @@ namespace EcoGenesis.EditorTools
 
             var adjust = profile.Add<ColorAdjustments>(true);
             adjust.saturation.Override(polluted ? -92f : 18f);
-            adjust.contrast.Override(polluted ? -10f : 10f);
-            adjust.postExposure.Override(polluted ? -0.18f : 0.3f);
-            adjust.colorFilter.Override(polluted ? Hex("#EEF0EA") : Hex("#FFF4DF"));
+            adjust.contrast.Override(polluted ? 2f : 12f);
+            adjust.postExposure.Override(polluted ? -0.18f : 0.1f);
+            adjust.colorFilter.Override(polluted ? Hex("#EEF0EA") : Hex("#FFFAF1"));
             AssetDatabase.AddObjectToAsset(adjust, profile);
 
             var vignette = profile.Add<Vignette>(true);
@@ -733,8 +733,8 @@ namespace EcoGenesis.EditorTools
             if (!polluted)
             {
                 var bloom = profile.Add<Bloom>(true);
-                bloom.intensity.Override(0.5f);
-                bloom.threshold.Override(0.95f);
+                bloom.intensity.Override(0.22f);
+                bloom.threshold.Override(1.15f);
                 AssetDatabase.AddObjectToAsset(bloom, profile);
             }
 

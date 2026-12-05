@@ -14,7 +14,7 @@ namespace EcoGenesis.Environment
 
         private Material sky;
         private float target;
-        private float shown = -1f;
+        private SceneryBlend scenery;
 
         private void Awake()
         {
@@ -30,11 +30,7 @@ namespace EcoGenesis.Environment
 
         private void Update()
         {
-            if (sky == null) return;
-            float next = shown < 0f ? target : Mathf.MoveTowards(shown, target, transitionSpeed * Time.deltaTime);
-            if (Mathf.Approximately(next, shown)) return;
-
-            shown = next;
+            if (sky == null || !scenery.Advance(target, transitionSpeed, out float shown)) return;
             sky.SetColor("_SkyTint", Color.Lerp(new Color(0.72f, 0.64f, 0.5f), new Color(0.5f, 0.5f, 0.5f), shown));
             sky.SetColor("_GroundColor", Color.Lerp(new Color(0.45f, 0.45f, 0.43f), new Color(0.55f, 0.62f, 0.55f), shown));
             sky.SetFloat("_AtmosphereThickness", Mathf.Lerp(2.4f, 1f, shown));

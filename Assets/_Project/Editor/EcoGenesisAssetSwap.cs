@@ -153,6 +153,7 @@ namespace EcoGenesis.EditorTools
                 float height = Rand(5f, 7.5f);
 
                 GameObject alive = Spawn(Pick(aliveList), holder.transform, pos, height);
+                ApplyFoliageMaterials(alive);
                 alive.AddComponent<RestorationProp>().Configure(start, full, 0f, 1f);
                 if (pools.dead.Count > 0)
                 {
@@ -167,6 +168,29 @@ namespace EcoGenesis.EditorTools
                 made++;
             }
             return made;
+        }
+
+        // Los FBX traen hojas en planos opacos. La máscara de la textura debe recortar también su sombra.
+        internal static void ApplyFoliageMaterials(GameObject trees)
+        {
+            foreach (var renderer in trees.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                var materials = renderer.sharedMaterials;
+                bool changed = false;
+                for (int i = 0; i < materials.Length; ++i)
+                {
+                    Material source = materials[i];
+                    if (source == null || !source.name.StartsWith("Leaves_", System.StringComparison.Ordinal)) continue;
+                    var cutout = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Materials/" + source.name + ".mat");
+                    if (cutout == null || cutout == source) continue;
+                    materials[i] = cutout;
+                    changed = true;
+                }
+                if (!changed) continue;
+                renderer.sharedMaterials = materials;
+                if (PrefabUtility.IsPartOfPrefabInstance(renderer))
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+            }
         }
 
         private static int ReplaceBushes(Transform root, Pools pools)

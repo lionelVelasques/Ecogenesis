@@ -60,7 +60,7 @@ namespace EcoGenesis.Environment
 
         private MaterialPropertyBlock propertyBlock;
         private float target;
-        private float shown;
+        private SceneryBlend scenery;
         private float lastApplied = -1f;
 
         private void Reset() => ConfigureDefaults();
@@ -68,17 +68,21 @@ namespace EcoGenesis.Environment
         private void OnEnable() => GameEvents.HealthChanged += OnHealthChanged;
         private void OnDisable() => GameEvents.HealthChanged -= OnHealthChanged;
 
-        private void Start()
-        {
-            target = environment != null ? environment.Health01 : 0f;
-            shown = target;
-            Apply(shown);
-        }
+        private void Start() => target = environment != null ? environment.Health01 : target;
 
         private void Update()
         {
-            shown = Mathf.MoveTowards(shown, target, transitionSpeed * Time.deltaTime);
-            if (!Mathf.Approximately(shown, lastApplied)) Apply(shown);
+            if (scenery.Advance(target, transitionSpeed, out float look))
+            {
+                ApplyLighting(look);
+                ApplyVolumes(look);
+                ApplyWater(look);
+            }
+            float live = scenery.Live;
+            if (Mathf.Approximately(live, lastApplied)) return;
+            ApplyStages(live);
+            lastApplied = live;
+            if (natureAudio != null) natureAudio.volume = live;
         }
 
         private void OnHealthChanged(float health01) => target = Mathf.Clamp01(health01);
@@ -116,16 +120,6 @@ namespace EcoGenesis.Environment
 
         // ---------- Aplicación visual ----------
 
-        private void Apply(float t)
-        {
-            ApplyStages(t);
-            lastApplied = t;
-            ApplyLighting(t);
-            ApplyVolumes(t);
-            ApplyWater(t);
-            if (natureAudio != null) natureAudio.volume = t;
-        }
-
         private void ApplyStages(float t)
         {
             foreach (RestorationStage stage in stages)
@@ -150,8 +144,12 @@ namespace EcoGenesis.Environment
 
             if (controlAmbient)
             {
-                RenderSettings.ambientMode = AmbientMode.Flat;
-                RenderSettings.ambientLight = ambientColor.Evaluate(t);
+                // Luz de cielo fría y rebote de suelo cálido: las caras en sombra conservan su relieve.
+                Color ambient = ambientColor.Evaluate(t);
+                RenderSettings.ambientMode = AmbientMode.Trilight;
+                RenderSettings.ambientSkyColor = ambient * new Color(0.86f, 0.95f, 1f);
+                RenderSettings.ambientEquatorColor = ambient * new Color(0.65f, 0.70f, 0.73f);
+                RenderSettings.ambientGroundColor = ambient * new Color(0.48f, 0.44f, 0.39f);
             }
 
             if (controlFog)

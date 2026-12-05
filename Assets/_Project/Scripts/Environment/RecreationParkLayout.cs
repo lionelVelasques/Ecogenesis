@@ -67,15 +67,15 @@ namespace EcoGenesis.Environment
             Mesh backMesh = TrackMesh(LowPolyMeshes.BoxTris(new Vector3(1.55f, 0.48f, 0.08f), true), "CanvaBenchBack");
             Mesh legMesh = TrackMesh(LowPolyMeshes.BoxTris(new Vector3(0.10f, 0.45f, 0.45f), true), "CanvaBenchLeg");
 
-            MeshRenderer seatMr = AddMeshPart(bench.transform, "Seat", seatMesh, deadWood, new Vector3(0f, 0.44f, 0f), Quaternion.identity, Vector3.one, false);
-            MeshRenderer backMr = AddMeshPart(bench.transform, "Back", backMesh, deadWood, new Vector3(0f, 0.54f, -0.23f), Quaternion.identity, Vector3.one, false);
+            MeshRenderer seatMr = AddMeshPart(bench.transform, "Seat", seatMesh, deadWood, new Vector3(0f, 0.44f, 0f), Quaternion.identity, Vector3.one, true);
+            MeshRenderer backMr = AddMeshPart(bench.transform, "Back", backMesh, deadWood, new Vector3(0f, 0.54f, -0.23f), Quaternion.identity, Vector3.one, true);
             rp.AddPart(seatMr, deadWood, cleanWood);
             rp.AddPart(backMr, deadWood, cleanWood);
             rp.SetDamagedDetail(backMr.transform, new Vector3(24f, 0f, 9f));
 
             Material ironMat = LitColor(UiKit.Hex("#4B5154"), 0.25f);
-            AddMeshPart(bench.transform, "LegL", legMesh, ironMat, new Vector3(-0.62f, 0f, 0f), Quaternion.identity, Vector3.one, false);
-            AddMeshPart(bench.transform, "LegR", legMesh, ironMat, new Vector3(0.62f, 0f, 0f), Quaternion.identity, Vector3.one, false);
+            AddMeshPart(bench.transform, "LegL", legMesh, ironMat, new Vector3(-0.62f, 0f, 0f), Quaternion.identity, Vector3.one, true);
+            AddMeshPart(bench.transform, "LegR", legMesh, ironMat, new Vector3(0.62f, 0f, 0f), Quaternion.identity, Vector3.one, true);
 
             var col = bench.AddComponent<BoxCollider>();
             col.center = new Vector3(0f, 0.45f, 0f);
