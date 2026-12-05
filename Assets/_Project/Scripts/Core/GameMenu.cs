@@ -37,7 +37,16 @@ namespace EcoGenesis.Core
         private GameObject mainPanel, levelsPanel, optionsPanel, creditsPanel, pausePanel, completePanel;
         private RectTransform mainButtons;
         private GameObject optionsReturn;
+<<<<<<< Updated upstream
         private TextMeshProUGUI qualityLabel, completeTitle, completePointsText, completeAccuracyText, completeTimeText;
+=======
+        private CharacterAppearance character;
+        private GameObject charactersPanel;
+        private TextMeshProUGUI characterLabel;
+        private Image[] portraitCards;
+        private TextMeshProUGUI[] portraitStatus;
+        private TextMeshProUGUI qualityLabel, cameraPrefLabel, completeTitle, completePointsText, completeAccuracyText, completeTimeText;
+>>>>>>> Stashed changes
         private Image[] completeStars;
         private Button nextButton;
         private int currentIndex;
@@ -49,6 +58,7 @@ namespace EcoGenesis.Core
             Time.timeScale = 1f;
             cam = Camera.main;
             input = FindAnyObjectByType<PlayerInputReader>();
+            character = new CharacterAppearance(input != null ? input.transform : null);
             gameCamera = FindAnyObjectByType<CameraController>();
             save = FindAnyObjectByType<SaveSystem>();
             hud = FindAnyObjectByType<GameHud>();
@@ -98,6 +108,7 @@ namespace EcoGenesis.Core
                 case State.Menu:
                 case State.Complete:
                     OrbitCamera();
+                    if (charactersPanel.activeSelf && EscapePressed()) ShowPanel(optionsPanel);
                     if (levelsPanel.activeSelf && Keyboard.current != null && Keyboard.current.uKey.wasPressedThisFrame)
                     {
                         LevelCatalog.UnlockAll(); // atajo de pruebas: tecla U en la pantalla de niveles
@@ -110,7 +121,8 @@ namespace EcoGenesis.Core
                 case State.Paused:
                     if (EscapePressed())
                     {
-                        if (optionsPanel.activeSelf) CloseOptions();
+                        if (charactersPanel.activeSelf) ShowPanel(optionsPanel);
+                        else if (optionsPanel.activeSelf) CloseOptions();
                         else Resume();
                     }
                     break;
@@ -238,6 +250,7 @@ namespace EcoGenesis.Core
             mainPanel = BuildMain(r);
             levelsPanel = UiKit.Stretch(r, "Levels").gameObject;
             optionsPanel = BuildOptions(r);
+            charactersPanel = BuildCharacters(r);
             creditsPanel = BuildCredits(r);
             pausePanel = BuildPause(r);
             completePanel = BuildComplete(r);
@@ -460,9 +473,74 @@ namespace EcoGenesis.Core
             qualityLabel = quality.GetComponentInChildren<TextMeshProUGUI>();
             qualityLabel.text = QualitySettings.names[QualitySettings.GetQualityLevel()];
 
+<<<<<<< Updated upstream
             UiKit.MakeButton(card.transform, "Volver", new Vector2(0.5f, 0f), new Vector2(0f, 40f), new Vector2(380f, 62f),
+=======
+            Image camRow = UiKit.MakePanel(card.transform, "CameraPrefRow", new Vector2(0.5f, 1f), new Vector2(0f, -582f),
+                new Vector2(804f, 76f), new Color(0f, 0f, 0f, 0.26f));
+            UiKit.MakeLabel(camRow.transform, "Cámara inicial", 28f, UiKit.Cream, TextAlignmentOptions.Left,
+                new Vector2(0f, 0.5f), new Vector2(24f, 0f), new Vector2(340f, 44f), FontStyles.Bold);
+            Button camBtn = UiKit.MakeButton(camRow.transform, "", new Vector2(1f, 0.5f), new Vector2(-18f, 0f),
+                new Vector2(380f, 52f), ToggleCameraPref, UiKit.Green, 24f);
+            cameraPrefLabel = camBtn.GetComponentInChildren<TextMeshProUGUI>();
+            cameraPrefLabel.text = GameSettings.PreferFirstPerson ? "Primera Persona (FPS)" : "Tercera Persona (3D)";
+
+            Image characterRow = UiKit.MakePanel(card.transform, "CharacterRow", new Vector2(0.5f, 1f), new Vector2(0f, -666f),
+                new Vector2(804f, 60f), new Color(0f, 0f, 0f, 0.26f));
+            UiKit.MakeLabel(characterRow.transform, "Personaje", 28f, UiKit.Cream, TextAlignmentOptions.Left,
+                new Vector2(0f, 0.5f), new Vector2(24f, 0f), new Vector2(340f, 44f), FontStyles.Bold);
+            Button choose = UiKit.MakeButton(characterRow.transform, character.Name + "  ›", new Vector2(1f, 0.5f),
+                new Vector2(-18f, 0f), new Vector2(380f, 48f), () => ShowPanel(charactersPanel), UiKit.Green, 24f);
+            characterLabel = choose.GetComponentInChildren<TextMeshProUGUI>();
+
+            UiKit.MakeButton(card.transform, "Volver", new Vector2(0.5f, 0f), new Vector2(0f, 22f), new Vector2(380f, 62f),
+>>>>>>> Stashed changes
                 CloseOptions, UiKit.ButtonSecondary, 27f);
             return p;
+        }
+
+        private GameObject BuildCharacters(Transform parent)
+        {
+            var panel = UiKit.Stretch(parent, "CharacterGallery").gameObject;
+            AddDim(panel.transform);
+            var card = UiKit.MakeBorderedPanel(panel.transform, "Card", new Vector2(.5f, .5f), Vector2.zero,
+                new Vector2(1040f, 660f), UiKit.PanelSolid, UiKit.CardBorder, 2.5f);
+            AddModalHeader(card.transform, "PERSONAJES", UiKit.IconLeaf, "Elige tu personaje", 1040f);
+            portraitCards = new Image[character.Count];
+            portraitStatus = new TextMeshProUGUI[character.Count];
+            for (int i = 0; i < character.Count; i++)
+            {
+                int index = i;
+                Image tile = UiKit.MakePanel(card.transform, character.NameAt(i), new Vector2(0f, 1f),
+                    new Vector2(48f + i * 240f, -184f), new Vector2(224f, 350f), UiKit.ButtonSecondary);
+                portraitCards[i] = tile;
+                var button = tile.gameObject.AddComponent<Button>();
+                button.targetGraphic = tile;
+                button.onClick.AddListener(() => { character.Select(index); RefreshPortraits(); });
+                var portrait = UiKit.Rect(tile.transform, "Portrait", new Vector2(.5f, 1f), new Vector2(0f, -10f),
+                    new Vector2(208f, 260f)).gameObject.AddComponent<RawImage>();
+                portrait.texture = Resources.Load<Texture2D>("CharacterPreviews/portrait_" + i);
+                portrait.raycastTarget = false;
+                UiKit.MakeLabel(tile.transform, character.NameAt(i), 30f, UiKit.Cream, TextAlignmentOptions.Center,
+                    new Vector2(.5f, 0f), new Vector2(0f, 40f), new Vector2(214f, 40f), FontStyles.Bold);
+                portraitStatus[i] = UiKit.MakeLabel(tile.transform, "", 18f, UiKit.Cream, TextAlignmentOptions.Center,
+                    new Vector2(.5f, 0f), new Vector2(0f, 10f), new Vector2(214f, 28f), FontStyles.Bold);
+            }
+            UiKit.MakeButton(card.transform, "Volver", new Vector2(.5f, 0f), new Vector2(0f, 32f),
+                new Vector2(360f, 60f), () => ShowPanel(optionsPanel), UiKit.ButtonSecondary, 27f);
+            RefreshPortraits();
+            return panel;
+        }
+
+        private void RefreshPortraits()
+        {
+            characterLabel.text = character.Name + "  ›";
+            for (int i = 0; i < portraitCards.Length; i++)
+            {
+                bool active = character.Selected == i;
+                portraitCards[i].color = active ? UiKit.Green : UiKit.ButtonSecondary;
+                portraitStatus[i].text = active ? "EN USO" : "Elegir";
+            }
         }
 
         private static void AddOptionRow(Transform parent, string label, float y, float value, UnityEngine.Events.UnityAction<float> onChange)
@@ -656,6 +734,7 @@ namespace EcoGenesis.Core
             mainPanel.SetActive(panel == mainPanel);
             levelsPanel.SetActive(panel == levelsPanel);
             optionsPanel.SetActive(panel == optionsPanel);
+            charactersPanel.SetActive(panel == charactersPanel);
             creditsPanel.SetActive(panel == creditsPanel);
             pausePanel.SetActive(panel == pausePanel);
             completePanel.SetActive(panel == completePanel);
